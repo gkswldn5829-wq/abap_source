@@ -1,0 +1,179 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=ISO-8859-1" />
+<title>ZCL3R27_38</title>
+<style type="text/css">
+.code{ font-family:"Courier New", Courier, monospace; color:#000; font-size:14px; background-color:#F2F4F7 }
+  .codeComment {font-family:"Courier New", Courier, monospace; color:#0000F0; font-size:14px; background-color:#F2F4F7 }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: ZCL3R27_38</h2>
+<h3> Description: [CL3]25-12-12 pm17:20 실습 INITIALIZATION</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Report&nbsp;ZCL3R27_38<br />
+*&---------------------------------------------------------------------*<br />
+*&<br />
+*&---------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+REPORT zcl3r27_38.<br />
+   </div>
+   <div class="codeComment">
+*----------------------------------------------------------------------*<br />
+*Talbes<br />
+*----------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+TABLES : werks,mara.<br />
+   </div>
+   <div class="codeComment">
+*----------------------------------------------------------------------*<br />
+*Selection&nbsp;Screen<br />
+*----------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+SELECTION-SCREEN BEGIN OF BLOCK bt1 WITH FRAME TITLE TEXT-t01.<br />
+<br />
+&nbsp;&nbsp;PARAMETERS&nbsp;:&nbsp;pa_werk&nbsp;TYPE&nbsp;marc-werks&nbsp;MODIF&nbsp;ID&nbsp;gr1&nbsp;OBLIGATORY&nbsp;.<br />
+<br />
+&nbsp;&nbsp;SELECT-OPTIONS&nbsp;:&nbsp;so_matnr&nbsp;FOR&nbsp;mara-matnr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;so_mtart&nbsp;FOR&nbsp;mara-mtart.<br />
+<br />
+SELECTION-SCREEN END OF BLOCK bt1.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*----------------------------------------------------------------------*<br />
+*INTITIALIZATION<br />
+*----------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+INITIALIZATION.<br />
+   </div>
+   <div class="codeComment">
+*--parameters&nbsp;add&nbsp;data<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;pa_werk&nbsp;=&nbsp;'0001'.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--selectoptions&nbsp;add&nbsp;data<br />
+<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;so_matnr-sign&nbsp;=&nbsp;'I'.<br />
+&nbsp;&nbsp;so_matnr-option&nbsp;=&nbsp;'EQ'.<br />
+&nbsp;&nbsp;so_matnr-low&nbsp;=&nbsp;'ST_10'.<br />
+&nbsp;&nbsp;APPEND&nbsp;so_matnr.<br />
+<br />
+&nbsp;&nbsp;so_matnr-sign&nbsp;=&nbsp;'I'.<br />
+&nbsp;&nbsp;so_matnr-option&nbsp;=&nbsp;'EQ'.<br />
+&nbsp;&nbsp;so_matnr-low&nbsp;=&nbsp;'T-ASA00'.<br />
+&nbsp;&nbsp;APPEND&nbsp;so_matnr.<br />
+<br />
+&nbsp;&nbsp;so_matnr-sign&nbsp;=&nbsp;'I'.<br />
+&nbsp;&nbsp;so_matnr-option&nbsp;=&nbsp;'NE'.<br />
+&nbsp;&nbsp;so_matnr-low&nbsp;=&nbsp;'T-RSP512'.<br />
+&nbsp;&nbsp;APPEND&nbsp;so_matnr.<br />
+<br />
+&nbsp;&nbsp;so_mtart-sign&nbsp;=&nbsp;'I'.<br />
+&nbsp;&nbsp;so_mtart-option&nbsp;=&nbsp;'EQ'.<br />
+&nbsp;&nbsp;so_mtart-low&nbsp;=&nbsp;'FERT'.<br />
+&nbsp;&nbsp;APPEND&nbsp;so_mtart.<br />
+<br />
+&nbsp;&nbsp;so_mtart-sign&nbsp;=&nbsp;'I'.<br />
+&nbsp;&nbsp;so_mtart-option&nbsp;=&nbsp;'BT'.<br />
+&nbsp;&nbsp;so_mtart-low&nbsp;=&nbsp;'BUND'.<br />
+&nbsp;&nbsp;so_mtart-high&nbsp;=&nbsp;'HAWA'.<br />
+&nbsp;&nbsp;APPEND&nbsp;so_mtart.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*----------------------------------------------------------------------*<br />
+*AT&nbsp;SELECTION&nbsp;SCREEN&nbsp;OUTPUT<br />
+*----------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+AT SELECTION-SCREEN OUTPUT.<br />
+&nbsp;&nbsp;LOOP&nbsp;AT&nbsp;SCREEN.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;IF&nbsp;screen-group1&nbsp;EQ&nbsp;'GR1'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;screen-input&nbsp;=&nbsp;0.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ENDIF.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;IF&nbsp;screen-name&nbsp;EQ&nbsp;'SO_MATNR-LOW'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;screen-input&nbsp;=&nbsp;0.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ENDIF.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;MODIFY&nbsp;SCREEN.<br />
+<br />
+&nbsp;&nbsp;ENDLOOP.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*Text&nbsp;elements<br />
+*----------------------------------------------------------<br />
+*&nbsp;T01&nbsp;Condition<br />
+<br />
+<br />
+*Selection&nbsp;texts<br />
+*----------------------------------------------------------<br />
+*&nbsp;PA_WERK&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+*&nbsp;SO_MATNR&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+*&nbsp;SO_MTART&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.5.5 - E.G.Mellodew. 1998-2026. Sap Release 758</td>
+   </tr>
+</table>
+</body>
+</html>

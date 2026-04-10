@@ -1,0 +1,141 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=UTF-8" />
+<link href="http://cdn.jsdelivr.net/gh/joungkyun/font-d2coding/d2coding.css" rel="stylesheet" type="text/css">
+<link href="/path/d2coding.css" rel="stylesheet" type="text/css">
+<title>ZRT13_PRAC_22</title>
+<style type="text/css">
+body {  font-family: D2Coding, 'D2 coding', monospace; }
+.code{ color:#bcbec4; font-size:14px; background-color:#1e1f22; padding-left: 10px }
+  .codeComment { color:#7a7e85; font-size:14px; background-color:#1e1f22; padding-left: 10px }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: ZRT13_PRAC_22</h2>
+<h3> Description: [T13] Modify - 2025.12.09</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Report&nbsp;ZRT13_PRAC_22<br />
+*&---------------------------------------------------------------------*<br />
+*&<br />
+*&---------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+REPORT zrt13_prac_22 MESSAGE-ID zmsgt13.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**********************************************************************<br />
+*&nbsp;Selection&nbsp;screen<br />
+**********************************************************************<br />
+*--&nbsp;Selection&nbsp;screen<br />
+   </div>
+   <div class="code">
+SELECTION-SCREEN : BEGIN OF BLOCK b1 WITH FRAME TITLE TEXT-t01.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;Parameters<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;PARAMETERS&nbsp;:&nbsp;pa_carr&nbsp;TYPE&nbsp;scarr-carrid&nbsp;DEFAULT&nbsp;'LH',<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pa_conn&nbsp;TYPE&nbsp;spfli-connid&nbsp;DEFAULT&nbsp;'0400'.<br />
+&nbsp;&nbsp;.<br />
+SELECTION-SCREEN : END OF BLOCK b1.<br />
+<br />
+SELECT<br />
+&nbsp;&nbsp;FROM&nbsp;sbook<br />
+&nbsp;&nbsp;FIELDS&nbsp;carrid,&nbsp;connid,&nbsp;fldate,&nbsp;bookid,&nbsp;custtype,&nbsp;smoker,&nbsp;luggweight,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CASE&nbsp;invoice&nbsp;WHEN&nbsp;'X'&nbsp;THEN&nbsp;'A'&nbsp;ELSE&nbsp;invoice&nbsp;END&nbsp;AS&nbsp;invoice,&nbsp;wunit,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CASE&nbsp;smoker&nbsp;WHEN&nbsp;'X'&nbsp;THEN&nbsp;'@3C@'&nbsp;END&nbsp;AS&nbsp;icon<br />
+&nbsp;&nbsp;WHERE&nbsp;carrid&nbsp;=&nbsp;@pa_carr<br />
+&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;connid&nbsp;=&nbsp;@pa_conn<br />
+&nbsp;&nbsp;INTO&nbsp;TABLE&nbsp;@DATA(gt_sbook).<br />
+<br />
+IF gt_sbook IS INITIAL.<br />
+&nbsp;&nbsp;MESSAGE&nbsp;s002&nbsp;DISPLAY&nbsp;LIKE&nbsp;'E'.<br />
+&nbsp;&nbsp;STOP.<br />
+ELSE.<br />
+&nbsp;&nbsp;MESSAGE&nbsp;s001&nbsp;WITH&nbsp;sy-dbcnt.<br />
+ENDIF.<br />
+<br />
+cl_demo_output=&gt;display( gt_sbook ).<br />
+<br />
+   </div>
+   <div class="codeComment">
+**********************************************************************<br />
+*&nbsp;GS_BOOK-SMOKER의&nbsp;값이&nbsp;'X'이면&nbsp;ICON필드에&nbsp;ICON_ACTIVATE&nbsp;값을&nbsp;세팅<br />
+*&nbsp;GS_BOOK-INVOICE의&nbsp;값이&nbsp;'X'이면&nbsp;'A'로&nbsp;변경한다.<br />
+*&nbsp;마지막에&nbsp;CL_DEMO_OUTPUT으로&nbsp;GT_BOOK을&nbsp;출력한다.<br />
+**********************************************************************<br />
+<br />
+*Text&nbsp;elements<br />
+*----------------------------------------------------------<br />
+*&nbsp;T01&nbsp;Condition<br />
+<br />
+<br />
+*Selection&nbsp;texts<br />
+*----------------------------------------------------------<br />
+*&nbsp;PA_CARR&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+*&nbsp;PA_CONN&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+<br />
+<br />
+*Messages<br />
+*----------------------------------------------------------<br />
+*<br />
+*&nbsp;Message&nbsp;class:&nbsp;ZMSGT13<br />
+*001&nbsp;&nbsp;&nbsp;&&nbsp;rows&nbsp;data&nbsp;founded!!!<br />
+*002&nbsp;&nbsp;&nbsp;No&nbsp;data&nbsp;found!!!<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.4.6 - E.G.Mellodew. 1998-2026. Sap Release 758</td>
+   </tr>
+</table>
+</body>
+</html>

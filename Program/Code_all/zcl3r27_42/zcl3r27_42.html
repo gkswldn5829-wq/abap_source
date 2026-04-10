@@ -1,0 +1,123 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=ISO-8859-1" />
+<title>ZCL3R27_42</title>
+<style type="text/css">
+.code{ font-family:"Courier New", Courier, monospace; color:#000; font-size:14px; background-color:#F2F4F7 }
+  .codeComment {font-family:"Courier New", Courier, monospace; color:#0000F0; font-size:14px; background-color:#F2F4F7 }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: ZCL3R27_42</h2>
+<h3> Description: [CL3] Parameter passing</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Report&nbsp;ZCL3R27_42<br />
+*&---------------------------------------------------------------------*<br />
+*&<br />
+*&---------------------------------------------------------------------*<br />
+<br />
+   </div>
+   <div class="code">
+include <a href ="zcl3r27_42top.html">zcl3r27_42top</a>.    " Global Data<br />
+<br />
+include <a href ="zcl3r27_42f01.html">zcl3r27_42f01</a>.  " FORM-Routines<br />
+<br />
+   </div>
+   <div class="codeComment">
+*----------------------------------------------------------------------*<br />
+*start-of-selection<br />
+*----------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+START-OF-SELECTION.<br />
+   </div>
+   <div class="codeComment">
+*---Set&nbsp;value<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;gv_val1&nbsp;=&nbsp;'AAA'.&nbsp;"Call&nbsp;by&nbsp;value<br />
+&nbsp;&nbsp;gv_val2&nbsp;=&nbsp;'BBB'.&nbsp;"Call&nbsp;by&nbsp;result&nbsp;&&nbsp;value<br />
+&nbsp;&nbsp;gv_val3&nbsp;=&nbsp;'CCC'.&nbsp;"Call&nbsp;bt&nbsp;reference<br />
+<br />
+&nbsp;&nbsp;gv_num1&nbsp;=&nbsp;5.<br />
+&nbsp;&nbsp;gv_num2&nbsp;=&nbsp;4.<br />
+<br />
+&nbsp;IF&nbsp;gv_result&nbsp;&gt;&nbsp;0.<br />
+<br />
+&nbsp;&nbsp;ENDIF.<br />
+<br />
+<br />
+   </div>
+   <div class="codeComment">
+*---&nbsp;Call&nbsp;subroutine&nbsp;with&nbsp;parameter<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;PERFORM&nbsp;change_value&nbsp;USING&nbsp;gv_val1&nbsp;CHANGING&nbsp;gv_val2&nbsp;gv_val3.<br />
+<br />
+&nbsp;&nbsp;PERFORM&nbsp;calcul&nbsp;USING&nbsp;gv_num1&nbsp;gv_num2&nbsp;CHANGING&nbsp;gv_result.<br />
+<br />
+&nbsp;&nbsp;IF&nbsp;gv_result&nbsp;&gt;&nbsp;0.<br />
+<br />
+&nbsp;&nbsp;ENDIF.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*---실무버전<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;CLEAR&nbsp;gv_result.<br />
+&nbsp;&nbsp;PERFORM&nbsp;calcul2&nbsp;USING&nbsp;gv_num1&nbsp;gv_num2&nbsp;CHANGING&nbsp;gv_result.<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.5.5 - E.G.Mellodew. 1998-2026. Sap Release 758</td>
+   </tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=ISO-8859-1" />
+<title>ZCL3R27_80O01</title>
+<style type="text/css">
+.code{ font-family:"Courier New", Courier, monospace; color:#000; font-size:14px; background-color:#F2F4F7 }
+  .codeComment {font-family:"Courier New", Courier, monospace; color:#0000F0; font-size:14px; background-color:#F2F4F7 }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: ZCL3R27_80O01</h2>
+<h3> Description: Include ZCL3R27_80O01</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Include&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZCL3R27_80O01<br />
+*&---------------------------------------------------------------------*<br />
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Module&nbsp;STATUS_0100&nbsp;OUTPUT<br />
+*&---------------------------------------------------------------------*<br />
+*&<br />
+*&---------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+MODULE status_0100 OUTPUT.<br />
+&nbsp;&nbsp;"내가&nbsp;숨기고자&nbsp;하는&nbsp;버튼을&nbsp;헤더라인&nbsp;인터널&nbsp;테이블로&nbsp;생성한다.<br />
+&nbsp;&nbsp;DATA&nbsp;:&nbsp;BEGIN&nbsp;OF&nbsp;gt_menu&nbsp;OCCURS&nbsp;0,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;menu(20),<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;OF&nbsp;gt_menu.<br />
+<br />
+&nbsp;&nbsp;"해당&nbsp;테이블에&nbsp;내가&nbsp;숨기고자&nbsp;하는&nbsp;버튼&nbsp;값을&nbsp;넣는다.<br />
+&nbsp;&nbsp;REFRESH&nbsp;gt_menu.&nbsp;"PBO에&nbsp;들어올&nbsp;때&nbsp;마다&nbsp;값은&nbsp;헤더라인&nbsp;값은&nbsp;초기화<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;CLEAR&nbsp;gt_menu[].<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;IF&nbsp;gv_flag&nbsp;=&nbsp;1.&nbsp;"내가&nbsp;화면의&nbsp;인풋을&nbsp;끈다면<br />
+&nbsp;&nbsp;&nbsp;&nbsp;gt_menu-menu&nbsp;=&nbsp;'TOGL'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;APPEND&nbsp;gt_menu.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;gt_menu-menu&nbsp;=&nbsp;'IROW'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;APPEND&nbsp;gt_menu.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;gt_menu-menu&nbsp;=&nbsp;'DROW'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;APPEND&nbsp;gt_menu.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;gt_menu-menu&nbsp;=&nbsp;'SAVE'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;APPEND&nbsp;gt_menu.<br />
+&nbsp;&nbsp;ENDIF.<br />
+<br />
+&nbsp;&nbsp;SET&nbsp;PF-STATUS&nbsp;'MENU100'&nbsp;EXCLUDING&nbsp;gt_menu.<br />
+&nbsp;&nbsp;SET&nbsp;TITLEBAR&nbsp;'TITLE100'.<br />
+ENDMODULE.<br />
+   </div>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Module&nbsp;M_DISPLAY&nbsp;OUTPUT<br />
+*&---------------------------------------------------------------------*<br />
+*&<br />
+*&---------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+MODULE m_display OUTPUT.<br />
+<br />
+&nbsp;&nbsp;PERFORM&nbsp;M_main_screen.<br />
+<br />
+ENDMODULE.<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.5.5 - E.G.Mellodew. 1998-2026. Sap Release 758</td>
+   </tr>
+</table>
+</body>
+</html>

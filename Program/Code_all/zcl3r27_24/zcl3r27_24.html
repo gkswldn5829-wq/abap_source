@@ -1,0 +1,199 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=ISO-8859-1" />
+<title>ZCL3R27_24</title>
+<style type="text/css">
+.code{ font-family:"Courier New", Courier, monospace; color:#000; font-size:14px; background-color:#F2F4F7 }
+  .codeComment {font-family:"Courier New", Courier, monospace; color:#0000F0; font-size:14px; background-color:#F2F4F7 }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: ZCL3R27_24</h2>
+<h3> Description: [CL3] MODIFY itab+Message출력</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Report&nbsp;ZCL3R27_24<br />
+*&---------------------------------------------------------------------*<br />
+*&<br />
+*&---------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+REPORT zcl3r27_24 MESSAGE-ID zmcl327.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*----------------------------------------------------------------------*<br />
+*<br />
+*----------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+DATA : BEGIN OF gs_book,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;icon&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;icon-id,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;carrid&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;sbook-carrid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;connid&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;sbook-connid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fldate&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;sbook-fldate,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bookid&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;sbook-bookid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;custtype&nbsp;&nbsp;&nbsp;TYPE&nbsp;sbook-custtype,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;smoker&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;sbook-smoker,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;luggweight&nbsp;TYPE&nbsp;sbook-luggweight,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wunit&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;sbook-wunit,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;invoice&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;sbook-invoice,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;OF&nbsp;gs_book,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_book&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_book.<br />
+<br />
+DATA : gv_cnt TYPE i. "For Itab count<br />
+<br />
+   </div>
+   <div class="codeComment">
+*----------------------------------------------------------------------*<br />
+*Selection&nbsp;Screen<br />
+*----------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+SELECTION-SCREEN BEGIN OF BLOCK bt1 WITH FRAME TITLE TEXT-t01.<br />
+&nbsp;&nbsp;PARAMETERS&nbsp;:&nbsp;pa_carr&nbsp;TYPE&nbsp;scarr-carrid&nbsp;DEFAULT&nbsp;'LH',<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pa_conn&nbsp;TYPE&nbsp;spfli-connid&nbsp;DEFAULT&nbsp;'0400'.<br />
+SELECTION-SCREEN END OF BLOCK bt1.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*----------------------------------------------------------------------*<br />
+*Begin&nbsp;of&nbsp;logic<br />
+*----------------------------------------------------------------------*<br />
+*--&nbsp;정상&nbsp;출력될&nbsp;open&nbsp;sql문&nbsp;작성<br />
+   </div>
+   <div class="code">
+CLEAR : gt_book,gs_book.<br />
+SELECT carrid connid fldate bookid custtype<br />
+&nbsp;&nbsp;smoker&nbsp;luggweight&nbsp;wunit&nbsp;invoice<br />
+&nbsp;&nbsp;INTO&nbsp;CORRESPONDING&nbsp;FIELDS&nbsp;OF&nbsp;TABLE&nbsp;gt_book<br />
+&nbsp;&nbsp;FROM&nbsp;sbook<br />
+&nbsp;&nbsp;WHERE&nbsp;carrid&nbsp;EQ&nbsp;pa_carr<br />
+&nbsp;&nbsp;AND&nbsp;connid&nbsp;EQ&nbsp;pa_conn.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--data가&nbsp;일치하지&nbsp;않으면&nbsp;경고창&nbsp;바로&nbsp;출력<br />
+   </div>
+   <div class="code">
+IF gt_book IS INITIAL.<br />
+&nbsp;&nbsp;"No&nbsp;data&nbsp;found&nbsp;메시지&nbsp;처리&nbsp;한다."<br />
+&nbsp;&nbsp;MESSAGE&nbsp;s002&nbsp;DISPLAY&nbsp;LIKE&nbsp;'E'.&nbsp;"No&nbsp;data&nbsp;found<br />
+&nbsp;&nbsp;STOP.<br />
+ENDIF.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*----------------------------------------------------------------------*<br />
+*GS_BOOK-SMOKER&nbsp;의&nbsp;값이&nbsp;'X'이면&nbsp;ICON&nbsp;필드에&nbsp;ICON_ACTIVATE&nbsp;값을&nbsp;세팅<br />
+*GS_BOOK-INVOICE의&nbsp;값이&nbsp;'X'&nbsp;이면&nbsp;'A'로&nbsp;변경한다.<br />
+*마지막에&nbsp;cl_demo&nbsp;으로&nbsp;gt_book을&nbsp;출력한다.<br />
+*총&nbsp;몇건인지&nbsp;데이터&nbsp;개수를&nbsp;메시지로&nbsp;처리한다.<br />
+*----------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+LOOP AT gt_book INTO gs_book. "반복문 돌면서 전수 검사<br />
+<br />
+&nbsp;&nbsp;CASE&nbsp;gs_book-invoice.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;'X'.&nbsp;"work&nbsp;area&nbsp;invoice&nbsp;값이&nbsp;X&nbsp;이면&nbsp;A로&nbsp;변경로직<br />
+&nbsp;&nbsp;&nbsp;&nbsp;gs_book-invoice&nbsp;=&nbsp;'A'.<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;&nbsp;&nbsp;MODIFY&nbsp;gt_book&nbsp;FROM&nbsp;gs_book&nbsp;INDEX&nbsp;sy-tabix&nbsp;TRANSPORTING&nbsp;invoice.<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;ENDCASE.<br />
+<br />
+&nbsp;&nbsp;CASE&nbsp;gs_book-smoker.&nbsp;"gs_book&nbsp;워크아리아&nbsp;smoker&nbsp;필드&nbsp;값이&nbsp;x일때<br />
+&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;'X'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_book-icon&nbsp;=&nbsp;icon_activate.&nbsp;"아이콘&nbsp;할당<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MODIFY&nbsp;gt_book&nbsp;FROM&nbsp;gs_book&nbsp;INDEX&nbsp;sy-tabix&nbsp;TRANSPORTING&nbsp;icon.&nbsp;"테이블&nbsp;내&nbsp;icon&nbsp;변경<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;ENDCASE.<br />
+<br />
+MODIFY gt_book FROM gs_book INDEX sy-tabix TRANSPORTING invoice smoker.<br />
+<br />
+ENDLOOP.<br />
+<br />
+<br />
+cl_demo_output=&gt;display( gt_book ). "결과 값 출력<br />
+<br />
+gv_cnt = lines( gt_book ). "결과 수 하단에 출력<br />
+<br />
+MESSAGE s001 WITH gv_cnt. " gv_cnt라는 변수에 gt_book 테이블이 가지는 행의 lines 수 할당<br />
+<br />
+   </div>
+   <div class="codeComment">
+*Text&nbsp;elements<br />
+*----------------------------------------------------------<br />
+*&nbsp;T01&nbsp;Condition<br />
+<br />
+<br />
+*Selection&nbsp;texts<br />
+*----------------------------------------------------------<br />
+*&nbsp;PA_CARR&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+*&nbsp;PA_CONN&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+<br />
+<br />
+*Messages<br />
+*----------------------------------------------------------<br />
+*<br />
+*&nbsp;Message&nbsp;class:&nbsp;ZMCL327<br />
+*001&nbsp;&nbsp;&nbsp;&&nbsp;rows&nbsp;data&nbsp;founded<br />
+*002&nbsp;&nbsp;&nbsp;No&nbsp;data&nbsp;found<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.5.5 - E.G.Mellodew. 1998-2026. Sap Release 758</td>
+   </tr>
+</table>
+</body>
+</html>

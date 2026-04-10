@@ -1,0 +1,522 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=ISO-8859-1" />
+<title>ZCL3R27_06</title>
+<style type="text/css">
+.code{ font-family:"Courier New", Courier, monospace; color:#000; font-size:14px; background-color:#F2F4F7 }
+  .codeComment {font-family:"Courier New", Courier, monospace; color:#0000F0; font-size:14px; background-color:#F2F4F7 }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: ZCL3R27_06</h2>
+<h3> Description: [CL3]work area를 통해 Internal table 내용 변경 + Loop 반복문</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Report&nbsp;ZCL3R27_06<br />
+*&---------------------------------------------------------------------*<br />
+*&<br />
+*&---------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+REPORT zcl3r27_06.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+"1번째실습"<br />
+   </div>
+   <div class="codeComment">
+*--------------------------------------------------------------------*<br />
+<br />
+   </div>
+   <div class="code">
+DATA : gs_ITAB TYPE ztcl3_27_17,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_ITAB&nbsp;TYPE&nbsp;TABLE&nbsp;OF&nbsp;ztcl3_27_17.<br />
+<br />
+CLEAR : gs_ITAB, gt_ITAB.<br />
+<br />
+gs_ITAB-aufnr = '1100000001'. "product order number"<br />
+gs_ITAB-plnbez = 'T-RSP512'.<br />
+gs_ITAB-plnty = 'Q'.<br />
+gs_ITAB-plnnr = 'AB001'.<br />
+gs_ITAB-plnaw = 'P'.<br />
+gs_ITAB-plnal = '01'.<br />
+gs_ITAB-erdat = sy-datum.<br />
+gs_ITAB-ernam = sy-uname.<br />
+gs_ITAB-erzet = sy-uzeit.<br />
+gs_ITAB-mandt = sy-mandt.<br />
+"d"<br />
+APPEND gs_ITAB TO gt_ITAB.<br />
+CLEAR : gs_ITAB.<br />
+<br />
+gs_ITAB-aufnr = '1100002541'.<br />
+gs_ITAB-plnbez = 'ST_10'.<br />
+gs_ITAB-plnty = 'A'.<br />
+gs_ITAB-plnnr = 'AC021'.<br />
+gs_ITAB-plnaw = 'C'.<br />
+gs_ITAB-plnal = '02'.<br />
+gs_ITAB-erdat = sy-datum.<br />
+gs_ITAB-ernam = sy-uname.<br />
+gs_ITAB-erzet = sy-uzeit.<br />
+gs_ITAB-mandt = sy-mandt.<br />
+<br />
+APPEND gs_ITAB TO gt_ITAB.<br />
+CLEAR : gs_ITAB.<br />
+<br />
+gs_ITAB-aufnr = '1100000001'.<br />
+gs_ITAB-plnbez = 'HELMET'.<br />
+gs_ITAB-plnty = ''.<br />
+gs_ITAB-plnnr = 'BDC001'.<br />
+gs_ITAB-plnaw = ''.<br />
+gs_ITAB-plnal = '03'.<br />
+gs_ITAB-erdat = sy-datum.<br />
+gs_ITAB-ernam = sy-uname.<br />
+gs_ITAB-erzet = sy-uzeit.<br />
+gs_ITAB-mandt = sy-mandt.<br />
+<br />
+APPEND gs_ITAB TO gt_ITAB.<br />
+CLEAR : gs_ITAB.<br />
+<br />
+gs_ITAB-aufnr = '1100000001'.<br />
+gs_ITAB-plnbez = ''.<br />
+gs_ITAB-plnty = 'A'.<br />
+gs_ITAB-plnnr = ''.<br />
+gs_ITAB-plnaw = 'T'.<br />
+gs_ITAB-plnal = '04'.<br />
+gs_ITAB-erdat = sy-datum.<br />
+gs_ITAB-ernam = sy-uname.<br />
+gs_ITAB-erzet = sy-uzeit.<br />
+gs_ITAB-mandt = sy-mandt.<br />
+<br />
+APPEND gs_ITAB TO gt_ITAB.<br />
+CLEAR : gs_ITAB.<br />
+<br />
+gs_ITAB-aufnr = '1100002001'.<br />
+gs_ITAB-plnbez = 'T-SCP512'.<br />
+gs_ITAB-plnty = ''.<br />
+gs_ITAB-plnnr = 'PACKI'.<br />
+gs_ITAB-plnaw = 'S'.<br />
+gs_ITAB-plnal = '07'.<br />
+gs_ITAB-erdat = sy-datum.<br />
+gs_ITAB-ernam = sy-uname.<br />
+gs_ITAB-erzet = sy-uzeit.<br />
+gs_ITAB-mandt = sy-mandt.<br />
+<br />
+APPEND gs_ITAB TO gt_ITAB.<br />
+CLEAR : gs_ITAB.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+"2번째 실습"<br />
+   </div>
+   <div class="codeComment">
+*--------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+DATA : gt_ID TYPE TABLE OF ztcl3_27_08,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_ID&nbsp;TYPE&nbsp;ztcl3_27_08.<br />
+CLEAR : gt_ID,gs_ID.<br />
+<br />
+gs_id-bukrs = 0001.<br />
+gs_id-gjahr = 'AA'.<br />
+gs_id-mem_id = '0123'.<br />
+gs_id-mem_name = 'soeun'.<br />
+gs_id-gender = 'F'.<br />
+gs_id-area = 'Seoul'.<br />
+gs_id-dmbtr = 1000.<br />
+gs_id-waers = 'won'.<br />
+gs_id-menge = 100.<br />
+gs_id-meins = 'ton'.<br />
+gs_id-mandt = sy-mandt.<br />
+gs_id-erdat = sy-datum.<br />
+gs_id-ernam = sy-uname.<br />
+gs_id-erzet = sy-uzeit.<br />
+<br />
+APPEND : gs_ID TO gt_ID.<br />
+CLEAR : gs_ID.<br />
+<br />
+gs_id-bukrs = 0002.<br />
+gs_id-gjahr = 'AB'.<br />
+gs_id-mem_id = '2123'.<br />
+gs_id-mem_name = 'jiwoo'.<br />
+gs_id-gender = 'M'.<br />
+gs_id-area = 'Seoul'.<br />
+gs_id-dmbtr = 1000.<br />
+gs_id-waers = 'won'.<br />
+gs_id-menge = 100.<br />
+gs_id-meins = 'ton'.<br />
+gs_id-mandt = sy-mandt.<br />
+gs_id-erdat = sy-datum.<br />
+gs_id-ernam = sy-uname.<br />
+gs_id-erzet = sy-uzeit.<br />
+<br />
+APPEND : gs_ID TO gt_ID.<br />
+CLEAR : gs_ID.<br />
+<br />
+gs_id-bukrs = 0003.<br />
+gs_id-gjahr = 'BB'.<br />
+gs_id-mem_id = '15213'.<br />
+gs_id-mem_name = 'pfchang'.<br />
+gs_id-gender = 'F'.<br />
+gs_id-area = 'daegu'.<br />
+gs_id-dmbtr = 2000.<br />
+gs_id-waers = 'USD'.<br />
+gs_id-menge = 200.<br />
+gs_id-meins = 'ton'.<br />
+gs_id-mandt = sy-mandt.<br />
+gs_id-erdat = sy-datum.<br />
+gs_id-ernam = sy-uname.<br />
+gs_id-erzet = sy-uzeit.<br />
+<br />
+<br />
+APPEND : gs_ID TO gt_ID.<br />
+CLEAR : gs_ID.<br />
+<br />
+gs_id-bukrs = 0004.<br />
+gs_id-gjahr = 'BB'.<br />
+gs_id-mem_id = '15213'.<br />
+gs_id-mem_name = 'pfchang'.<br />
+gs_id-gender = 'F'.<br />
+gs_id-area = 'daegu'.<br />
+gs_id-dmbtr = 3000.<br />
+gs_id-waers = 'USD'.<br />
+gs_id-menge = 500.<br />
+gs_id-meins = 'ton'.<br />
+gs_id-mandt = sy-mandt.<br />
+gs_id-erdat = sy-datum.<br />
+gs_id-ernam = sy-uname.<br />
+gs_id-erzet = sy-uzeit.<br />
+<br />
+APPEND : gs_ID TO gt_ID.<br />
+CLEAR : gs_ID.<br />
+<br />
+gs_id-bukrs = 0005.<br />
+gs_id-gjahr = 'BB'.<br />
+gs_id-mem_id = '15213'.<br />
+gs_id-mem_name = 'pfchang'.<br />
+gs_id-gender = 'F'.<br />
+gs_id-area = 'daegu'.<br />
+gs_id-dmbtr = 2000.<br />
+gs_id-waers = 'USD'.<br />
+gs_id-menge = 200.<br />
+gs_id-meins = 'ton'.<br />
+gs_id-mandt = sy-mandt.<br />
+gs_id-erdat = sy-datum.<br />
+gs_id-ernam = sy-uname.<br />
+gs_id-erzet = sy-uzeit.<br />
+<br />
+APPEND : gs_ID TO gt_ID.<br />
+CLEAR : gs_ID.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+"3번째 실습 3번째 줄에 데이터 추가 모디파이 구문 이용하기"<br />
+"1.work area의 필드에 원하는 값 세팅"<br />
+"2.work area 이용해서 modify 구문으로 internal table에 반영"<br />
+   </div>
+   <div class="codeComment">
+*--------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+gs_ITAB-plnaw = 'Z'.<br />
+<br />
+MODIFY gt_ITAB FROM gs_ITAB INDEX 3 TRANSPORTING plnaw.<br />
+<br />
+CLEAR : gs_ITAB.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+"Modify internal table in LOOP at, 반복문 안에서 인터널 테이블 정보 변경=&gt;<br />
+   </div>
+   <div class="codeComment">
+*실습내용&nbsp;:&nbsp;gs_ITAB의&nbsp;aufnr이&nbsp;1100000001&nbsp;에&nbsp;해당하면&nbsp;plnty를&nbsp;z로&nbsp;바꿔라<br />
+*--------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+"인터널 테이블의 모든 내용을 반복문으로 전수 검사 후 내가 원하는 테이블 정보를 변경"<br />
+<br />
+LOOP AT gt_ITAB INTO gs_ITAB.<br />
+<br />
+&nbsp;&nbsp;IF&nbsp;gs_ITAB-aufnr&nbsp;EQ&nbsp;'10100021'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;gs_ITAB-plnal&nbsp;=&nbsp;'Z'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MODIFY&nbsp;gt_ITAB&nbsp;FROM&nbsp;gs_ITAB&nbsp;INDEX&nbsp;sy-tabix&nbsp;TRANSPORTING&nbsp;plnal.<br />
+&nbsp;&nbsp;ENDIF.<br />
+<br />
+ENDLOOP.<br />
+   </div>
+   <div class="codeComment">
+*--------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+"LOOPS"<br />
+   </div>
+   <div class="codeComment">
+*--------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+DATA : gv_val1   TYPE i,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_val2&nbsp;&nbsp;&nbsp;TYPE&nbsp;i,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_result&nbsp;TYPE&nbsp;i.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;DO,&nbsp;ENDDO.&nbsp;:&nbsp;Must&nbsp;have&nbsp;abort&nbsp;condition.<br />
+   </div>
+   <div class="code">
+DO .<br />
+<br />
+&nbsp;&nbsp;gv_val1&nbsp;=&nbsp;gv_val1&nbsp;+&nbsp;1.<br />
+<br />
+&nbsp;&nbsp;IF&nbsp;gv_val1&nbsp;GT&nbsp;10.&nbsp;"Great&nbsp;than&nbsp;초과하면&nbsp;나가라,&nbsp;조건이&nbsp;필수사항"<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;&nbsp;&nbsp;WRITE&nbsp;:&nbsp;/&nbsp;gv_val1.<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;EXIT.<br />
+&nbsp;&nbsp;ENDIF.<br />
+<br />
+ENDDO.<br />
+<br />
+<br />
+gv_val1 = 9.<br />
+DO gv_val1 TIMES.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;WRITE&nbsp;:&nbsp;/&nbsp;sy-index.<br />
+<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;IF&nbsp;sy-index&nbsp;GE&nbsp;7.&nbsp;"중단점&nbsp;옵션&nbsp;넣어도&nbsp;되고&nbsp;안넣어도&nbsp;된다."<br />
+&nbsp;&nbsp;&nbsp;&nbsp;EXIT.<br />
+&nbsp;&nbsp;ENDIF.<br />
+<br />
+ENDDO.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--while&nbsp;을&nbsp;이용한&nbsp;반복문<br />
+   </div>
+   <div class="code">
+CLEAR : gv_val1, gv_val2, gv_result.<br />
+<br />
+gv_val1 = 1.<br />
+gv_val2 = 1.<br />
+<br />
+WHILE gv_result &lt; 100. "100 미만까지라는 조건문"<br />
+<br />
+&nbsp;&nbsp;gv_result&nbsp;=&nbsp;gv_result&nbsp;+&nbsp;(&nbsp;gv_val1&nbsp;+&nbsp;gv_val2&nbsp;).<br />
+<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;WRITE&nbsp;:&nbsp;/&nbsp;gv_result.<br />
+<br />
+   </div>
+   <div class="code">
+ENDWHILE.<br />
+<br />
+CLEAR : gv_val1, gv_val2.<br />
+<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+"DO문구 만을 이용한 구구단."<br />
+   </div>
+   <div class="codeComment">
+*--------------------------------------------------------------------*<br />
+*CLEAR&nbsp;:&nbsp;gv_val1,gv_val2,gv_result.<br />
+*<br />
+*DATA&nbsp;:&nbsp;gv_num1&nbsp;TYPE&nbsp;i,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_num2&nbsp;TYPE&nbsp;i.<br />
+*gv_num1&nbsp;=&nbsp;2.<br />
+*gv_num2&nbsp;=&nbsp;1.<br />
+*<br />
+*&nbsp;&nbsp;DO&nbsp;8&nbsp;TIMES.&nbsp;"2단부터&nbsp;9단까지&nbsp;총&nbsp;8번&nbsp;시행될&nbsp;구구단&nbsp;횟수&nbsp;8번으로&nbsp;지정"<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;DO.<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IF&nbsp;gv_num2&nbsp;=&nbsp;10.&nbsp;"구구단은&nbsp;10까지&nbsp;시행되면&nbsp;반복문을&nbsp;탈출할&nbsp;조건문&nbsp;선언"<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit.<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ENDIF.<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_result&nbsp;=&nbsp;gv_num1&nbsp;*&nbsp;gv_num2.&nbsp;"결과를&nbsp;result에&nbsp;담는다."<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WRITE&nbsp;:&nbsp;/&nbsp;gv_num1,&nbsp;'*',&nbsp;gv_num2,&nbsp;'=',&nbsp;gv_result.&nbsp;"write에&nbsp;출력"<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_num2&nbsp;+=&nbsp;1.&nbsp;"구구단이&nbsp;10까지&nbsp;시행될&nbsp;수&nbsp;있도록&nbsp;수의&nbsp;증가문"<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;ENDDO.<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;gv_num2&nbsp;=&nbsp;1.&nbsp;"구구단이&nbsp;10회&nbsp;시행되어&nbsp;탈출하면&nbsp;수를&nbsp;1로&nbsp;초기화"<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;gv_num1&nbsp;+=&nbsp;1.&nbsp;"단이&nbsp;하나씩&nbsp;증가하도록&nbsp;구구단&nbsp;올림"<br />
+*&nbsp;&nbsp;ENDDO.<br />
+<br />
+<br />
+*--------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+"소은이꺼"<br />
+   </div>
+   <div class="codeComment">
+*--------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+clear gv_result.<br />
+<br />
+DATA: gv_i TYPE i,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_j&nbsp;TYPE&nbsp;i.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*DO&nbsp;9&nbsp;TIMES.<br />
+*&nbsp;&nbsp;gv_i&nbsp;=&nbsp;sy-index.&nbsp;"gv_i에&nbsp;증가하는&nbsp;인덱스값을&nbsp;준다."<br />
+*&nbsp;&nbsp;WRITE:&nbsp;/&nbsp;gv_i,&nbsp;'단'.<br />
+*<br />
+*&nbsp;&nbsp;DO&nbsp;9&nbsp;TIMES.&nbsp;"안쪽&nbsp;DO&nbsp;반복&nbsp;횟수<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;gv_j&nbsp;=&nbsp;sy-index.<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;gv_result&nbsp;=&nbsp;gv_i&nbsp;*&nbsp;gv_j.<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;WRITE:&nbsp;/&nbsp;gv_i,&nbsp;'*',&nbsp;gv_j,&nbsp;'=',&nbsp;gv_result.<br />
+*&nbsp;&nbsp;ENDDO.<br />
+*<br />
+*ENDDO.<br />
+<br />
+*--------------------------------------------------------------------*<br />
+*&nbsp;WHILE문<br />
+*--------------------------------------------------------------------*<br />
+<br />
+*gv_val1&nbsp;=&nbsp;2.<br />
+*gv_val2&nbsp;=&nbsp;1.<br />
+*<br />
+*WHILE&nbsp;gv_val1&nbsp;LE&nbsp;9.<br />
+*&nbsp;&nbsp;WHILE&nbsp;gv_val2&nbsp;LE&nbsp;9.<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;gv_result&nbsp;=&nbsp;gv_val1&nbsp;*&nbsp;gv_val2.<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;WRITE:&nbsp;/&nbsp;gv_val1,&nbsp;'*'&nbsp;,&nbsp;gv_val2,&nbsp;'='&nbsp;,&nbsp;gv_result.<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;gv_val2&nbsp;+=&nbsp;1.<br />
+*&nbsp;&nbsp;ENDWHILE.<br />
+*&nbsp;&nbsp;WRITE:&nbsp;/&nbsp;sy-uline.<br />
+*&nbsp;&nbsp;gv_val2&nbsp;=&nbsp;1.<br />
+*&nbsp;&nbsp;gv_val1&nbsp;+=&nbsp;1.<br />
+*ENDWHILE.<br />
+<br />
+*--------------------------------------------------------------------*<br />
+*&nbsp;DO문<br />
+*--------------------------------------------------------------------*<br />
+<br />
+*DO.<br />
+*&nbsp;&nbsp;IF&nbsp;gv_val1&nbsp;GE&nbsp;10.<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;EXIT.<br />
+*&nbsp;&nbsp;ENDIF.<br />
+*&nbsp;&nbsp;DO.<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;IF&nbsp;gv_val2&nbsp;GE&nbsp;10.<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EXIT.<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;ENDIF.<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;gv_result&nbsp;=&nbsp;gv_val1&nbsp;*&nbsp;gv_val2.<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;WRITE:&nbsp;/&nbsp;gv_val1,&nbsp;'*'&nbsp;,&nbsp;gv_val2,&nbsp;'='&nbsp;,&nbsp;gv_result.<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;gv_val2&nbsp;+=&nbsp;1.<br />
+*&nbsp;&nbsp;ENDDO.<br />
+*&nbsp;&nbsp;WRITE:&nbsp;/&nbsp;sy-uline.<br />
+*&nbsp;&nbsp;gv_val2&nbsp;=&nbsp;1.<br />
+*&nbsp;&nbsp;gv_val1&nbsp;+=&nbsp;1.<br />
+*ENDDO.<br />
+<br />
+*--------------------------------------------------------------------*<br />
+*&nbsp;DO&nbsp;TIMES&nbsp;문<br />
+*--------------------------------------------------------------------*<br />
+<br />
+*DO&nbsp;8&nbsp;TIMES.<br />
+*&nbsp;&nbsp;DO&nbsp;9&nbsp;TIMES.<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;gv_result&nbsp;=&nbsp;gv_val1&nbsp;*&nbsp;gv_val2.<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;WRITE:&nbsp;/&nbsp;gv_val1,&nbsp;'*'&nbsp;,&nbsp;gv_val2,&nbsp;'='&nbsp;,&nbsp;gv_result.<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;gv_val2&nbsp;+=&nbsp;1.<br />
+*&nbsp;&nbsp;ENDDO.<br />
+*&nbsp;&nbsp;WRITE:&nbsp;/&nbsp;sy-uline.<br />
+*&nbsp;&nbsp;gv_val2&nbsp;=&nbsp;1.<br />
+*&nbsp;&nbsp;gv_val1&nbsp;+=&nbsp;1.<br />
+*ENDDO.<br />
+<br />
+*--------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+"sy-index를 사용한 2단부터 시작하는 구구단"<br />
+   </div>
+   <div class="codeComment">
+*--------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+clear gv_result.<br />
+<br />
+DATA: gv_i2 TYPE i,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_j2&nbsp;TYPE&nbsp;i.<br />
+<br />
+gv_i = 2.<br />
+DO 9 TIMES.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;DO&nbsp;9&nbsp;TIMES.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_j&nbsp;=&nbsp;sy-index.&nbsp;"안쪽&nbsp;DO&nbsp;반복&nbsp;횟수<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_result&nbsp;=&nbsp;gv_i&nbsp;*&nbsp;gv_j.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WRITE:&nbsp;/&nbsp;gv_i,&nbsp;'*',&nbsp;gv_j,&nbsp;'=',&nbsp;gv_result.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ENDDO.<br />
+&nbsp;&nbsp;gv_i&nbsp;+=&nbsp;1.<br />
+&nbsp;&nbsp;WRITE:&nbsp;/&nbsp;gv_i,&nbsp;'단'.<br />
+<br />
+ENDDO.<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.5.5 - E.G.Mellodew. 1998-2026. Sap Release 758</td>
+   </tr>
+</table>
+</body>
+</html>

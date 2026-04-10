@@ -1,0 +1,129 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=UTF-8" />
+<link href="http://cdn.jsdelivr.net/gh/joungkyun/font-d2coding/d2coding.css" rel="stylesheet" type="text/css">
+<link href="/path/d2coding.css" rel="stylesheet" type="text/css">
+<title>GET_GL_OPEN_ITEM</title>
+<style type="text/css">
+body {  font-family: D2Coding, 'D2 coding', monospace; }
+.code{ color:#bcbec4; font-size:14px; background-color:#1e1f22; padding-left: 10px }
+  .codeComment { color:#7a7e85; font-size:14px; background-color:#1e1f22; padding-left: 10px }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: GET_GL_OPEN_ITEM</h2>
+<h3> Description: </h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+**************************************************************************<br />
+*&nbsp;&nbsp;&nbsp;Method&nbsp;attributes.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*<br />
+**************************************************************************<br />
+   </div>
+   <div class="code">
+Instantiation: Public<br />
+   </div>
+   <div class="codeComment">
+**************************************************************************<br />
+<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;METHOD&nbsp;:&nbsp;get_gl_open_item&nbsp;BY&nbsp;DATABASE&nbsp;PROCEDURE&nbsp;FOR&nbsp;HDB&nbsp;LANGUAGE&nbsp;SQLSCRIPT<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;USING&nbsp;bsis.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;declaRE&nbsp;lv_index&nbsp;intEGER&nbsp;:=&nbsp;0;<br />
+&nbsp;&nbsp;&nbsp;&nbsp;declare&nbsp;bukrs&nbsp;&nbsp;&nbsp;&nbsp;nvarchar(&nbsp;4&nbsp;)&nbsp;array;<br />
+&nbsp;&nbsp;&nbsp;&nbsp;declare&nbsp;hkont&nbsp;&nbsp;&nbsp;&nbsp;nvarchar(&nbsp;10&nbsp;)&nbsp;array;<br />
+&nbsp;&nbsp;&nbsp;&nbsp;declare&nbsp;belnr&nbsp;&nbsp;&nbsp;&nbsp;nvarchar(&nbsp;10&nbsp;)&nbsp;array;<br />
+&nbsp;&nbsp;&nbsp;&nbsp;declare&nbsp;gjahr&nbsp;&nbsp;&nbsp;&nbsp;nvarchar(&nbsp;4&nbsp;)&nbsp;array;<br />
+&nbsp;&nbsp;&nbsp;&nbsp;declare&nbsp;budat&nbsp;&nbsp;&nbsp;&nbsp;nvarchar(&nbsp;8&nbsp;)&nbsp;array;<br />
+&nbsp;&nbsp;&nbsp;&nbsp;declare&nbsp;blart&nbsp;&nbsp;&nbsp;&nbsp;nvarchar(&nbsp;2&nbsp;)&nbsp;array;<br />
+&nbsp;&nbsp;&nbsp;&nbsp;declare&nbsp;waers&nbsp;&nbsp;&nbsp;&nbsp;nvarchar(&nbsp;5&nbsp;)&nbsp;array;<br />
+&nbsp;&nbsp;&nbsp;&nbsp;declare&nbsp;wrbtr&nbsp;&nbsp;&nbsp;&nbsp;decimal(&nbsp;23,&nbsp;2&nbsp;)&nbsp;array;<br />
+&nbsp;&nbsp;&nbsp;&nbsp;declare&nbsp;division&nbsp;nvarchar(&nbsp;20&nbsp;)&nbsp;array;<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;deCLARE&nbsp;cursor&nbsp;lt_open&nbsp;for&nbsp;select&nbsp;bukrs,hkont,belnr,gjahr,budat,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;blart,waers,wrbtr<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;from&nbsp;bsis<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;where&nbsp;mandt&nbsp;=&nbsp;session_context(&nbsp;'CLIENT'&nbsp;)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and&nbsp;bukrs&nbsp;=&nbsp;:iv_bukrs<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and&nbsp;gjahr&nbsp;=&nbsp;:iv_gjahr;<br />
+<br />
+&nbsp;&nbsp;&nbsp;for&nbsp;ls_open&nbsp;as&nbsp;lt_open&nbsp;do<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;lv_index&nbsp;:=&nbsp;lv_index&nbsp;+1;<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;bukrs[&nbsp;lv_index&nbsp;]&nbsp;&nbsp;&nbsp;:=&nbsp;ls_open.bukrs;<br />
+&nbsp;&nbsp;&nbsp;&nbsp;hkont[&nbsp;lv_index&nbsp;]&nbsp;&nbsp;&nbsp;:=&nbsp;ls_open.hkont;<br />
+&nbsp;&nbsp;&nbsp;&nbsp;belnr[&nbsp;lv_index&nbsp;]&nbsp;&nbsp;&nbsp;:=&nbsp;ls_open.belnr;<br />
+&nbsp;&nbsp;&nbsp;&nbsp;gjahr[&nbsp;lv_index&nbsp;]&nbsp;&nbsp;&nbsp;:=&nbsp;ls_open.gjahr;<br />
+&nbsp;&nbsp;&nbsp;&nbsp;budat[&nbsp;lv_index&nbsp;]&nbsp;&nbsp;&nbsp;:=&nbsp;ls_open.budat;<br />
+&nbsp;&nbsp;&nbsp;&nbsp;blart[&nbsp;lv_index&nbsp;]&nbsp;&nbsp;&nbsp;:=&nbsp;ls_open.blart;<br />
+&nbsp;&nbsp;&nbsp;&nbsp;waers[&nbsp;lv_index&nbsp;]&nbsp;&nbsp;&nbsp;:=&nbsp;ls_open.waers;<br />
+&nbsp;&nbsp;&nbsp;&nbsp;wrbtr[&nbsp;lv_index&nbsp;]&nbsp;&nbsp;&nbsp;:=&nbsp;ls_open.wrbtr;<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;ls_open.waers&nbsp;=&nbsp;'EUR'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;then&nbsp;division[&nbsp;lv_index&nbsp;]&nbsp;:=&nbsp;'Europe';<br />
+&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;if;<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;IF&nbsp;ls_open.waers&nbsp;=&nbsp;'KRW'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;then&nbsp;division[&nbsp;lv_index&nbsp;]&nbsp;:=&nbsp;'Asia';<br />
+&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;if;<br />
+<br />
+&nbsp;&nbsp;&nbsp;END&nbsp;for;<br />
+<br />
+&nbsp;&nbsp;&nbsp;et_open&nbsp;=&nbsp;unnest&nbsp;(&nbsp;:bukrs,&nbsp;:hkont,&nbsp;:belnr,&nbsp;:gjahr,&nbsp;:budat,:blart,&nbsp;:waers,:division,:wrbtr)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AS&nbsp;(&nbsp;"BUKRS","HKONT","BELNR","GJAHR","BUDAT","BLART","WAERS","DIVISION","WRBTR"&nbsp;);<br />
+<br />
+&nbsp;&nbsp;ENDMETHOD.<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.4.6 - E.G.Mellodew. 1998-2026. Sap Release 758</td>
+   </tr>
+</table>
+</body>
+</html>

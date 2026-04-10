@@ -1,0 +1,132 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=UTF-8" />
+<link href="http://cdn.jsdelivr.net/gh/joungkyun/font-d2coding/d2coding.css" rel="stylesheet" type="text/css">
+<link href="/path/d2coding.css" rel="stylesheet" type="text/css">
+<title>ZRT13_PRAC_00</title>
+<style type="text/css">
+body {  font-family: D2Coding, 'D2 coding', monospace; }
+.code{ color:#bcbec4; font-size:14px; background-color:#1e1f22; padding-left: 10px }
+  .codeComment { color:#7a7e85; font-size:14px; background-color:#1e1f22; padding-left: 10px }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: ZRT13_PRAC_00</h2>
+<h3> Description: [T13] New Syntax - 2025.12.01</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Report&nbsp;ZRT13_PRAC_00<br />
+*&---------------------------------------------------------------------*<br />
+*&<br />
+*&---------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+REPORT zrt13_prac_00.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**********************************************************************<br />
+*&nbsp;개요<br />
+**********************************************************************<br />
+*&nbsp;New&nbsp;Syntax는&nbsp;왜&nbsp;좋은걸까?<br />
+*&nbsp;1.&nbsp;편하다.&nbsp;기본적으로&nbsp;인라인&nbsp;문법이&nbsp;적용되기에&nbsp;빠른&nbsp;코딩이&nbsp;가능하다.<br />
+*&nbsp;Local&nbsp;변수를&nbsp;선언하는데&nbsp;매우&nbsp;용이하다.<br />
+<br />
+*--&nbsp;Old&nbsp;Syntax<br />
+   </div>
+   <div class="code">
+DATA lv_int1 TYPE i.<br />
+lv_int1 = 12345.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;New&nbsp;Syntax<br />
+   </div>
+   <div class="code">
+DATA(lv_int2) = 12345.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;2.&nbsp;Work&nbsp;Area를&nbsp;생략한다.<br />
+*&nbsp;기존&nbsp;Internal&nbsp;Table&nbsp;-&gt;&nbsp;Work&nbsp;Area&nbsp;-&gt;&nbsp;Variable에서&nbsp;Work&nbsp;Area&nbsp;과정을&nbsp;생략한다.<br />
+<br />
+   </div>
+   <div class="code">
+DATA gt_scarr1 TYPE TABLE OF scarr.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;Old&nbsp;Syntax<br />
+   </div>
+   <div class="code">
+DATA : gs_scarr1 LIKE LINE OF gt_scarr1.<br />
+CLEAR gs_scarr1.<br />
+gs_scarr1-carrid    = 'AA'.<br />
+gs_scarr1-carrname  = 'American Airlines'.<br />
+gs_scarr1-currcode  = 'USD'.<br />
+gs_scarr1-url       = 'http://www.aa.com'.<br />
+APPEND gs_scarr1 TO gt_scarr1.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;New&nbsp;Syntax<br />
+   </div>
+   <div class="code">
+gt_scarr1 = VALUE #( BASE gt_scarr1<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(&nbsp;carrid&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;'AA'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;carrname&nbsp;&nbsp;=&nbsp;'American&nbsp;Airlines'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;currcode&nbsp;&nbsp;=&nbsp;'USD'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;url&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;'http://www.aa.com'&nbsp;)&nbsp;).<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.4.6 - E.G.Mellodew. 1998-2026. Sap Release 758</td>
+   </tr>
+</table>
+</body>
+</html>

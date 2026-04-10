@@ -1,0 +1,133 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=UTF-8" />
+<link href="http://cdn.jsdelivr.net/gh/joungkyun/font-d2coding/d2coding.css" rel="stylesheet" type="text/css">
+<link href="/path/d2coding.css" rel="stylesheet" type="text/css">
+<title>ZRT13_PRAC_31</title>
+<style type="text/css">
+body {  font-family: D2Coding, 'D2 coding', monospace; }
+.code{ color:#bcbec4; font-size:14px; background-color:#1e1f22; padding-left: 10px }
+  .codeComment { color:#7a7e85; font-size:14px; background-color:#1e1f22; padding-left: 10px }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: ZRT13_PRAC_31</h2>
+<h3> Description: Program ZRT13_PRAC_31</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Report&nbsp;ZRT13_PRAC_31<br />
+*&---------------------------------------------------------------------*<br />
+*&<br />
+*&---------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+REPORT zrt13_prac_31.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;Data를&nbsp;담을&nbsp;itab과&nbsp;wa<br />
+   </div>
+   <div class="code">
+DATA : BEGIN OF gs_scarr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;carrid&nbsp;&nbsp;&nbsp;TYPE&nbsp;&nbsp;s_carr_id,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;carrname&nbsp;TYPE&nbsp;s_carrname,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;currcode&nbsp;TYPE&nbsp;s_currcode,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;url&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;&nbsp;s_carrurl,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;OF&nbsp;gs_scarr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_scarr&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_scarr.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;Data를&nbsp;옮겨담을&nbsp;itab과&nbsp;wa<br />
+   </div>
+   <div class="code">
+DATA : gt_copy TYPE TABLE OF scarr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_copy&nbsp;TYPE&nbsp;scarr.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;itab&nbsp;간의&nbsp;Data&nbsp;이동<br />
+   </div>
+   <div class="code">
+SELECT<br />
+&nbsp;&nbsp;FROM&nbsp;scarr<br />
+&nbsp;&nbsp;FIELDS&nbsp;carrid,&nbsp;carrname,&nbsp;currcode,&nbsp;url<br />
+&nbsp;&nbsp;INTO&nbsp;CORRESPONDING&nbsp;FIELDS&nbsp;OF&nbsp;TABLE&nbsp;@gt_scarr<br />
+&nbsp;&nbsp;UP&nbsp;TO&nbsp;5&nbsp;ROWS.<br />
+<br />
+gt_copy = VALUE #( ( mandt = 100 ) ).<br />
+<br />
+gt_copy  = CORRESPONDING #( BASE ( gt_copy ) gt_scarr ).<br />
+<br />
+BREAK-POINT.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;wa&nbsp;간의&nbsp;Data&nbsp;이동<br />
+   </div>
+   <div class="code">
+gt_copy[ 1 ]  = CORRESPONDING #( BASE ( gt_copy[ 1 ] ) gt_scarr[ 1 ] ).<br />
+<br />
+SELECT SINGLE<br />
+&nbsp;&nbsp;&nbsp;&nbsp;FROM&nbsp;scarr<br />
+&nbsp;&nbsp;FIELDS&nbsp;carrid,&nbsp;carrname,&nbsp;currcode,&nbsp;url<br />
+&nbsp;&nbsp;&nbsp;&nbsp;INTO&nbsp;@gs_scarr.<br />
+<br />
+gs_copy = VALUE #( mandt = 100 ).<br />
+<br />
+gs_copy = CORRESPONDING #( BASE ( gs_copy ) gs_scarr ).<br />
+<br />
+BREAK-POINT.<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.4.6 - E.G.Mellodew. 1998-2026. Sap Release 758</td>
+   </tr>
+</table>
+</body>
+</html>

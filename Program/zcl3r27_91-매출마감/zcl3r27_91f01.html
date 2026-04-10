@@ -1,0 +1,546 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<html>
+<head>
+<title>ZCL3R27_91F01</title>
+</head>
+<body bgcolor="#FFFFE0">
+<font size="3" face = "Arial" color="#000000"><b>Code listing for: ZCL3R27_91F01</b></font>
+<br>
+<font size="3" face = "Arial" color="#000000"><b>Description:  Include ZCL3R27_91F01</b></font>
+<hr>
+<pre width="100">
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Include          ZCL3R27_91F01</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form third</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM get_main_data .
+
+  CLEAR : gt_result.
+  SELECT *
+  FROM ztsales_27
+  INTO CORRESPONDING FIELDS OF TABLE gt_result
+  WHERE bukrs = pa_bukrs
+    AND z_erdat IN so_erdat
+    AND kunnr   IN so_kunnr
+    AND zsicon  IN gt_zsicon
+    ORDER BY kunnr.
+
+  CLEAR gt_zsicon.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form icon_data</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM icon_data .
+
+  DATA : lv_tabix TYPE sy-tabix.
+
+  LOOP AT gt_result INTO gs_result.
+
+    lv_tabix = sy-tabix.
+
+    CASE gs_result-zsicon. " DB의 플래그 값 기준
+      WHEN ' '. " 미마감 (초기값)
+        gs_result-icon = icon_led_red.    " 빨강 동그라미
+      WHEN '1'. " 마감 완료
+        gs_result-icon = icon_led_yellow. " 노랑 세모
+      WHEN '2'. " 최종 확정
+        gs_result-icon = icon_complete.   " 깃발 처리
+      WHEN '3'. " 발행 확정
+        gs_result-icon = icon_presence.   " 발행 완료 상태
+    ENDCASE.
+
+    MODIFY gt_result FROM gs_result INDEX lv_tabix TRANSPORTING icon.
+
+  ENDLOOP.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form display_data</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM display_data .
+
+  DATA : lv_cnt TYPE i.
+
+  IF go_main_cont IS NOT BOUND.
+    PERFORM m_create_object.
+    PERFORM m_layout_data.
+    CLEAR gt_fcat.
+    PERFORM m_field_catalog USING : 'X' 'ICON'       'ICON'       'C' ' ',
+                                    'X' 'VBELN'      'ZTSALES_27' 'C' ' ',
+                                    'X' 'BUKRS'      'ZTSALES_27' 'C' ' ',
+                                    'X' 'BUPLA'      'ZTSALES_27' 'C' ' ',
+                                    ' ' 'KUNNR'      'ZTSALES_27' 'C' ' ',
+                                    ' ' 'KUNNR_NM'   'ZTSALES_27' ' ' 'X',
+                                    ' ' 'Z_ERDAT'    'ZTSALES_27' ' ' ' ',
+                                    ' ' 'BUDAT'      'ZTSALES_27' ' ' ' ',
+                                    ' ' 'MATNR'      'ZTSALES_27' ' ' 'X',
+                                    ' ' 'MATNR_NM'   'ZTSALES_27' ' ' 'X',
+                                    ' ' 'NETWR'      'ZTSALES_27' ' ' ' ',
+                                    ' ' 'WAERK'      'ZTSALES_27' 'C' ' '.
+    PERFORM m_register.
+    PERFORM m_toolbar_data.
+
+    PERFORM m_first_method.
+
+  ENDIF.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form M_create_object</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM m_create_object .
+<font color ="#0000FF">*---Create cont</font>
+  CREATE OBJECT go_main_cont
+    EXPORTING
+      side      = go_main_cont-&gt;dock_at_top
+      extension = 5000.
+
+<font color ="#0000FF">*---Create grid</font>
+  CREATE OBJECT go_main_grid
+    EXPORTING
+      i_parent = go_main_cont.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form M_layout_data</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM m_layout_data .
+<font color ="#0000FF">*---layout data</font>
+  gs_layout-zebra         = 'X'.
+  gs_layout-cwidth_opt    = 'A'.
+  gs_layout-sel_mode      = 'D'.
+  gs_layout-stylefname    = 'CELLTAB'.
+<font color ="#0000FF">*  gs_layout-totals_bef    = 'X'.</font>
+
+<font color ="#0000FF">*---variant data</font>
+  gs_variant-report       = sy-repid.
+  gs_variant-handle       = 'A1'.
+
+<font color ="#0000FF">*---sort data</font>
+  CLEAR gs_sort.
+  gs_sort-fieldname       = 'KUNNR'.
+  gs_sort-subtot          = 'X'.
+  APPEND gs_sort TO gt_sort.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form M_field_catalog</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*&      --&gt; P_</font>
+<font color ="#0000FF">*&      --&gt; P_</font>
+<font color ="#0000FF">*&      --&gt; P_</font>
+<font color ="#0000FF">*&      --&gt; P_</font>
+<font color ="#0000FF">*&      --&gt; P_</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM m_field_catalog  USING    VALUE(pv_key)
+                               VALUE(pv_field)
+                               VALUE(pv_reftable)
+                               VALUE(pv_just)
+                               VALUE(pv_emph).
+
+  gs_fcat-key       = pv_key.
+  gs_fcat-fieldname = pv_field.
+  gs_fcat-ref_table = pv_reftable.
+  gs_fcat-just      = pv_just.
+  gs_fcat-emphasize = pv_emph.
+
+  CASE gs_fcat-fieldname.
+    WHEN 'ICON'.
+      gs_fcat-coltext     = '상태'.
+    WHEN 'NETWR'.
+      gs_fcat-do_sum      = 'X'.
+      gs_fcat-cfieldname  = 'WAERK'.
+    WHEN 'VBELN'.
+      gs_fcat-coltext     = '문서번호'.
+    WHEN 'BUKRS'.
+      gs_fcat-coltext     = '회사'.
+    WHEN 'BUPLA'.
+      gs_fcat-coltext     = '사업장'.
+    WHEN 'KUNNR_NM'.
+      gs_fcat-coltext     = '거래처'.
+    WHEN 'Z_ERDAT'.
+      gs_fcat-coltext     = '등록일'.
+    WHEN 'BUDAT'.
+      gs_fcat-coltext     = '처리일'.
+    WHEN 'MATNR'.
+      gs_fcat-coltext     = '상품코드'.
+    WHEN 'MATNR_NM'.
+      gs_fcat-coltext     = '상품명'.
+  ENDCASE.
+
+  APPEND gs_fcat TO gt_fcat.
+  CLEAR gs_fcat.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form M_register</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM m_register .
+<font color ="#0000FF">*---register method</font>
+  CALL METHOD go_main_grid-&gt;register_edit_event
+    EXPORTING
+      i_event_id = cl_gui_alv_grid=&gt;mc_evt_modified.
+
+<font color ="#0000FF">*---edit event</font>
+  CALL METHOD go_main_grid-&gt;set_ready_for_input
+    EXPORTING
+      i_ready_for_input = 0.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form M_toolbar_data</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM m_toolbar_data .
+  APPEND :
+           cl_gui_alv_grid=&gt;mc_fc_loc_insert_row TO gt_toolbar,
+           cl_gui_alv_grid=&gt;mc_fc_loc_delete_row TO gt_toolbar,
+           cl_gui_alv_grid=&gt;mc_fc_loc_append_row TO gt_toolbar,
+           cl_gui_alv_grid=&gt;mc_fc_loc_copy_row   TO gt_toolbar,
+           cl_gui_alv_grid=&gt;mc_fc_loc_cut        TO gt_toolbar,
+           cl_gui_alv_grid=&gt;mc_fc_loc_copy       TO gt_toolbar,
+           cl_gui_alv_grid=&gt;mc_mb_paste          TO gt_toolbar,
+           cl_gui_alv_grid=&gt;mc_fc_check          TO gt_toolbar,
+           cl_gui_alv_grid=&gt;mc_fc_refresh        TO gt_toolbar,
+           cl_gui_alv_grid=&gt;mc_fc_loc_undo       TO gt_toolbar.
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form M_First_method</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM m_first_method .
+  CALL METHOD go_main_grid-&gt;set_table_for_first_display
+    EXPORTING
+      is_variant                    = gs_variant
+      i_save                        = 'A'
+      i_default                     = 'X'
+      is_layout                     = gs_layout
+      it_toolbar_excluding          = gt_toolbar
+    CHANGING
+      it_outtab                     = gt_result
+      it_fieldcatalog               = gt_fcat
+      it_sort                       = gt_sort
+    EXCEPTIONS
+      invalid_parameter_combination = 1
+      program_error                 = 2
+      too_many_lines                = 3
+      OTHERS                        = 4.
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form make</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM make .
+  DATA: lt_index TYPE lvc_t_row,
+        ls_index TYPE lvc_s_row,
+        lt_roid  TYPE lvc_t_roid,
+        ls_roid  TYPE lvc_s_roid.
+
+  CLEAR : lt_index , ls_index.
+
+  CALL METHOD go_main_grid-&gt;get_selected_rows
+    IMPORTING
+      et_index_rows = lt_index
+      et_row_no     = lt_roid.
+
+  IF lt_index IS INITIAL.
+    MESSAGE s000 WITH TEXT-e01 DISPLAY LIKE 'E'.
+    EXIT.
+  ENDIF.
+
+  SORT : lt_index BY index DESCENDING,
+         lt_roid BY row_id DESCENDING.
+
+  LOOP AT lt_roid INTO ls_roid. "WHERE rowtype IS NOT INITIAL
+
+    IF ls_roid-sub_row_id IS NOT INITIAL.
+      MESSAGE s000 WITH TEXT-s12.
+      PERFORM refresh.
+      RETURN.
+    ENDIF.
+
+    CLEAR gs_result.
+    READ TABLE gt_result INTO gs_result INDEX ls_roid-row_id. "ls_index-index
+    IF gs_result-zsicon = ' '.
+      gs_result-zsicon  = '1'.
+      gs_result-icon    = icon_led_yellow.
+
+      UPDATE ztsales_27 SET zsicon = '1' WHERE vbeln = gs_result-vbeln.
+      MODIFY gt_result FROM gs_result INDEX ls_roid-row_id.
+
+    ELSEIF gs_result-zsicon = '1'.
+      MESSAGE s000 WITH TEXT-s11 DISPLAY LIKE 'E'.
+      RETURN.
+
+    ENDIF.
+
+  ENDLOOP.
+
+  IF sy-subrc = 0.
+    MESSAGE s000 WITH TEXT-s01.
+  ENDIF.
+
+  PERFORM refresh.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form clos</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM clos .
+  DATA: lt_index  TYPE lvc_t_row,
+        ls_index  TYPE lvc_s_row,
+        lv_total  TYPE netwr, " 합계 금액용
+        lv_cnt    TYPE i,
+        lv_answer,
+        lv_msg    TYPE string.
+
+  CALL METHOD go_main_grid-&gt;get_selected_rows
+    IMPORTING
+      et_index_rows = lt_index.
+
+  READ TABLE lt_index INTO ls_index WITH KEY ls_index-index.
+  IF lt_index IS INITIAL.
+    MESSAGE s000 WITH TEXT-e02 DISPLAY LIKE 'E'.
+    EXIT.
+  ELSEIF ls_index-rowtype IS NOT INITIAL.
+    MESSAGE s008 WITH TEXT-e03 DISPLAY LIKE 'E'.
+    EXIT.
+  ENDIF.
+
+  CLEAR: lv_total, lv_cnt.
+  SORT : lt_index BY index DESCENDING.
+
+  LOOP AT lt_index INTO ls_index. "사용자 선택하는 테이블 인덱스 기준
+    IF ls_index-index = 0.
+      CONTINUE.
+    ELSEIF ls_index-rowtype IS NOT INITIAL."인터널 테이블에 없는 행 선택시 continue로 반복문 다시 수행
+      CONTINUE.
+    ENDIF.
+
+    CLEAR gs_result.
+    READ TABLE gt_result INTO gs_result INDEX ls_index-index.
+    IF gs_result-zsicon = '1'. " 마감 완료되어 인터널 테이블에 노랑 아이콘 들어온 것들만
+      lv_total = lv_total + gs_result-netwr. "합계 구하고
+      lv_cnt   = lv_cnt + 1. "행 갯수 구하고
+    ENDIF.
+
+  ENDLOOP.
+
+  IF lv_cnt = 0.
+    MESSAGE i000 WITH TEXT-i02. "선택한행 중에 리드테이블이 수행 안된경우
+    EXIT.
+  ENDIF.
+
+  lv_msg = |선택된 { lv_cnt } 건의 총 합계 금액은 { lv_total * 100 } 원 입니다. 확정하시겠습니까?|. "string (문자열) 변수에 변수+문자열 넣는 방법 -&gt; | 문자열 + { 변수 } |
+
+  CALL FUNCTION 'POPUP_TO_CONFIRM'
+    EXPORTING
+      titlebar      = '최종 확정 확인'
+      text_question = lv_msg
+    IMPORTING
+      answer        = lv_answer.
+
+  IF lv_answer = '1'. " [예] 클릭 시
+    LOOP AT lt_index INTO ls_index.
+      IF ls_index-index = 0.
+        CONTINUE.
+      ENDIF.                    "인터널 테이블에 없는 행 선택시 continue로 반복문 다시 수행
+
+      READ TABLE gt_result INTO gs_result INDEX ls_index-index.
+      IF gs_result-zsicon = '1'.
+        gs_result-zsicon  = '2'.      " 상태값 변경
+        gs_result-icon    = icon_complete.   "깃발 처리
+      ENDIF.
+
+      MODIFY gt_result FROM gs_result INDEX ls_index-index TRANSPORTING zsicon icon. "인터널 테이블에서 alv용 icon, db용 zsicon 데이터 바꾸기
+      UPDATE ztsales_27 SET zsicon = gs_result-zsicon WHERE vbeln = gs_result-vbeln. "DB테이블을 인터널 테이블의 icon과 맞춰주기
+
+    ENDLOOP.
+
+    MESSAGE s000 WITH TEXT-s02.
+
+  ELSE.
+    MESSAGE s005 DISPLAY LIKE 'E'.
+    EXIT.
+  ENDIF.
+
+  PERFORM refresh.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form refresh</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM refresh .
+
+  DATA : ls_stable TYPE lvc_s_stbl.
+
+  ls_stable-col   = abap_true.
+  ls_stable-row   = abap_true.
+
+  CALL METHOD go_main_grid-&gt;refresh_table_display
+    EXPORTING
+      is_stable = ls_stable.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form radio_condition</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM radio_condition .
+
+  CLEAR : gt_zsicon,gs_zsicon.
+
+  IF r_open = 'X'.
+    gs_zsicon-sign    = 'I'.
+    gs_zsicon-option  = 'EQ'.
+    gs_zsicon-low     = ' '.
+    APPEND gs_zsicon TO gt_zsicon.
+
+  ELSEIF r_close = 'X'.
+
+    gs_zsicon-sign    = 'I'.
+    gs_zsicon-option  = 'EQ'.
+    gs_zsicon-low     = '1'.
+    APPEND gs_zsicon TO gt_zsicon.
+
+    gs_zsicon-sign    = 'I'.
+    gs_zsicon-option  = 'EQ'.
+    gs_zsicon-low     = '2'.
+    APPEND gs_zsicon TO gt_zsicon.
+
+    gs_zsicon-sign    = 'I'.
+    gs_zsicon-option  = 'EQ'.
+    gs_zsicon-low     = '3'.
+    APPEND gs_zsicon TO gt_zsicon.
+
+  ELSEIF r_all = 'X'.
+
+    CLEAR gs_zsicon.
+
+  ENDIF.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form init_value</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM init_value .
+
+  sscrfields-functxt_01 = icon_bw_apd_visualization && '세금계산서 발행'.
+
+  sscrfields-functxt_02 =  icon_display_text && '발행계산서 조회'.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form go_t_code</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM go_t_code .
+
+  CASE sscrfields-ucomm.
+    WHEN 'FC01'.
+      CALL TRANSACTION 'ZCL3R27_90'.
+    WHEN 'FC02'.
+      CALL TRANSACTION 'ZCL3R27_92'.
+  ENDCASE.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form MESSAGE</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM message .
+  DATA : lt_roid TYPE lvc_t_roid,
+         ls_roid TYPE lvc_s_roid.
+
+  CALL METHOD go_main_grid-&gt;get_selected_rows
+    IMPORTING
+      et_row_no = lt_roid.
+
+  IF lt_roid IS INITIAL.
+    MESSAGE i000 WITH TEXT-i04.
+    EXIT.
+  ELSE.
+    MESSAGE i000 WITH TEXT-i03.
+  ENDIF.
+
+ENDFORM.
+</pre>
+<hr>
+<font size="2" face = "Sans Serif">Extracted by Direct Download Enterprise version 1.3.1 - E.G.Mellodew. 1998-2005 UK. Sap Release 758
+</font>
+</body>
+</html>

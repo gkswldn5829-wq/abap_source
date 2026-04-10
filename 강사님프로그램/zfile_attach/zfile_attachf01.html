@@ -1,0 +1,620 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<html>
+<head>
+<title>ZFILE_ATTACHF01</title>
+</head>
+<body bgcolor="#FFFFE0">
+<font size="3" face = "Arial" color="#000000"><b>Code listing for: ZFILE_ATTACHF01</b></font>
+<hr>
+<pre width="100">
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Include          ZFILE_ATTACHF01</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form set_init_value</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM set_init_value .
+
+  p_bukrs = '0001'.
+
+<font color ="#0000FF">*-- Set company name</font>
+  SELECT SINGLE butxt INTO p_butxt
+    FROM t001
+    WHERE bukrs EQ p_bukrs.
+
+<font color ="#0000FF">*-- Set posting date</font>
+  so_budat[] = VALUE #(
+                        ( sign    = 'I'
+                          option  = 'BT'
+                          low     = '20230901'
+                          high    = '20230930' )
+                      ).
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form modify_screen</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM modify_screen .
+
+  LOOP AT SCREEN.
+
+    CASE screen-group1.
+      WHEN 'BUT'.
+        screen-intensified  = 1.
+      WHEN 'BUK'.
+        screen-input  = 0.
+    ENDCASE.
+
+    MODIFY SCREEN.
+
+  ENDLOOP.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form get_base_data</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM get_base_data .
+
+  CLEAR gt_body.
+  SELECT * INTO CORRESPONDING FIELDS OF TABLE gt_body
+    FROM ztbkpf
+    WHERE bukrs EQ p_bukrs
+      AND budat IN so_budat
+      ORDER BY belnr ASCENDING.
+
+  IF gt_body IS INITIAL.
+    MESSAGE s037 DISPLAY LIKE 'E'.
+    STOP.
+  ENDIF.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form add_toolbar</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*&      --&gt; E_OBJECT</font>
+<font color ="#0000FF">*&      --&gt; E_INTERACTIVE</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM add_toolbar  USING po_object TYPE REF TO cl_alv_event_toolbar_set
+                        pv_interactive.
+
+  CLEAR pv_interactive.
+
+  _add_toolbar :   '3' ''     ''              ''             ''  '',
+                   ' ' 'ATCH' icon_attachment 'Attach file'  ''  ''.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form handle_user_command</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*&      --&gt; E_UCOMM</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM handle_user_command  USING pv_ucomm.
+
+  CASE pv_ucomm.
+    WHEN 'ATCH'.
+      PERFORM attach_file.
+  ENDCASE.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form attach_file</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM attach_file .
+<font color ="#0000FF">**********************************************************************</font>
+<font color ="#0000FF">* 첨부파일 정보는 선택된 항목 모두 동일해야 함</font>
+<font color ="#0000FF">* 첨부파일이 없는 항목과 있는 항목이 함께 선택되어서는 안됨</font>
+<font color ="#0000FF">**********************************************************************</font>
+  DATA : BEGIN OF lt_fileid OCCURS 0,
+           instid TYPE sibfboriid,
+         END OF lt_fileid.
+
+  DATA : lt_roid TYPE lvc_t_roid,
+         ls_roid TYPE lvc_s_roid.
+
+  DATA : ls_object TYPE sibflporb,
+         lv_instid TYPE sibfboriid,
+         lv_mode.
+
+  DATA : lt_instid TYPE TABLE OF srgbtbrel WITH HEADER LINE,
+         ls_ztbkpf TYPE ztbkpf,
+         lv_tabix  TYPE sy-tabix,
+         lv_lines  TYPE i.
+
+<font color ="#0000FF">*-- 선택행 없으면 오류</font>
+  CALL METHOD go_alv_grid-&gt;get_selected_rows
+    IMPORTING
+      et_row_no = lt_roid.
+
+  IF lt_roid IS INITIAL.
+    MESSAGE s001 WITH TEXT-e01 DISPLAY LIKE 'E'.
+    EXIT.
+  ENDIF.
+
+  lv_lines = lines( lt_roid ).
+
+  IF lv_lines GT 1.
+    MESSAGE s001 WITH TEXT-e02 DISPLAY LIKE 'E'.
+    EXIT.
+  ENDIF.
+
+  ls_roid = VALUE #( lt_roid[ 1 ] OPTIONAL ).
+
+  CLEAR gs_body.
+  gs_body = VALUE #( gt_body[ ls_roid-row_id ] OPTIONAL ).
+
+  CLEAR lv_instid.
+  lv_instid = p_bukrs && gs_body-belnr && gs_body-budat(4) && 'WO'.
+
+<font color ="#0000FF">*-- Make file instance id</font>
+  ls_object-typeid = 'ZCL301_DOC'. " 'ZCL3' + 조(01, 02, 03, 04) + '_DOC' 형식으로 구성할것
+  ls_object-catid  = 'BO'.
+  ls_object-instid = lv_instid.
+  lv_mode          = 'C'.
+
+<font color ="#0000FF">**********************************************************************</font>
+<font color ="#0000FF">* Attach the file</font>
+<font color ="#0000FF">**********************************************************************</font>
+  CALL FUNCTION 'GOS_ATTACHMENT_LIST_POPUP'
+    EXPORTING
+      is_object = ls_object
+      ip_mode   = lv_mode.
+
+<font color ="#0000FF">*-- Save check</font>
+  _init lt_instid.
+  SELECT * INTO CORRESPONDING FIELDS OF TABLE lt_instid
+    FROM srgbtbrel
+    WHERE typeid_a EQ ls_object-typeid
+      AND instid_a EQ lv_instid.
+
+  IF lt_instid[] IS INITIAL.
+    EXIT.
+  ENDIF.
+
+<font color ="#0000FF">*-- Set file icon</font>
+  LOOP AT lt_roid INTO ls_roid.
+
+    IF lt_instid[] IS NOT INITIAL.
+      gs_body = VALUE #( BASE gs_body attache    = icon_gos_services_attachment
+                                      attachment = lv_instid
+                       ).
+    ELSE.
+      CLEAR : gs_body-attache, gs_body-attachment.
+    ENDIF.
+
+    MODIFY gt_body FROM gs_body INDEX ls_roid-row_id
+                                TRANSPORTING attache attachment.
+
+  ENDLOOP.
+
+<font color ="#0000FF">*-- Update attach info</font>
+  UPDATE ztbkpf SET attachment = lv_instid
+    WHERE bukrs EQ gs_body-bukrs
+      AND gjahr EQ gs_body-gjahr
+      AND belnr EQ gs_body-belnr.
+
+  COMMIT WORK.
+
+  PERFORM refresh_table.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form event_top_of_page</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM event_top_of_page .
+
+  DATA : lr_dd_table TYPE REF TO cl_dd_table_element,
+         col_field   TYPE REF TO cl_dd_area,
+         col_value   TYPE REF TO cl_dd_area.
+
+  DATA : lv_text  TYPE sdydo_text_element,
+         lv_butxt TYPE t001-butxt.
+
+  CALL METHOD go_dyndoc_id-&gt;add_table
+    EXPORTING
+      no_of_columns = 2
+      border        = '0'
+    IMPORTING
+      table         = lr_dd_table.
+
+<font color ="#0000FF">*-- Set column</font>
+  CALL METHOD lr_dd_table-&gt;add_column
+    IMPORTING
+      column = col_field.
+
+  CALL METHOD lr_dd_table-&gt;add_column
+    IMPORTING
+      column = col_value.
+
+  lv_text = p_butxt.
+  PERFORM add_row USING lr_dd_table col_field col_value TEXT-i01 lv_text.
+
+<font color ="#0000FF">**********************************************************************</font>
+<font color ="#0000FF">* Posting date</font>
+<font color ="#0000FF">**********************************************************************</font>
+  CLEAR lv_text.
+  IF so_budat-high IS NOT INITIAL.
+    lv_text = so_budat-low(4) && '.' && so_budat-low+4(2) && '.' && so_budat-low+6(2) &&
+              '　~　' &&
+              so_budat-high(4) && '.' && so_budat-high+4(2) && '.' && so_budat-high+6(2).
+  ELSE.
+    lv_text = so_budat-low(4) && '.' && so_budat-low+4(2) && '.' && so_budat-low+6(2).
+  ENDIF.
+
+  IF so_budat[] IS INITIAL.
+    CLEAR lv_text.
+  ENDIF.
+
+  PERFORM add_row USING lr_dd_table col_field col_value TEXT-i02 lv_text.
+
+  PERFORM set_top_of_page.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form add_row</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*&      --&gt; LR_DD_TABLE</font>
+<font color ="#0000FF">*&      --&gt; COL_FIELD</font>
+<font color ="#0000FF">*&      --&gt; COL_VALUE</font>
+<font color ="#0000FF">*&      --&gt; P_</font>
+<font color ="#0000FF">*&      --&gt; LV_TEXT</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM add_row  USING pr_dd_table  TYPE REF TO cl_dd_table_element
+                    pv_col_field TYPE REF TO cl_dd_area
+                    pv_col_value TYPE REF TO cl_dd_area
+                    pv_field
+                    pv_text.
+
+  DATA : lv_text TYPE sdydo_text_element.
+
+<font color ="#0000FF">*-- Field.</font>
+  lv_text = pv_field.
+
+  CALL METHOD pv_col_field-&gt;add_text
+    EXPORTING
+      text         = lv_text
+      sap_emphasis = cl_dd_document=&gt;strong
+      sap_color    = cl_dd_document=&gt;list_heading_inv.
+
+  CALL METHOD pv_col_field-&gt;add_gap
+    EXPORTING
+      width = 3.
+
+<font color ="#0000FF">*-- Value.</font>
+  lv_text = pv_text.
+
+  CALL METHOD pv_col_value-&gt;add_text
+    EXPORTING
+      text         = lv_text
+      sap_emphasis = cl_dd_document=&gt;heading
+      sap_color    = cl_dd_document=&gt;list_negative_inv.
+
+  CALL METHOD pv_col_value-&gt;add_gap
+    EXPORTING
+      width = 3.
+
+  CALL METHOD pr_dd_table-&gt;new_row.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form set_top_of_page</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM set_top_of_page .
+
+<font color ="#0000FF">* Creating html control</font>
+  IF go_html_cntrl IS INITIAL.
+    CREATE OBJECT go_html_cntrl
+      EXPORTING
+        parent = go_top_container.
+  ENDIF.
+
+  CALL METHOD go_dyndoc_id-&gt;merge_document.
+  go_dyndoc_id-&gt;html_control = go_html_cntrl.
+
+<font color ="#0000FF">* Display document</font>
+  CALL METHOD go_dyndoc_id-&gt;display_document
+    EXPORTING
+      reuse_control      = 'X'
+      parent             = go_top_container
+    EXCEPTIONS
+      html_display_error = 1.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form display_screen</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM display_screen .
+
+  DATA : lv_cnt     TYPE i.
+
+  gs_variant = VALUE #( report  = sy-repid
+                        handle  = 'ZID' ).
+
+  IF go_container IS NOT BOUND.
+
+    CLEAR : gt_fcat, gs_fcat.
+    PERFORM set_field_catalog USING : 'X' 'BUKRS'   'BKPF' 'C' ' ',
+                                      'X' 'GJAHR'   'BKPF' 'C' ' ',
+                                      'X' 'BELNR'   'BKPF' 'C' ' ',
+                                      ' ' 'BUDAT'   'BKPF' 'C' ' ',
+                                      ' ' 'BLDAT'   'BKPF' 'C' ' ',
+                                      ' ' 'BKTXT'   'BKPF' ' ' 'X',
+                                      ' ' 'BLART'   'BKPF' 'C' ' ',
+                                      ' ' 'DMBTR'   'BSEG' ' ' ' ',
+                                      ' ' 'WAERS'   'BKPF' 'C' 'X',
+                                      ' ' 'ATTACHE' ' '    'C' ' '.
+
+    gs_layout = VALUE #( zebra      = abap_true
+                         cwidth_opt = abap_true
+                         sel_mode   = 'D' ).
+
+    PERFORM create_object.
+
+    SET HANDLER : lcl_event_handler=&gt;hotspot_click FOR go_alv_grid,
+                  lcl_event_handler=&gt;top_of_page   FOR go_alv_grid,
+                  lcl_event_handler=&gt;edit_toolbar  FOR go_alv_grid,
+                  lcl_event_handler=&gt;user_command  FOR go_alv_grid.
+
+    CALL METHOD go_alv_grid-&gt;set_table_for_first_display
+      EXPORTING
+        i_save          = 'A'
+        i_default       = 'X'
+        is_layout       = gs_layout
+        is_variant      = gs_variant
+      CHANGING
+        it_outtab       = gt_body
+        it_fieldcatalog = gt_fcat.
+
+    PERFORM register_event.
+
+    lv_cnt = lines( gt_body ).
+    MESSAGE s001 WITH lv_cnt '건이 조회되었습니다.'.
+
+  ELSE.
+    PERFORM refresh_table.
+  ENDIF.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form set_field_catalog</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*&      --&gt; P_</font>
+<font color ="#0000FF">*&      --&gt; P_</font>
+<font color ="#0000FF">*&      --&gt; P_</font>
+<font color ="#0000FF">*&      --&gt; P_</font>
+<font color ="#0000FF">*&      --&gt; P_</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM set_field_catalog  USING pv_key pv_field pv_table pv_just pv_emph.
+
+  gs_fcat = VALUE #( key        = pv_key
+                     fieldname  = pv_field
+                     ref_table  = pv_table
+                     just       = pv_just
+                     emphasize  = pv_emph ).
+
+  CASE pv_field.
+    WHEN 'DMBTR'.
+      gs_fcat-cfieldname = 'WAERS'.
+    WHEN 'ATTACHE'.
+      gs_fcat-coltext = 'Attach file'.
+      gs_fcat-hotspot = abap_true.
+  ENDCASE.
+
+  APPEND gs_fcat TO gt_fcat.
+  CLEAR gs_fcat.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form create_object</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM create_object .
+
+  CREATE OBJECT go_top_container
+    EXPORTING
+      repid     = sy-cprog
+      dynnr     = sy-dynnr
+      side      = go_top_container-&gt;dock_at_top
+      extension = 35.
+
+  CREATE OBJECT go_container
+    EXPORTING
+      repid     = sy-cprog
+      dynnr     = sy-dynnr
+      side      = go_container-&gt;dock_at_left
+      extension = 3000.
+
+  CREATE OBJECT go_alv_grid
+    EXPORTING
+      i_parent = go_container.
+
+<font color ="#0000FF">* Create TOP-Document</font>
+  CREATE OBJECT go_dyndoc_id
+    EXPORTING
+      style = 'ALV_GRID'.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form handle_hotspot_click</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*&      --&gt; E_ROW_ID</font>
+<font color ="#0000FF">*&      --&gt; E_COLUMN_ID</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM handle_hotspot_click  USING pv_row_id pv_column_id.
+
+  CLEAR gs_body.
+  gs_body = VALUE #( gt_body[ pv_row_id ] OPTIONAL ).
+
+  CASE pv_column_id.
+    WHEN 'BELNR'.
+      SET PARAMETER ID : 'BUK' FIELD gs_body-bukrs,
+                         'GJR' FIELD gs_body-gjahr,
+                         'BLN' FIELD gs_body-belnr.
+
+      CALL TRANSACTION 'FB03' AND SKIP FIRST SCREEN.
+
+    WHEN 'ATTACHE'.
+      PERFORM read_file USING pv_row_id.
+  ENDCASE.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form register_event</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM register_event .
+
+  CALL METHOD go_dyndoc_id-&gt;initialize_document
+    EXPORTING
+      background_color = cl_dd_area=&gt;col_textarea.
+
+  CALL METHOD go_alv_grid-&gt;list_processing_events
+    EXPORTING
+      i_event_name = 'TOP_OF_PAGE'
+      i_dyndoc_id  = go_dyndoc_id.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form refresh_table</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM refresh_table .
+
+  DATA : ls_stable  TYPE lvc_s_stbl.
+
+  ls_stable = VALUE #( col  = abap_true
+                       row  = abap_true ).
+
+  CALL METHOD go_alv_grid-&gt;refresh_table_display
+    EXPORTING
+      is_stable = ls_stable.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form read_file</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*&      --&gt; PV_ROW_ID</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM read_file  USING pv_row_id.
+
+  DATA : ls_object TYPE sibflporb,
+         lv_instid TYPE sibfboriid,
+         lv_mode.
+
+  DATA : lt_instid TYPE TABLE OF srgbtbrel WITH HEADER LINE.
+
+  CLEAR gs_body.
+  gs_body = VALUE #( gt_body[ pv_row_id ] OPTIONAL ).
+
+<font color ="#0000FF">**********************************************************************</font>
+<font color ="#0000FF">* Set Mode : C = Create, Modify. D = Display</font>
+<font color ="#0000FF">**********************************************************************</font>
+  IF gs_body-attache IS INITIAL.
+    EXIT.
+  ELSE.
+    lv_instid = gs_body-attachment.
+  ENDIF.
+
+  ls_object-typeid = 'ZCL301_DOC'.
+  ls_object-catid  = 'BO'.
+  ls_object-instid = lv_instid.
+  lv_mode          = 'D'.
+
+<font color ="#0000FF">**********************************************************************</font>
+<font color ="#0000FF">* Attach the file</font>
+<font color ="#0000FF">**********************************************************************</font>
+  CALL FUNCTION 'GOS_ATTACHMENT_LIST_POPUP'
+    EXPORTING
+      is_object = ls_object
+      ip_mode   = lv_mode.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form set_attach_info</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM set_attach_info .
+
+  FIELD-SYMBOLS : &lt;fs_file&gt; TYPE any,
+                  &lt;fs_icon&gt; TYPE any.
+
+  LOOP AT gt_body ASSIGNING FIELD-SYMBOL(&lt;ls_body&gt;).
+
+    ASSIGN COMPONENT : 'ATTACHMENT' OF STRUCTURE &lt;ls_body&gt; TO &lt;fs_file&gt;,
+                       'ATTACHE'    OF STRUCTURE &lt;ls_body&gt; TO &lt;fs_icon&gt;.
+
+    IF &lt;fs_file&gt; IS NOT INITIAL.
+      &lt;fs_icon&gt; = icon_gos_services_attachment.
+    ENDIF.
+
+  ENDLOOP.
+
+ENDFORM.
+</pre>
+<hr>
+<font size="2" face = "Sans Serif">Extracted by Direct Download Enterprise version 1.3.1 - E.G.Mellodew. 1998-2005 UK. Sap Release 758
+</font>
+</body>
+</html>

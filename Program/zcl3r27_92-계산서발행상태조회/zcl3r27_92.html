@@ -1,0 +1,76 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<html>
+<head>
+<title>ZCL3R27_92</title>
+</head>
+<body bgcolor="#FFFFE0">
+<font size="3" face = "Arial" color="#000000"><b>Code listing for: ZCL3R27_92</b></font>
+<br>
+<font size="3" face = "Arial" color="#000000"><b>Description:  [FI] 전자세금계산서 발행 상태 조회</b></font>
+<hr>
+<pre width="100">
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Report ZCL3R27_92</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*&</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+
+include <a href ="zcl3r27_92top.html">zcl3r27_92top</a>.    " Global Data
+
+include <a href ="zcl3r27_92s01.html">ZCL3R27_92s01</a>.  " PBO-Modules
+include <a href ="zcl3r27_92c01.html">ZCL3R27_92c01</a>.  " PBO-Modules
+include <a href ="zcl3r27_92o01.html">zcl3r27_92o01</a>.  " PBO-Modules
+include <a href ="zcl3r27_92i01.html">zcl3r27_92i01</a>.  " PAI-Modules
+include <a href ="zcl3r27_92f01.html">zcl3r27_92f01</a>.  " FORM-Routines
+
+<font color ="#0000FF">*----------------------------------------------------------------------*</font>
+<font color ="#0000FF">*AT SELECTION-SCREEN OUTPUT.</font>
+<font color ="#0000FF">*----------------------------------------------------------------------*</font>
+AT SELECTION-SCREEN OUTPUT.
+  PERFORM user_command.
+
+<font color ="#0000FF">*----------------------------------------------------------------------*</font>
+<font color ="#0000FF">*AT SELECTION-SCREEN.</font>
+<font color ="#0000FF">*----------------------------------------------------------------------*</font>
+AT SELECTION-SCREEN.
+  PERFORM to_t_code.
+
+<font color ="#0000FF">*----------------------------------------------------------------------*</font>
+<font color ="#0000FF">*START-OF-SELECTION.</font>
+<font color ="#0000FF">*----------------------------------------------------------------------*</font>
+START-OF-SELECTION.
+  PERFORM get_main_data.
+  PERFORM maping.
+  PERFORM read_table.
+
+  CALL SCREEN 100.
+
+<font color ="#0000FF">*GUI Texts</font>
+<font color ="#0000FF">*----------------------------------------------------------</font>
+<font color ="#0000FF">* TITLE100 --&gt; [FI] 전자세금계산서 발행 상태 조회</font>
+<font color ="#0000FF">* TITLE100 --&gt; [FI] 전자세금계산서 발행 상태 조회</font>
+
+<font color ="#0000FF">*Text elements</font>
+<font color ="#0000FF">*----------------------------------------------------------</font>
+<font color ="#0000FF">* S06 조회된 데이터가 없습니다.</font>
+<font color ="#0000FF">* T01 조회 조건</font>
+
+
+<font color ="#0000FF">*Selection texts</font>
+<font color ="#0000FF">*----------------------------------------------------------</font>
+<font color ="#0000FF">* SO_IDAT         발행 일자</font>
+<font color ="#0000FF">* SO_INVNR         계산서 번호</font>
+<font color ="#0000FF">* SO_KUNNR         고객 번호</font>
+
+
+<font color ="#0000FF">*Messages</font>
+<font color ="#0000FF">*----------------------------------------------------------</font>
+<font color ="#0000FF">*</font>
+<font color ="#0000FF">* Message class: ZMCL327</font>
+<font color ="#0000FF">*000   & & & &</font>
+</pre>
+<hr>
+<font size="2" face = "Sans Serif">Extracted by Direct Download Enterprise version 1.3.1 - E.G.Mellodew. 1998-2005 UK. Sap Release 758
+</font>
+</body>
+</html>

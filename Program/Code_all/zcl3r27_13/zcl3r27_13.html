@@ -1,0 +1,405 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=ISO-8859-1" />
+<title>ZCL3R27_13</title>
+<style type="text/css">
+.code{ font-family:"Courier New", Courier, monospace; color:#000; font-size:14px; background-color:#F2F4F7 }
+  .codeComment {font-family:"Courier New", Courier, monospace; color:#0000F0; font-size:14px; background-color:#F2F4F7 }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: ZCL3R27_13</h2>
+<h3> Description: [CL3 SQL Function</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Report&nbsp;ZCL3R27_13<br />
+*&---------------------------------------------------------------------*<br />
+*&<br />
+*&---------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+REPORT zcl3r27_13.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**********************************************************************<br />
+   </div>
+   <div class="code">
+"Internal table and Work area"<br />
+   </div>
+   <div class="codeComment">
+**********************************************************************<br />
+<br />
+   </div>
+   <div class="code">
+DATA : BEGIN OF gs_data,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cnt&nbsp;TYPE&nbsp;i,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;min&nbsp;TYPE&nbsp;sflight-seatsocc,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;max&nbsp;TYPE&nbsp;sflight-seatsocc,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sum&nbsp;TYPE&nbsp;sflight-price,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;OF&nbsp;gs_data.<br />
+<br />
+DATA : BEGIN OF gs_flight,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;carrid&nbsp;TYPE&nbsp;sflight-carrid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;connid&nbsp;TYPE&nbsp;sflight-connid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cnt&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;i,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;min&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;sflight-seatsocc,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;max&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;sflight-seatsocc,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sum&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;sflight-price,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;OF&nbsp;gs_flight,<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_flight&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_flight.<br />
+<br />
+DATA : BEGIN OF gs_data2,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;shkzg&nbsp;TYPE&nbsp;bsis-shkzg,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cnt&nbsp;&nbsp;&nbsp;TYPE&nbsp;i,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sum&nbsp;&nbsp;&nbsp;TYPE&nbsp;bsis-wrbtr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;OF&nbsp;gs_data2,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_data2&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_data2.<br />
+<br />
+DATA : BEGIN OF gs_data3,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;koart&nbsp;TYPE&nbsp;bseg-koart,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mwskz&nbsp;TYPE&nbsp;bseg-mwskz,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cnt&nbsp;&nbsp;&nbsp;TYPE&nbsp;i,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sum&nbsp;&nbsp;&nbsp;TYPE&nbsp;bseg-dmbtr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;OF&nbsp;gs_data3,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_data3&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_data3.<br />
+<br />
+   </div>
+   <div class="codeComment">
+********************************************************************<br />
+   </div>
+   <div class="code">
+"Begin of logic"<br />
+   </div>
+   <div class="codeComment">
+********************************************************************<br />
+   </div>
+   <div class="code">
+CLEAR : gs_data.<br />
+SELECT COUNT(*)         AS cnt<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MIN(&nbsp;seatsocc&nbsp;)&nbsp;AS&nbsp;min<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MAX(&nbsp;seatsocc&nbsp;)&nbsp;AS&nbsp;max<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUM(&nbsp;price&nbsp;)&nbsp;&nbsp;&nbsp;&nbsp;AS&nbsp;sum<br />
+&nbsp;&nbsp;FROM&nbsp;sflight&nbsp;AS&nbsp;a<br />
+&nbsp;&nbsp;INTO&nbsp;CORRESPONDING&nbsp;FIELDS&nbsp;OF&nbsp;gs_data<br />
+&nbsp;&nbsp;WHERE&nbsp;carrid&nbsp;EQ&nbsp;'LH'.<br />
+<br />
+<br />
+CLEAR gs_flight.<br />
+SELECT carrid connid<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;COUNT(*)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AS&nbsp;cnt<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MIN(&nbsp;seatsocc&nbsp;)&nbsp;AS&nbsp;min<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MAX(&nbsp;seatsocc&nbsp;)&nbsp;AS&nbsp;max<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUM(&nbsp;price&nbsp;)&nbsp;&nbsp;&nbsp;&nbsp;AS&nbsp;sum<br />
+FROM sflight<br />
+INTO CORRESPONDING FIELDS OF TABLE gt_flight<br />
+&nbsp;&nbsp;WHERE&nbsp;carrid&nbsp;EQ&nbsp;'LH'<br />
+&nbsp;&nbsp;GROUP&nbsp;BY&nbsp;carrid&nbsp;connid<br />
+&nbsp;&nbsp;ORDER&nbsp;BY&nbsp;carrid&nbsp;DESCENDING&nbsp;connid&nbsp;DESCENDING.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*cl_demo_output=&gt;display(&nbsp;gt_flight&nbsp;).<br />
+<br />
+<br />
+*--------------------------------------------------------------------*<br />
+*WRITE&nbsp;:&nbsp;gs_data-cnt,&nbsp;gs_data-min,&nbsp;gs_data-max,&nbsp;gs_data-sum.<br />
+*<br />
+*WRITE&nbsp;:&nbsp;sy-uline.<br />
+*<br />
+*LOOP&nbsp;AT&nbsp;gt_flight&nbsp;INTO&nbsp;gs_flight.<br />
+*<br />
+*&nbsp;&nbsp;WRITE&nbsp;:&nbsp;/&nbsp;gs_flight-carrid,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_flight-connid,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_flight-cnt,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_flight-min,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_flight-max,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_flight-sum.<br />
+*<br />
+*ENDLOOP.<br />
+<br />
+**********************************************************************<br />
+   </div>
+   <div class="code">
+"BSIS 테이블의 데이터를 집계하는 SQL 을 작성한다.<br />
+"1. BSIS의 전체 COUNT, WRBTR 의 SUM을 SELECT 한다.<br />
+"2. BSIS의 SHKZG (차/대)를 GROUP으로 지정하여 SELCECT 한다.<br />
+"3. 집계된 데이터를 출력한다.<br />
+   </div>
+   <div class="codeComment">
+**********************************************************************<br />
+<br />
+   </div>
+   <div class="code">
+CLEAR : gt_data2,gs_data2.<br />
+<br />
+SELECT<br />
+&nbsp;&nbsp;shkzg<br />
+&nbsp;&nbsp;COUNT(*)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AS&nbsp;cnt<br />
+&nbsp;&nbsp;SUM(&nbsp;wrbtr&nbsp;)&nbsp;AS&nbsp;sum<br />
+<br />
+&nbsp;&nbsp;FROM&nbsp;bsis<br />
+&nbsp;&nbsp;INTO&nbsp;CORRESPONDING&nbsp;FIELDS&nbsp;OF&nbsp;TABLE&nbsp;gt_data2<br />
+<br />
+&nbsp;&nbsp;GROUP&nbsp;BY&nbsp;shkzg.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*LOOP&nbsp;AT&nbsp;gt_data2&nbsp;INTO&nbsp;gs_data2.<br />
+*<br />
+*&nbsp;&nbsp;WRITE&nbsp;:&nbsp;/&nbsp;gs_data2-shkzg,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_data2-cnt,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_data2-sum.<br />
+*<br />
+*ENDLOOP.<br />
+<br />
+*cl_demo_output=&gt;display(&nbsp;gt_data2&nbsp;).<br />
+<br />
+**********************************************************************<br />
+   </div>
+   <div class="code">
+"BSEG테이블을 이용하여 아래의 조건을 SQL문으로 작성한다.<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;1.&nbsp;BSEG&nbsp;테이블의&nbsp;전체&nbsp;건수를&nbsp;집계한다.(Count)<br />
+*&nbsp;2.&nbsp;DMBTR&nbsp;을&nbsp;sum&nbsp;한다.<br />
+*&nbsp;3.&nbsp;집계&nbsp;기준은&nbsp;KOART&nbsp;MWSKZ&nbsp;필드를&nbsp;기준으로&nbsp;집계한다.<br />
+*&nbsp;4.&nbsp;SELECT&nbsp;조건은&nbsp;BUKRS(회사코드)&nbsp;=&nbsp;'1000'이다.<br />
+**********************************************************************<br />
+<br />
+   </div>
+   <div class="code">
+CLEAR : gt_data3,gs_data3.<br />
+<br />
+SELECT<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;koart&nbsp;"계정유형"<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mwskz&nbsp;"부가가치세&nbsp;코드"<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;COUNT(*)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AS&nbsp;cnt<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUM(&nbsp;dmbtr&nbsp;)&nbsp;AS&nbsp;sum<br />
+FROM bseg AS a<br />
+INTO CORRESPONDING FIELDS OF TABLE gt_data3<br />
+&nbsp;&nbsp;WHERE&nbsp;a~bukrs&nbsp;EQ&nbsp;1000<br />
+&nbsp;&nbsp;GROUP&nbsp;BY&nbsp;koart&nbsp;mwskz.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*LOOP&nbsp;AT&nbsp;gt_data3&nbsp;INTO&nbsp;gs_data3.<br />
+*<br />
+*&nbsp;&nbsp;WRITE&nbsp;:&nbsp;/&nbsp;gs_data3-KOART,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_data3-MWSKZ,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_data3-cnt,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_data3-sum.<br />
+*<br />
+*ENDLOOP.<br />
+<br />
+*cl_demo_output=&gt;display(&nbsp;gt_data3&nbsp;).<br />
+<br />
+*--------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+"single data 가져와서 독립된 필드에 넣기+ select single f1,f2...INto (v1,v2..) from<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;1-1&nbsp;변수&nbsp;선언으로&nbsp;테이블의&nbsp;데이터를&nbsp;변수에&nbsp;넣는다.<br />
+*--------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+DATA : gv_carrid   TYPE scarr-carrid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_carrname&nbsp;TYPE&nbsp;scarr-carrname,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_url&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;scarr-url.<br />
+<br />
+SELECT SINGLE carrid carrname url<br />
+&nbsp;&nbsp;FROM&nbsp;scarr<br />
+&nbsp;&nbsp;INTO&nbsp;(gv_carrid,gv_carrname,gv_url)<br />
+&nbsp;&nbsp;WHERE&nbsp;Carrid&nbsp;EQ&nbsp;'LH'.<br />
+<br />
+WRITE : / gv_carrid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_carrname,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_url.<br />
+<br />
+WRITE : sy-uline.<br />
+   </div>
+   <div class="codeComment">
+*--------------------------------------------------------------------*<br />
+*&nbsp;2-1&nbsp;워크아리아를&nbsp;통해&nbsp;테이블의&nbsp;데이터를&nbsp;워크아리아에&nbsp;넣는다.<br />
+*--------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+DATA : gs_spfli TYPE spfli.<br />
+CLEAR gs_spfli.<br />
+SELECT SINGLE carrid connid cityfrom cityto<br />
+&nbsp;&nbsp;INTO&nbsp;(&nbsp;gs_spfli-carrid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_spfli-connid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_spfli-cityfrom,<br />
+&nbsp;&nbsp;gs_spfli-cityto&nbsp;)<br />
+&nbsp;&nbsp;FROM&nbsp;spfli<br />
+&nbsp;&nbsp;WHERE&nbsp;carrid&nbsp;EQ&nbsp;'LH'.<br />
+<br />
+WRITE : /<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_spfli-carrid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_spfli-connid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_spfli-cityfrom,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_spfli-cityto.<br />
+<br />
+WRITE : sy-uline.<br />
+   </div>
+   <div class="codeComment">
+*--------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+"CSKT table 에서 kostl,ktext 의 값을 gv_kostl, gv_ktext 에 담는다.<br />
+   </div>
+   <div class="codeComment">
+*1-2&nbsp;변수&nbsp;선언을&nbsp;통해&nbsp;테이블&nbsp;속&nbsp;단일&nbsp;내용을&nbsp;변수에&nbsp;담는다.<br />
+*--------------------------------------------------------------------*<br />
+<br />
+   </div>
+   <div class="code">
+DATA : gv_kostl TYPE cskt-kostl,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_ktext&nbsp;TYPE&nbsp;cskt-ktext.<br />
+<br />
+SELECT SINGLE kostl ktext<br />
+&nbsp;&nbsp;FROM&nbsp;cskt<br />
+&nbsp;&nbsp;INTO&nbsp;(gv_kostl,gv_ktext).<br />
+<br />
+WRITE : /<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_kostl,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_ktext.<br />
+<br />
+WRITE : sy-uline.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--------------------------------------------------------------------*<br />
+*&nbsp;1.&nbsp;AUFK&nbsp;테이블을&nbsp;참조하는&nbsp;Work&nbsp;area&nbsp;를&nbsp;선언한다.<br />
+*&nbsp;2.&nbsp;AUFK&nbsp;Table&nbsp;에서&nbsp;AUFNR,&nbsp;AUART&nbsp;의&nbsp;값을&nbsp;해당&nbsp;Work&nbsp;area의&nbsp;AUFNR,&nbsp;AUART&nbsp;필드에&nbsp;담는다.<br />
+*&nbsp;2-2&nbsp;work&nbsp;area&nbsp;+&nbsp;INTO를&nbsp;통해&nbsp;독립&nbsp;데이터를&nbsp;넣는다."<br />
+*--------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+DATA : gs_aufk TYPE aufk.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;aufnr&nbsp;:&nbsp;오더번호<br />
+*&nbsp;auart&nbsp;:&nbsp;오더유형<br />
+<br />
+   </div>
+   <div class="code">
+SELECT SINGLE aufnr auart<br />
+&nbsp;&nbsp;FROM&nbsp;aufk&nbsp;as&nbsp;a<br />
+&nbsp;&nbsp;INTO&nbsp;(gs_aufk-aufnr,gs_aufk-auart)<br />
+&nbsp;&nbsp;WHERE&nbsp;a~aufnr&nbsp;eq&nbsp;'000100000030'.<br />
+<br />
+WRITE : /<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_aufk-aufnr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_aufk-auart.<br />
+<br />
+WRITE : sy-uline.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+"into table & appending table"<br />
+"case1) 같은 인터널 테이블에 추가로 데이터 덮어씌우기<br />
+   </div>
+   <div class="codeComment">
+*--------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+DATA : gt_spfli TYPE TABLE OF spfli.<br />
+<br />
+CLEAR gt_spfli.<br />
+<br />
+SELECT *<br />
+&nbsp;&nbsp;INTO&nbsp;CORRESPONDING&nbsp;FIELDS&nbsp;OF&nbsp;TABLE&nbsp;gt_spfli<br />
+&nbsp;&nbsp;FROM&nbsp;spfli<br />
+&nbsp;&nbsp;WHERE&nbsp;carrid&nbsp;eq&nbsp;'AA'.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*cl_demo_output=&gt;display(&nbsp;gt_spfli&nbsp;).<br />
+<br />
+   </div>
+   <div class="code">
+SELECT * "기존의 gt_spfli 덮어 씌우기용 select 구문 "<br />
+&nbsp;&nbsp;INTO&nbsp;CORRESPONDING&nbsp;FIELDS&nbsp;OF&nbsp;TABLE&nbsp;gt_spfli<br />
+&nbsp;&nbsp;FROM&nbsp;spfli<br />
+&nbsp;&nbsp;WHERE&nbsp;carrid&nbsp;eq&nbsp;'LH'.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;&nbsp;cl_demo_output=&gt;display(&nbsp;gt_spfli&nbsp;).<br />
+<br />
+   </div>
+   <div class="code">
+"case2) 데이터를 가진 인터널 테이블에 append를 이용해 데이터 추가하기<br />
+CLEAR : gt_spfli,gs_spfli.<br />
+<br />
+SELECT *<br />
+&nbsp;&nbsp;INTO&nbsp;CORRESPONDING&nbsp;FIELDS&nbsp;OF&nbsp;TABLE&nbsp;gt_spfli<br />
+&nbsp;&nbsp;FROM&nbsp;spfli<br />
+&nbsp;&nbsp;WHERE&nbsp;carrid&nbsp;eq&nbsp;'AA'.<br />
+&nbsp;&nbsp;cl_demo_output=&gt;display(&nbsp;gt_spfli&nbsp;).<br />
+<br />
+&nbsp;&nbsp;SELECT&nbsp;*<br />
+&nbsp;&nbsp;&nbsp;&nbsp;APPENDING&nbsp;CORRESPONDING&nbsp;FIELDS&nbsp;OF&nbsp;TABLE&nbsp;gt_spfli<br />
+&nbsp;&nbsp;&nbsp;&nbsp;FROM&nbsp;spfli<br />
+&nbsp;&nbsp;&nbsp;&nbsp;WHERE&nbsp;carrid&nbsp;eq&nbsp;'LH'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;cl_demo_output=&gt;display(&nbsp;gt_spfli&nbsp;).<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.5.5 - E.G.Mellodew. 1998-2026. Sap Release 758</td>
+   </tr>
+</table>
+</body>
+</html>

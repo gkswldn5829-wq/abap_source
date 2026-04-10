@@ -1,0 +1,93 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=UTF-8" />
+<link href="http://cdn.jsdelivr.net/gh/joungkyun/font-d2coding/d2coding.css" rel="stylesheet" type="text/css">
+<link href="/path/d2coding.css" rel="stylesheet" type="text/css">
+<title>DEFINE</title>
+<style type="text/css">
+body {  font-family: D2Coding, 'D2 coding', monospace; }
+.code{ color:#bcbec4; font-size:14px; background-color:#1e1f22; padding-left: 10px }
+  .codeComment { color:#7a7e85; font-size:14px; background-color:#1e1f22; padding-left: 10px }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: DEFINE</h2>
+<h3> Description: Redefined: Define method for model - needs to be implemented</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+**************************************************************************<br />
+*&nbsp;&nbsp;&nbsp;Method&nbsp;attributes.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*<br />
+**************************************************************************<br />
+   </div>
+   <div class="code">
+Instantiation: Public<br />
+   </div>
+   <div class="codeComment">
+**************************************************************************<br />
+<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;METHOD&nbsp;define.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;"&nbsp;1.&nbsp;먼저&nbsp;부모&nbsp;클래스의&nbsp;기본&nbsp;세팅을&nbsp;다&nbsp;불러옵니다.&nbsp;(필수)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;super-&gt;define(&nbsp;).<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;"&nbsp;2.&nbsp;내&nbsp;OData의&nbsp;Entity&nbsp;Type과&nbsp;Property를&nbsp;찾아옵니다.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;"&nbsp;(이름은&nbsp;대소문자&nbsp;정확히&nbsp;맞춰주세요.&nbsp;SEGW에&nbsp;적힌&nbsp;이름&nbsp;기준입니다.)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;DATA(lo_entity_type)&nbsp;=&nbsp;model-&gt;get_entity_type(&nbsp;'Document'&nbsp;).&nbsp;"&nbsp;엔티티&nbsp;이름<br />
+&nbsp;&nbsp;&nbsp;&nbsp;DATA(lo_property)&nbsp;=&nbsp;lo_entity_type-&gt;get_property(&nbsp;'Belnr'&nbsp;).&nbsp;"&nbsp;필드&nbsp;이름<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;"&nbsp;3.&nbsp;핵심!&nbsp;게이트웨이야,&nbsp;이&nbsp;필드는&nbsp;자동&nbsp;변환(0&nbsp;날림)&nbsp;절대&nbsp;하지&nbsp;마!<br />
+&nbsp;&nbsp;&nbsp;&nbsp;lo_property-&gt;disable_conversion(&nbsp;).<br />
+&nbsp;&nbsp;ENDMETHOD.<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.4.6 - E.G.Mellodew. 1998-2026. Sap Release 758</td>
+   </tr>
+</table>
+</body>
+</html>

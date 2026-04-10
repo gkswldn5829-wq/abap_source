@@ -1,0 +1,657 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<html>
+<head>
+<title>ZRC3_EXM_27_01F01</title>
+</head>
+<body bgcolor="#FFFFE0">
+<font size="3" face = "Arial" color="#000000"><b>Code listing for: ZRC3_EXM_27_01F01</b></font>
+<br>
+<font size="3" face = "Arial" color="#000000"><b>Description:  Include ZRC3_EXM_27_01F01</b></font>
+<hr>
+<pre width="100">
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Include          ZRC3_EXM_27_01F01</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form set_init_value</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM set_init_value .
+
+  pa_rbuk = '0001'.
+
+  pa_ryea = '2012'.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form get_main_data</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM get_main_data .
+<font color ="#0000FF">*---Add main data</font>
+  CLEAR : gt_result,gs_result. "최종 결과 테이블 사용전 클리어
+
+  SELECT ryear rbukrs belnr racct remark hsl rtcur post_yn "전체필드 셀렉트
+    INTO CORRESPONDING FIELDS OF TABLE gt_result  "메인 테이블에 이름별로 꽂아넣기
+    FROM ztc3_docu_27 "내 테이블로부터 데이터 가져옴
+    WHERE ryear = pa_ryea "파라미터 입력조건
+     AND rbukrs = pa_rbuk
+     AND belnr IN so_belnr. "셀렉트옵션즈 입력조건
+
+  IF gt_result IS INITIAL.  "엉뚱한 값 넣으면 stop 걸기
+    MESSAGE s003 DISPLAY LIKE 'E'.
+    STOP.
+  ENDIF.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form display_first</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM display_first .
+
+  IF go_main_cont IS NOT BOUND. "메인 컨테이너가 생성되지 않았다면을 바운드 조건으로 부여
+    PERFORM create_object.  "alv 띄우기 위한 객체 생성
+    PERFORM layout_data.  "layout 객체에 필요한 속성 append
+    CLEAR : gt_fcat,gs_fcat.  "필드 카탈로그 사용전 클리어
+    PERFORM field_catalog USING : 'X' 'RYEAR'   'ZTC3_DOCU_27' 'C' ' ',
+                                  'X' 'RBUKRS'  'ZTC3_DOCU_27' 'C' ' ',
+                                  'X' 'BELNR'   'ZTC3_DOCU_27' 'C' ' ',
+                                  ' ' 'RACCT'   ' '    ' ' ' ', "레퍼런스 테이블을주면 RACCT 필드 타입이 변해서 뉴메리컬이 안됨 때문에 10자리가 안채워져 일부러 공백
+                                  ' ' 'TXT50'   'SKAT'         ' ' 'X',
+                                  ' ' 'REMARK'  'ZTC3_DOCU_27' ' ' ' ',
+                                  ' ' 'HSL'     'ZTC3_DOCU_27' ' ' ' ',
+                                  ' ' 'RTCUR'   'ZTC3_DOCU_27' ' ' ' ',
+                                  ' ' 'POST_YN' 'ZTC3_DOCU_27' ' ' ' '.
+    PERFORM register. "편집속성 레지스터
+    PERFORM toolbar_data. "제외할 버튼 객체 append
+
+    SET HANDLER : lcl_event_handler=&gt;on_toolbar FOR go_main_grid, "사용할 이벤트가 동작할 alv 명시 작업
+                  lcl_event_handler=&gt;on_user    FOR go_main_grid,
+                  lcl_event_handler=&gt;on_live    FOR go_main_grid.
+
+    PERFORM call_first_screen. "첫 화면 출력 first 메소드
+
+  ENDIF.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form create_object</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM create_object .
+
+  CREATE OBJECT go_main_cont
+    EXPORTING
+      side      = go_main_cont-&gt;dock_at_left
+      extension = 5000.
+
+  CREATE OBJECT go_main_grid
+    EXPORTING
+      i_parent = go_main_cont.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form layout_data</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM layout_data .
+<font color ="#0000FF">*--layout 객체에 원하는 속성 부여</font>
+  gs_layout = VALUE #(      zebra  = 'X'  "줄무늬
+                        cwidth_opt = 'A'  "자동 줄맞춤
+                          sel_mode = 'D'  "셀 선택모드 ,여러행
+                        stylefname = 'CELLTAB' ). "스타일 객체 이름 명시
+
+<font color ="#0000FF">*---레이아웃이 저장될 variant</font>
+  gs_variant = VALUE #(  report = sy-repid "현재 프로그램 주소
+                         handle = '01' ). "레이아웃 저장 주소
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form field_catalog</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*&      --&gt; P_</font>
+<font color ="#0000FF">*&      --&gt; P_</font>
+<font color ="#0000FF">*&      --&gt; P_</font>
+<font color ="#0000FF">*&      --&gt; P_</font>
+<font color ="#0000FF">*&      --&gt; P_</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM field_catalog  USING    VALUE(pv_key)
+                             VALUE(pv_field)
+                             VALUE(pv_reftable)
+                             VALUE(pv_just)
+                             VALUE(pv_emph).
+
+  gs_fcat = VALUE #( key      = pv_key  "fcat 구조체에 매개변수 맵핑
+                    fieldname = pv_field
+                    ref_table = pv_reftable
+                      just    = pv_just
+                    emphasize = pv_emph ).
+
+  CASE gs_fcat-ref_table. "레퍼런스 테이블 공백짜리에 컬럼 텍스트 달아주기
+    WHEN ' '.
+      gs_fcat-coltext = '계정번호'.
+    WHEN OTHERS.
+  ENDCASE.
+
+  IF gs_fcat-fieldname = 'HSL'. "hsl 필드에 통화키  설정
+    gs_fcat-cfieldname  = 'RTCUR'.
+  ENDIF.
+
+  APPEND gs_fcat TO gt_fcat.  "메인 fcat에 데이터 어펜드
+  CLEAR gs_fcat.
+
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form get_text_data</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM get_text_data .
+  CLEAR : gt_skat,gs_skat. "텍스트 필드 데이터 가져오기 전 클리어
+
+  SELECT saknr txt50  "조인필드 + 텍스트필드 셀렉트
+    INTO CORRESPONDING FIELDS OF TABLE gt_skat  "텍스트 받아낼 인터널 테이블
+    FROM skat "skat 테이블로부터 데이터 가져옴
+    WHERE spras = 'E' "한국어 데이터가 없어서 sy-langu 대신 넣음
+    AND ktopl = 'INT' "계정과목표 조건
+    ORDER BY saknr. "Sort로 정렬하는 대신 orderby로 정렬
+
+<font color ="#0000FF">*  SORT : gt_skat BY saknr.</font>
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form add_text_data</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM add_text_data .
+
+  DATA : lv_tabix TYPE sy-tabix.  "테이블 인덱스 헤매지 않게 잡아줄 로컬 타빅스 선언
+
+  LOOP AT gt_result INTO gs_result. "메인 테이블 데이터를 구조체로 보내는 반복문
+    lv_tabix = sy-tabix.  "로컬 타빅스로 반복문 돌때마다 테이블 인덱스 값 순환
+
+    READ TABLE gt_skat INTO gs_skat WITH KEY saknr = gs_result-racct BINARY SEARCH. "SKAT의 SAKNR 필드와 RACCT 필드 맵핑 시켜서
+    IF sy-subrc = 0.
+      MOVE-CORRESPONDING gs_skat TO gs_result.  "텍스트 필드 가져옴/ 구문법
+    ENDIF.
+
+    MODIFY gt_result FROM gs_result INDEX lv_tabix TRANSPORTING txt50.  "텍스트필드 최종 결과 테이블 내 타빅스 행에 꽂아넣기
+
+  ENDLOOP.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form call_first_screen</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM call_first_screen .
+
+  CALL METHOD go_main_grid-&gt;set_table_for_first_display "첫 화면 출력
+    EXPORTING
+      is_variant           = gs_variant "레이아웃 저장소 객체
+      i_save               = 'A' "어떠한 사용자의 변경 값이든 전부 저장 가능하도록 A
+      i_default            = 'X'
+      is_layout            = gs_layout "레이아웃 객체 꽂아줌
+      it_toolbar_excluding = gt_toolbar "제외시킬 툴바 객체 꽂아줌
+    CHANGING
+      it_outtab            = gt_result "결과 테이블
+      it_fieldcatalog      = gt_fcat. "필드카탈로그
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form toolbar_data</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM toolbar_data .
+  APPEND :
+         cl_gui_alv_grid=&gt;mc_fc_loc_insert_row TO gt_toolbar,
+         cl_gui_alv_grid=&gt;mc_fc_loc_delete_row TO gt_toolbar,
+         cl_gui_alv_grid=&gt;mc_fc_loc_append_row TO gt_toolbar,
+         cl_gui_alv_grid=&gt;mc_fc_loc_copy_row   TO gt_toolbar,
+         cl_gui_alv_grid=&gt;mc_fc_loc_cut        TO gt_toolbar,
+         cl_gui_alv_grid=&gt;mc_fc_loc_copy       TO gt_toolbar,
+         cl_gui_alv_grid=&gt;mc_mb_paste          TO gt_toolbar,
+         cl_gui_alv_grid=&gt;mc_fc_check          TO gt_toolbar,
+         cl_gui_alv_grid=&gt;mc_fc_refresh        TO gt_toolbar,
+         cl_gui_alv_grid=&gt;mc_fc_loc_undo       TO gt_toolbar.
+
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form handle_toolbar</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*&      --&gt; E_OBJECT</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM handle_toolbar  USING    po_object TYPE REF TO cl_alv_event_toolbar_set.
+  "툴바 구조체는 CLASS객체라서 서브루틴 내에서 받을 때 타입을 한번 더 맵핑
+
+  CLEAR : gs_button.  "버튼 구조체 사용전 클리어
+
+  gs_button-butn_type   = '3'. "줄 긋기
+  APPEND gs_button TO po_object-&gt;mt_toolbar. "툴바 객체에 어펜드
+
+  CLEAR gs_button.  "사용전 클리어
+  gs_button-function    = 'TOGL'. "버튼 OKCODE
+  gs_button-icon        = icon_toggle_display_change. "아이콘 이름
+  gs_button-quickinfo   = '조회 &lt;--&gt; 변경'. "마우스 올리면 나올 인포
+  APPEND gs_button TO po_object-&gt;mt_toolbar.  "객체에 어펜드
+
+  IF gv_flag = 1. "조회 편집 모드에 따라 버튼 나왔다 사라질거임
+
+    CLEAR gs_button. "사용전 클리어
+    gs_button-function    = 'IROW'. "버튼 OKCODE
+    gs_button-icon        = icon_insert_row. "아이콘 부여
+    gs_button-quickinfo   = '행 추가'.
+    APPEND gs_button TO po_object-&gt;mt_toolbar.  "툴바 객체에 어펜드
+
+    CLEAR gs_button.
+    gs_button-function    = 'DROW'. "버튼 okcode
+    gs_button-icon        = icon_delete_row.  "딜리트 아이콘
+    gs_button-quickinfo   = '행 삭제'. "퀵 인포
+    APPEND gs_button TO po_object-&gt;mt_toolbar.
+
+  ENDIF.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form screen_change</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM screen_change .
+
+  DATA : lv_tabix TYPE sy-tabix.  "모디파이 TABIX
+
+  LOOP AT gt_result INTO gs_result. "결과용 테이블을 LOOP 돌림
+
+    lv_tabix = sy-tabix.
+
+    CLEAR :gs_result-celltab.  "스타일 객체 사용전 클리어
+    PERFORM M_change_celltab USING :  "스타일 객체 폼으로 만들어서 나중에 재사용
+                                    'DIS' 'RYEAR', "PK 입력속성 막음 변경불가
+                                    'DIS' 'RBUKRS', "PK 변경 불가
+                                    'DIS' 'BELNR',  "PK 변경 불가
+                                    'DIS' 'TXT50', "텍스트 필드 수동 변경 불가
+                                    'EN'  ' '. "전체 입력속성 열기
+
+    MODIFY gt_result FROM gs_result INDEX lv_tabix TRANSPORTING celltab. "스타일 객체 수정 반영
+
+  ENDLOOP.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form M_change_celltab</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*&      --&gt; P_</font>
+<font color ="#0000FF">*&      --&gt; P_</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM M_change_celltab  USING    VALUE(pv_flag)
+                                VALUE(pv_field).
+
+  DATA : lv_style TYPE lvc_s_styl. "스타일 테이블 객체에 올릴 스트럭처  선언
+
+  lv_style-fieldname = pv_field.
+
+  CASE pv_flag. "PLAG 기준에 따라서 이네블드 vs 디스이네블드 갈림
+    WHEN 'DIS'. "dis는 disabled 편집불가
+      lv_style-style  = cl_gui_alv_grid=&gt;mc_style_disabled.
+      INSERT lv_style INTO TABLE gs_result-celltab. "스타일 객체는 정렬 테이블이라 insert로 스타일 객체에 데이터 append
+    WHEN 'EN'. "en은 편집 가능
+      lv_style-style  = cl_gui_alv_grid=&gt;mc_style_enabled.
+      INSERT lv_style INTO TABLE gs_result-celltab.
+  ENDCASE.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form handle_user</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*&      --&gt; E_UCOMM</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM handle_user  USING    pv_ucomm.
+
+  CASE pv_ucomm.
+    WHEN 'TOGL'.
+      PERFORM togl. "조회 &lt;-&gt; 편집모드
+    WHEN 'IROW'.
+      PERFORM irow. "행 추가
+    WHEN 'DROW'.
+      PERFORM drow. "행 삭제
+  ENDCASE.
+
+  PERFORM refresh.  " 모든 유저커맨드가 폼을 탈출하면 REFRESH 되도록 설정
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form refresh</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM refresh .
+
+  DATA: ls_stbl TYPE lvc_s_stbl.
+
+  ls_stbl-col   = abap_true.
+  ls_stbl-row   = abap_true.
+
+  CALL METHOD go_main_grid-&gt;refresh_table_display
+    EXPORTING
+      is_stable = ls_stbl.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form register</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM register .
+
+<font color ="#0000FF">*---register method</font>
+  CALL METHOD go_main_grid-&gt;register_edit_event
+    EXPORTING
+      i_event_id = cl_gui_alv_grid=&gt;mc_evt_modified.  "alv가 편집 되는 즉시 itab 반영되도록 edit 이벤트에 모디파이 꽂아줌
+
+<font color ="#0000FF">*---edit event</font>
+  CALL METHOD go_main_grid-&gt;set_ready_for_input
+    EXPORTING
+      i_ready_for_input = 0. "편집 첫 출력시 비활성 / 1이면 활성 상태로 조회됨
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form save</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM save .
+
+  DATA : lv_answer, "펑션으로 저장 확정 받을 변수
+         lt_table  TYPE TABLE OF ztc3_docu_27, "저장용 테이블 ( 스타일객체,텍스트필드 제외 )
+         ls_table  TYPE ztc3_docu_27, "해당 구조체
+         lv_tabix  TYPE sy-tabix. "테이블 인덱스 로컬
+
+  PERFORM Call_confirm USING lv_answer. "저장 확정 메세지 받아옴
+
+  IF lv_answer &lt;&gt; '1'.  " 답변이 예인지 체크
+    MESSAGE s000 WITH '사용자가 동작을 취소 했습니다' DISPLAY LIKE 'E'.
+    EXIT. "아니면 폼 탈출
+  ENDIF.
+
+  PERFORM check_to_change.  "alv 변환 결과가 itab에 바로바로 반영되도록 check_to_change 걸어줌
+  PERFORM garbage_data. "행 삭제 후 저장 눌렀을 때 실제 DB에서 삭제될 행들
+
+  LOOP AT gt_result INTO gs_result. "타임 스탬프용 루프
+    lv_tabix = sy-tabix.
+
+    MOVE-CORRESPONDING gs_result TO ls_table. "메인 워크아리아 데이터를 저장용 워크아리아에 옮김
+
+    ls_table-erdat    = sy-datum. "생성일
+    ls_table-ernam    = sy-uname. "생성자
+    ls_table-erzet    = sy-uzeit. "생성시간
+
+    ls_table-aedat    = sy-datum. "수정일
+    ls_table-aenam    = sy-uname. "수정시간
+    ls_table-aezet    = sy-uzeit. "수정시간
+
+    APPEND ls_table TO lt_table.  "저장용 테이블에 APPEND
+  ENDLOOP.
+
+  MODIFY ztc3_docu_27 FROM TABLE lt_table.  "메인 테이블에 있는 정보면 UPDATE 없는 데이터면 INSERT를 자동으로 하는
+  "MODIFY 구문을 UPSERT 처럼 박아줌
+
+  IF sy-subrc = 0.
+    COMMIT WORK AND WAIT. "DB에 확정 메세지 / 오토커밋 있더라도 1트랜젝션에 1하나씩 선언
+    MESSAGE s004.
+  ELSE.
+    ROLLBACK WORK.
+  ENDIF.
+
+  PERFORM add_text_data.  " 저장 되자마자 텍스트 테이블 꽂아주기
+  PERFORM refresh.  "메인 ALV 리프레시 시키기
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form Call_confirm</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*&      --&gt; LV_ANSWER</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM Call_confirm  USING    pv_answer.
+  CALL FUNCTION 'POPUP_TO_CONFIRM'
+    EXPORTING
+      titlebar              = '저장'
+      text_question         = '저장하시겠습니까'
+      text_button_1         = '네'(001)
+<font color ="#0000FF">*     ICON_BUTTON_1         = ' '</font>
+      text_button_2         = '아니요'(002)
+<font color ="#0000FF">*     ICON_BUTTON_2         = ' '</font>
+      default_button        = '1'
+      display_cancel_button = 'X'
+      start_column          = 25
+      start_row             = 6
+    IMPORTING
+      answer                = pv_answer.
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form check_to_change</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM check_to_change .
+  CALL METHOD go_main_grid-&gt;check_changed_data.
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form garbage_data</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM garbage_data .
+
+  IF gt_delt IS NOT INITIAL.
+
+    DELETE ztc3_docu_27 FROM TABLE gt_delt. "실제 DB탭에서 쓰레기통 ITAB의 데이터들 다 삭제함
+    CLEAR gt_delt.
+
+  ENDIF.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form togl</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM togl .
+
+  CASE gv_flag. "편집 &lt;-&gt; 조회를 왔다갔다 할 플래그를 기준 값으로 잡음
+    WHEN 1. "플래그가 1이라면
+      CALL METHOD go_main_grid-&gt;set_ready_for_input
+        EXPORTING
+          i_ready_for_input = 0. "화면  편집모드를 꺼버리고
+      gv_flag           = 0.  "플래그 값을 변경
+
+    WHEN 0. "플래그가 0 이라면
+      CALL METHOD go_main_grid-&gt;set_ready_for_input
+        EXPORTING
+          i_ready_for_input = 1. "화면 편집 모드를 키고
+      gv_flag           = 1.  "플래그 값 변경
+  ENDCASE.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form irow</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM irow .
+
+  DATA : lt_row   TYPE lvc_t_row, "사용자가 선택한 행 값을 받아올 테이블
+         ls_row   TYPE lvc_s_row, "해당 구조체
+         lv_style TYPE lvc_s_styl.  "행 추가 후 적용할 스타일 객체
+
+  CLEAR gs_result.
+
+  CALL METHOD go_main_grid-&gt;get_selected_rows
+    IMPORTING
+      et_index_rows = lt_row. " 사용자 선택값이 여기 담김
+
+  CLEAR :lv_style,gs_result-celltab.
+  PERFORM M_change_celltab USING : 'DIS' 'TXT50', "텍스트필드는 행이 추가되더라도 자동으로 꽂을꺼니까 편집불가
+                                   'EN' ' '.  "나머지는 전부 편집 열어버림
+
+  IF lt_row IS NOT INITIAL. "행을 눌렀다면
+    LOOP AT lt_row INTO ls_row. "ls_row로 사용자 입력값 던져서
+      INSERT gs_result INTO gt_result INDEX ls_row-index. "사용자가 누른 행의 값을 기준으로 Insert 박기
+    ENDLOOP.
+  ELSE. "행을 누르지 않았다면
+    APPEND gs_result TO gt_result. "단순히 하단에 append
+  ENDIF.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form drow</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM drow .
+
+  DATA : lt_row TYPE lvc_t_row, "사용자가 선택한 행 값을 받아올 테이블 객체
+         ls_row TYPE lvc_s_row. "해당 구조체
+
+  CLEAR gs_result.
+
+  CALL METHOD go_main_grid-&gt;get_selected_rows
+    IMPORTING
+      et_index_rows = lt_row. "사용자의 선택 행 값을 여기로 받아옴
+
+  IF lt_row IS INITIAL. "선택된 행이 없다면 삭제 안함
+    MESSAGE s000 WITH '선택된 행이 없습니다' DISPLAY LIKE 'E'.
+    EXIT. "폼 탈출
+  ENDIF.
+
+  SORT : lt_row BY index DESCENDING.  "여러 행을 선택할 수 있기에 거꾸로 정렬
+  LOOP AT lt_row INTO ls_row. "선택행 값 구조체로 한줄씩 던짐
+
+    CLEAR gs_delt.  "쓰레기통 구조체 먼저 비우고
+    READ TABLE gt_result INTO gs_result INDEX ls_row-index. "인터널 테이블에서 사용자가 선택한 row index 값을 읽어서 gs_result로 던짐
+    IF sy-subrc = 0.  "read가 성공했다면
+      MOVE-CORRESPONDING gs_result TO gs_delt. "일단 쓰레기통에 해당 행을 저장하고
+      APPEND gs_delt TO gt_delt.  "쓰레기통 테이블에 옮기고
+    ENDIF.
+
+    DELETE gt_result INDEX ls_row-index. "인터널 테이블에서 해당 index의 row를 지움
+
+  ENDLOOP.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form handle_live</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*&      --&gt; E_MODIFIED</font>
+<font color ="#0000FF">*&      --&gt; ET_GOOD_CELLS</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM handle_live  USING    pv_modified
+                           pt_good_cells.
+
+  DATA : ls_modi  TYPE lvc_s_modi,
+         ls_style TYPE lvc_s_styl.
+
+  CHECK pv_modified IS NOT INITIAL. "변경여부 체크 변경사항 있을때만 여길 타도록
+
+  CLEAR ls_modi.
+  LOOP AT pt_good_cells INTO ls_modi. "변경된 정보를 ls_modi로 담음
+
+    CASE ls_modi-fieldname.
+      WHEN 'RACCT'. "racct 필드가 변할때
+
+        READ TABLE gt_result INTO gs_result INDEX ls_modi-row_id. "해당 row 읽어서
+
+        IF sy-subrc = 0.
+          MOVE-CORRESPONDING gs_skat TO gs_result. "메인 필드에 필드명 맞춰서 데이터 옮기기
+          MODIFY gt_result FROM gs_result INDEX ls_modi-row_id TRANSPORTING txt50. "메인 필드 데이터
+        ENDIF.
+
+    ENDCASE.
+
+  ENDLOOP.
+
+  PERFORM refresh.
+
+ENDFORM.
+</pre>
+<hr>
+<font size="2" face = "Sans Serif">Extracted by Direct Download Enterprise version 1.3.1 - E.G.Mellodew. 1998-2005 UK. Sap Release 758
+</font>
+</body>
+</html>

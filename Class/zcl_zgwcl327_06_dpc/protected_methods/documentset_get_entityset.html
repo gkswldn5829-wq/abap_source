@@ -1,0 +1,382 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=UTF-8" />
+<link href="http://cdn.jsdelivr.net/gh/joungkyun/font-d2coding/d2coding.css" rel="stylesheet" type="text/css">
+<link href="/path/d2coding.css" rel="stylesheet" type="text/css">
+<title>DOCUMENTSET_GET_ENTITYSET</title>
+<style type="text/css">
+body {  font-family: D2Coding, 'D2 coding', monospace; }
+.code{ color:#bcbec4; font-size:14px; background-color:#1e1f22; padding-left: 10px }
+  .codeComment { color:#7a7e85; font-size:14px; background-color:#1e1f22; padding-left: 10px }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: DOCUMENTSET_GET_ENTITYSET</h2>
+<h3> Description: Related EntitySet Name: DocumentSet</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+**************************************************************************<br />
+*&nbsp;&nbsp;&nbsp;Method&nbsp;attributes.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*<br />
+**************************************************************************<br />
+   </div>
+   <div class="code">
+Instantiation: Protected<br />
+   </div>
+   <div class="codeComment">
+**************************************************************************<br />
+<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;method&nbsp;DOCUMENTSET_GET_ENTITYSET.<br />
+   </div>
+   <div class="codeComment">
+*-------------------------------------------------------------<br />
+*&nbsp;&nbsp;Data&nbsp;declaration<br />
+*-------------------------------------------------------------<br />
+   </div>
+   <div class="code">
+&nbsp;DATA&nbsp;iv_belnr&nbsp;TYPE&nbsp;zif_zfm_gw27_entityset_01=&gt;belnr_d.<br />
+&nbsp;DATA&nbsp;iv_bukrs&nbsp;TYPE&nbsp;zif_zfm_gw27_entityset_01=&gt;bukrs.<br />
+&nbsp;DATA&nbsp;iv_gjahr&nbsp;TYPE&nbsp;zif_zfm_gw27_entityset_01=&gt;gjahr.<br />
+&nbsp;DATA&nbsp;et_data&nbsp;&nbsp;TYPE&nbsp;zif_zfm_gw27_entityset_01=&gt;__ztcl3_27_31.<br />
+&nbsp;DATA&nbsp;ls_et_data&nbsp;&nbsp;TYPE&nbsp;LINE&nbsp;OF&nbsp;zif_zfm_gw27_entityset_01=&gt;__ztcl3_27_31.<br />
+&nbsp;DATA&nbsp;lv_rfc_name&nbsp;TYPE&nbsp;tfdir-funcname.<br />
+&nbsp;DATA&nbsp;lv_destination&nbsp;TYPE&nbsp;rfcdest.<br />
+&nbsp;DATA&nbsp;lv_subrc&nbsp;TYPE&nbsp;syst-subrc.<br />
+&nbsp;DATA&nbsp;lv_exc_msg&nbsp;TYPE&nbsp;/iwbep/mgw_bop_rfc_excep_text.<br />
+&nbsp;DATA&nbsp;lx_root&nbsp;TYPE&nbsp;REF&nbsp;TO&nbsp;cx_root.<br />
+&nbsp;DATA&nbsp;lo_filter&nbsp;TYPE&nbsp;&nbsp;REF&nbsp;TO&nbsp;/iwbep/if_mgw_req_filter.<br />
+&nbsp;DATA&nbsp;lt_filter_select_options&nbsp;TYPE&nbsp;/iwbep/t_mgw_select_option.<br />
+&nbsp;DATA&nbsp;lv_filter_str&nbsp;TYPE&nbsp;string.<br />
+&nbsp;DATA&nbsp;ls_paging&nbsp;TYPE&nbsp;/iwbep/s_mgw_paging.<br />
+&nbsp;DATA&nbsp;ls_converted_keys&nbsp;LIKE&nbsp;LINE&nbsp;OF&nbsp;et_entityset.<br />
+&nbsp;DATA&nbsp;ls_filter&nbsp;TYPE&nbsp;/iwbep/s_mgw_select_option.<br />
+&nbsp;DATA&nbsp;ls_filter_range&nbsp;TYPE&nbsp;/iwbep/s_cod_select_option.<br />
+&nbsp;DATA&nbsp;lr_GJAHR&nbsp;LIKE&nbsp;RANGE&nbsp;OF&nbsp;ls_converted_keys-gjahr.<br />
+&nbsp;DATA&nbsp;ls_GJAHR&nbsp;LIKE&nbsp;LINE&nbsp;OF&nbsp;lr_GJAHR.<br />
+&nbsp;DATA&nbsp;lr_BELNR&nbsp;LIKE&nbsp;RANGE&nbsp;OF&nbsp;ls_converted_keys-belnr.<br />
+&nbsp;DATA&nbsp;ls_BELNR&nbsp;LIKE&nbsp;LINE&nbsp;OF&nbsp;lr_BELNR.<br />
+&nbsp;DATA&nbsp;lr_BUKRS&nbsp;LIKE&nbsp;RANGE&nbsp;OF&nbsp;ls_converted_keys-bukrs.<br />
+&nbsp;DATA&nbsp;ls_BUKRS&nbsp;LIKE&nbsp;LINE&nbsp;OF&nbsp;lr_BUKRS.<br />
+&nbsp;DATA&nbsp;lo_dp_facade&nbsp;TYPE&nbsp;REF&nbsp;TO&nbsp;/iwbep/if_mgw_dp_facade.<br />
+&nbsp;DATA&nbsp;ls_gw_et_data&nbsp;LIKE&nbsp;LINE&nbsp;OF&nbsp;et_entityset.<br />
+&nbsp;DATA&nbsp;lv_skip&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;int4.<br />
+&nbsp;DATA&nbsp;lv_top&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;int4.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*-------------------------------------------------------------<br />
+*&nbsp;&nbsp;Map&nbsp;the&nbsp;runtime&nbsp;request&nbsp;to&nbsp;the&nbsp;RFC&nbsp;-&nbsp;Only&nbsp;mapped&nbsp;attributes<br />
+*-------------------------------------------------------------<br />
+*&nbsp;Get&nbsp;all&nbsp;input&nbsp;information&nbsp;from&nbsp;the&nbsp;technical&nbsp;request&nbsp;context&nbsp;object<br />
+*&nbsp;Since&nbsp;DPC&nbsp;works&nbsp;with&nbsp;internal&nbsp;property&nbsp;names&nbsp;and&nbsp;runtime&nbsp;API&nbsp;interface&nbsp;holds&nbsp;external&nbsp;property&nbsp;names<br />
+*&nbsp;the&nbsp;process&nbsp;needs&nbsp;to&nbsp;get&nbsp;the&nbsp;all&nbsp;needed&nbsp;input&nbsp;information&nbsp;from&nbsp;the&nbsp;technical&nbsp;request&nbsp;context&nbsp;object<br />
+*&nbsp;Get&nbsp;filter&nbsp;or&nbsp;select&nbsp;option&nbsp;information<br />
+   </div>
+   <div class="code">
+&nbsp;lo_filter&nbsp;=&nbsp;io_tech_request_context-&gt;get_filter(&nbsp;).<br />
+&nbsp;lt_filter_select_options&nbsp;=&nbsp;lo_filter-&gt;get_filter_select_options(&nbsp;).<br />
+&nbsp;lv_filter_str&nbsp;=&nbsp;lo_filter-&gt;get_filter_string(&nbsp;).<br />
+<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;Check&nbsp;if&nbsp;the&nbsp;supplied&nbsp;filter&nbsp;is&nbsp;supported&nbsp;by&nbsp;standard&nbsp;gateway&nbsp;runtime&nbsp;process<br />
+   </div>
+   <div class="code">
+&nbsp;IF&nbsp;&nbsp;lv_filter_str&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IS&nbsp;NOT&nbsp;INITIAL<br />
+&nbsp;AND&nbsp;lt_filter_select_options&nbsp;IS&nbsp;INITIAL.<br />
+&nbsp;&nbsp;&nbsp;"&nbsp;If&nbsp;the&nbsp;string&nbsp;of&nbsp;the&nbsp;Filter&nbsp;System&nbsp;Query&nbsp;Option&nbsp;is&nbsp;not&nbsp;automatically&nbsp;converted&nbsp;into<br />
+&nbsp;&nbsp;&nbsp;"&nbsp;filter&nbsp;option&nbsp;table&nbsp;(lt_filter_select_options),&nbsp;then&nbsp;the&nbsp;filtering&nbsp;combination&nbsp;is&nbsp;not&nbsp;supported<br />
+&nbsp;&nbsp;&nbsp;"&nbsp;Log&nbsp;message&nbsp;in&nbsp;the&nbsp;application&nbsp;log<br />
+&nbsp;&nbsp;&nbsp;me-&gt;/iwbep/if_sb_dpc_comm_services~log_message(<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EXPORTING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iv_msg_type&nbsp;&nbsp;&nbsp;=&nbsp;'E'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iv_msg_id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;'/IWBEP/MC_SB_DPC_ADM'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iv_msg_number&nbsp;=&nbsp;025&nbsp;).<br />
+&nbsp;&nbsp;&nbsp;"&nbsp;Raise&nbsp;Exception<br />
+&nbsp;&nbsp;&nbsp;RAISE&nbsp;EXCEPTION&nbsp;TYPE&nbsp;/iwbep/cx_mgw_tech_exception<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EXPORTING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;textid&nbsp;=&nbsp;/iwbep/cx_mgw_tech_exception=&gt;internal_error.<br />
+&nbsp;ENDIF.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;Get&nbsp;key&nbsp;table&nbsp;information<br />
+   </div>
+   <div class="code">
+&nbsp;io_tech_request_context-&gt;get_converted_source_keys(<br />
+&nbsp;&nbsp;&nbsp;IMPORTING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;es_key_values&nbsp;&nbsp;=&nbsp;ls_converted_keys&nbsp;).<br />
+<br />
+&nbsp;ls_paging-top&nbsp;=&nbsp;io_tech_request_context-&gt;get_top(&nbsp;).<br />
+&nbsp;ls_paging-skip&nbsp;=&nbsp;io_tech_request_context-&gt;get_skip(&nbsp;).<br />
+<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;Maps&nbsp;filter&nbsp;table&nbsp;lines&nbsp;to&nbsp;function&nbsp;module&nbsp;parameters<br />
+   </div>
+   <div class="code">
+&nbsp;LOOP&nbsp;AT&nbsp;lt_filter_select_options&nbsp;INTO&nbsp;ls_filter.<br />
+<br />
+&nbsp;&nbsp;&nbsp;LOOP&nbsp;AT&nbsp;ls_filter-select_options&nbsp;INTO&nbsp;ls_filter_range.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CASE&nbsp;ls_filter-property.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;'GJAHR'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lo_filter-&gt;convert_select_option(<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EXPORTING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;is_select_option&nbsp;=&nbsp;ls_filter<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IMPORTING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;et_select_option&nbsp;=&nbsp;lr_GJAHR&nbsp;).<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;READ&nbsp;TABLE&nbsp;lr_GJAHR&nbsp;INTO&nbsp;ls_GJAHR&nbsp;INDEX&nbsp;1.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IF&nbsp;sy-subrc&nbsp;=&nbsp;0.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iv_gjahr&nbsp;=&nbsp;ls_GJAHR-low.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ENDIF.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;'BELNR'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lo_filter-&gt;convert_select_option(<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EXPORTING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;is_select_option&nbsp;=&nbsp;ls_filter<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IMPORTING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;et_select_option&nbsp;=&nbsp;lr_BELNR&nbsp;).<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;READ&nbsp;TABLE&nbsp;lr_BELNR&nbsp;INTO&nbsp;ls_BELNR&nbsp;INDEX&nbsp;1.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IF&nbsp;sy-subrc&nbsp;=&nbsp;0.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iv_belnr&nbsp;=&nbsp;ls_BELNR-low.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ENDIF.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;'BUKRS'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lo_filter-&gt;convert_select_option(<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EXPORTING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;is_select_option&nbsp;=&nbsp;ls_filter<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IMPORTING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;et_select_option&nbsp;=&nbsp;lr_BUKRS&nbsp;).<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;READ&nbsp;TABLE&nbsp;lr_BUKRS&nbsp;INTO&nbsp;ls_BUKRS&nbsp;INDEX&nbsp;1.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IF&nbsp;sy-subrc&nbsp;=&nbsp;0.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iv_bukrs&nbsp;=&nbsp;ls_BUKRS-low.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ENDIF.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;OTHERS.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"&nbsp;Log&nbsp;message&nbsp;in&nbsp;the&nbsp;application&nbsp;log<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;me-&gt;/iwbep/if_sb_dpc_comm_services~log_message(<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EXPORTING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iv_msg_type&nbsp;&nbsp;&nbsp;=&nbsp;'E'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iv_msg_id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;'/IWBEP/MC_SB_DPC_ADM'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iv_msg_number&nbsp;=&nbsp;020<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iv_msg_v1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;ls_filter-property&nbsp;).<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"&nbsp;Raise&nbsp;Exception<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;RAISE&nbsp;EXCEPTION&nbsp;TYPE&nbsp;/iwbep/cx_mgw_tech_exception<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EXPORTING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;textid&nbsp;=&nbsp;/iwbep/cx_mgw_tech_exception=&gt;internal_error.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ENDCASE.<br />
+&nbsp;&nbsp;&nbsp;ENDLOOP.<br />
+<br />
+&nbsp;ENDLOOP.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;Get&nbsp;RFC&nbsp;destination<br />
+   </div>
+   <div class="code">
+&nbsp;lo_dp_facade&nbsp;=&nbsp;/iwbep/if_mgw_conv_srv_runtime~get_dp_facade(&nbsp;).<br />
+&nbsp;lv_destination&nbsp;=&nbsp;/iwbep/cl_sb_gen_dpc_rt_util=&gt;get_rfc_destination(&nbsp;io_dp_facade&nbsp;=&nbsp;lo_dp_facade&nbsp;).<br />
+<br />
+   </div>
+   <div class="codeComment">
+*-------------------------------------------------------------<br />
+*&nbsp;&nbsp;Call&nbsp;RFC&nbsp;function&nbsp;module<br />
+*-------------------------------------------------------------<br />
+   </div>
+   <div class="code">
+&nbsp;lv_rfc_name&nbsp;=&nbsp;'ZFM_GW27_ENTITYSET_01'.<br />
+<br />
+&nbsp;IF&nbsp;lv_destination&nbsp;IS&nbsp;INITIAL&nbsp;OR&nbsp;lv_destination&nbsp;EQ&nbsp;'NONE'.<br />
+<br />
+&nbsp;&nbsp;&nbsp;TRY.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CALL&nbsp;FUNCTION&nbsp;lv_rfc_name<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EXPORTING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iv_gjahr&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;iv_gjahr<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iv_belnr&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;iv_belnr<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iv_bukrs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;iv_bukrs<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TABLES<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;et_data&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;et_data<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EXCEPTIONS<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;data_not_found&nbsp;&nbsp;=&nbsp;1<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;invalid_company&nbsp;=&nbsp;2<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;system_failure&nbsp;&nbsp;=&nbsp;1000&nbsp;message&nbsp;lv_exc_msg<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OTHERS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;1002.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lv_subrc&nbsp;=&nbsp;sy-subrc.<br />
+   </div>
+   <div class="codeComment">
+*in&nbsp;case&nbsp;of&nbsp;co-deployment&nbsp;the&nbsp;exception&nbsp;is&nbsp;raised&nbsp;and&nbsp;needs&nbsp;to&nbsp;be&nbsp;caught<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CATCH&nbsp;cx_root&nbsp;INTO&nbsp;lx_root.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lv_subrc&nbsp;=&nbsp;1001.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lv_exc_msg&nbsp;=&nbsp;lx_root-&gt;if_message~get_text(&nbsp;).<br />
+&nbsp;&nbsp;&nbsp;ENDTRY.<br />
+<br />
+&nbsp;ELSE.<br />
+<br />
+&nbsp;&nbsp;&nbsp;CALL&nbsp;FUNCTION&nbsp;lv_rfc_name&nbsp;DESTINATION&nbsp;lv_destination<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EXPORTING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iv_gjahr&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;iv_gjahr<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iv_belnr&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;iv_belnr<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iv_bukrs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;iv_bukrs<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TABLES<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;et_data&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;et_data<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EXCEPTIONS<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;data_not_found&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;1<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;invalid_company&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;2<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;system_failure&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;1000&nbsp;MESSAGE&nbsp;lv_exc_msg<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;communication_failure&nbsp;=&nbsp;1001&nbsp;MESSAGE&nbsp;lv_exc_msg<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OTHERS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;1002.<br />
+<br />
+&nbsp;&nbsp;&nbsp;lv_subrc&nbsp;=&nbsp;sy-subrc.<br />
+<br />
+&nbsp;ENDIF.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*-------------------------------------------------------------<br />
+*&nbsp;&nbsp;Map&nbsp;the&nbsp;RFC&nbsp;response&nbsp;to&nbsp;the&nbsp;caller&nbsp;interface&nbsp;-&nbsp;Only&nbsp;mapped&nbsp;attributes<br />
+*-------------------------------------------------------------<br />
+*-------------------------------------------------------------<br />
+*&nbsp;Error&nbsp;and&nbsp;exception&nbsp;handling<br />
+*-------------------------------------------------------------<br />
+   </div>
+   <div class="code">
+&nbsp;IF&nbsp;lv_subrc&nbsp;&lt;&gt;&nbsp;0.<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;Execute&nbsp;the&nbsp;RFC&nbsp;exception&nbsp;handling&nbsp;process<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;me-&gt;/iwbep/if_sb_dpc_comm_services~rfc_exception_handling(<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;EXPORTING<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iv_subrc&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;lv_subrc<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iv_exp_message_text&nbsp;=&nbsp;lv_exc_msg&nbsp;).<br />
+&nbsp;ENDIF.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*-------------------------------------------------------------------------*<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;Post&nbsp;Backend&nbsp;Call&nbsp;-<br />
+*-------------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+&nbsp;IF&nbsp;ls_paging-skip&nbsp;IS&nbsp;NOT&nbsp;INITIAL.<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;If&nbsp;the&nbsp;Skip&nbsp;value&nbsp;was&nbsp;requested&nbsp;at&nbsp;runtime<br />
+*&nbsp;&nbsp;the&nbsp;response&nbsp;table&nbsp;will&nbsp;provide&nbsp;backend&nbsp;entries&nbsp;from&nbsp;skip&nbsp;+&nbsp;1,&nbsp;meaning&nbsp;start&nbsp;from&nbsp;skip&nbsp;+1<br />
+*&nbsp;&nbsp;for&nbsp;example:&nbsp;skip=5&nbsp;means&nbsp;to&nbsp;start&nbsp;get&nbsp;results&nbsp;from&nbsp;the&nbsp;6th&nbsp;row<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;lv_skip&nbsp;=&nbsp;ls_paging-skip&nbsp;+&nbsp;1.<br />
+&nbsp;ENDIF.<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;The&nbsp;Top&nbsp;value&nbsp;was&nbsp;requested&nbsp;at&nbsp;runtime&nbsp;but&nbsp;was&nbsp;not&nbsp;handled&nbsp;as&nbsp;part&nbsp;of&nbsp;the&nbsp;function&nbsp;interface<br />
+   </div>
+   <div class="code">
+&nbsp;IF&nbsp;&nbsp;ls_paging-top&nbsp;&lt;&gt;&nbsp;0<br />
+&nbsp;AND&nbsp;lv_skip&nbsp;IS&nbsp;NOT&nbsp;INITIAL.<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;if&nbsp;lv_skip&nbsp;&gt;&nbsp;0&nbsp;retrieve&nbsp;the&nbsp;entries&nbsp;from&nbsp;lv_skip&nbsp;+&nbsp;Top&nbsp;-&nbsp;1<br />
+*&nbsp;&nbsp;for&nbsp;example:&nbsp;skip=5&nbsp;and&nbsp;top=2&nbsp;means&nbsp;to&nbsp;start&nbsp;get&nbsp;results&nbsp;from&nbsp;the&nbsp;6th&nbsp;row&nbsp;and&nbsp;end&nbsp;in&nbsp;row&nbsp;number&nbsp;7<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;lv_top&nbsp;=&nbsp;ls_paging-top&nbsp;+&nbsp;lv_skip&nbsp;-&nbsp;1.<br />
+&nbsp;ELSEIF&nbsp;ls_paging-top&nbsp;&lt;&gt;&nbsp;0<br />
+&nbsp;AND&nbsp;&nbsp;&nbsp;&nbsp;lv_skip&nbsp;IS&nbsp;INITIAL.<br />
+&nbsp;&nbsp;&nbsp;lv_top&nbsp;=&nbsp;ls_paging-top.<br />
+&nbsp;ELSE.<br />
+&nbsp;&nbsp;&nbsp;lv_top&nbsp;=&nbsp;lines(&nbsp;et_data&nbsp;).<br />
+&nbsp;ENDIF.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;-&nbsp;Map&nbsp;properties&nbsp;from&nbsp;the&nbsp;backend&nbsp;to&nbsp;the&nbsp;Gateway&nbsp;output&nbsp;response&nbsp;table&nbsp;-<br />
+<br />
+   </div>
+   <div class="code">
+&nbsp;LOOP&nbsp;AT&nbsp;et_data&nbsp;INTO&nbsp;ls_et_data<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;Provide&nbsp;the&nbsp;response&nbsp;entries&nbsp;according&nbsp;to&nbsp;the&nbsp;Top&nbsp;and&nbsp;Skip&nbsp;parameters&nbsp;that&nbsp;were&nbsp;provided&nbsp;at&nbsp;runtime<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FROM&nbsp;lv_skip&nbsp;TO&nbsp;lv_top.<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;Only&nbsp;fields&nbsp;that&nbsp;were&nbsp;mapped&nbsp;will&nbsp;be&nbsp;delivered&nbsp;to&nbsp;the&nbsp;response&nbsp;table<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;ls_gw_et_data-mwskz&nbsp;=&nbsp;ls_et_data-mwskz.<br />
+&nbsp;&nbsp;&nbsp;ls_gw_et_data-meins&nbsp;=&nbsp;ls_et_data-meins.<br />
+&nbsp;&nbsp;&nbsp;ls_gw_et_data-menge&nbsp;=&nbsp;ls_et_data-menge.<br />
+&nbsp;&nbsp;&nbsp;ls_gw_et_data-waers&nbsp;=&nbsp;ls_et_data-waers.<br />
+&nbsp;&nbsp;&nbsp;ls_gw_et_data-wrbtr&nbsp;=&nbsp;ls_et_data-wrbtr.<br />
+&nbsp;&nbsp;&nbsp;ls_gw_et_data-gsber&nbsp;=&nbsp;ls_et_data-gsber.<br />
+&nbsp;&nbsp;&nbsp;ls_gw_et_data-shkzg&nbsp;=&nbsp;ls_et_data-shkzg.<br />
+&nbsp;&nbsp;&nbsp;ls_gw_et_data-buzei&nbsp;=&nbsp;ls_et_data-buzei.<br />
+&nbsp;&nbsp;&nbsp;ls_gw_et_data-gjahr&nbsp;=&nbsp;ls_et_data-gjahr.<br />
+&nbsp;&nbsp;&nbsp;ls_gw_et_data-bukrs&nbsp;=&nbsp;ls_et_data-bukrs.<br />
+&nbsp;&nbsp;&nbsp;ls_gw_et_data-belnr&nbsp;=&nbsp;ls_et_data-belnr.<br />
+&nbsp;&nbsp;&nbsp;APPEND&nbsp;ls_gw_et_data&nbsp;TO&nbsp;et_entityset.<br />
+&nbsp;&nbsp;&nbsp;CLEAR&nbsp;ls_gw_et_data.<br />
+&nbsp;ENDLOOP.<br />
+<br />
+&nbsp;&nbsp;endmethod.<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.4.6 - E.G.Mellodew. 1998-2026. Sap Release 758</td>
+   </tr>
+</table>
+</body>
+</html>

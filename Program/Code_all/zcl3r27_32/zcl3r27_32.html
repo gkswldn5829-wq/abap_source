@@ -1,0 +1,257 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=ISO-8859-1" />
+<title>ZCL3R27_32</title>
+<style type="text/css">
+.code{ font-family:"Courier New", Courier, monospace; color:#000; font-size:14px; background-color:#F2F4F7 }
+  .codeComment {font-family:"Courier New", Courier, monospace; color:#0000F0; font-size:14px; background-color:#F2F4F7 }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: ZCL3R27_32</h2>
+<h3> Description: [CL3]테이블결합 실습 pm17:24분 //빈 필드에 데이터 결합</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Report&nbsp;ZCL3R27_32<br />
+*&---------------------------------------------------------------------*<br />
+*&<br />
+*&---------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+REPORT zcl3r27_32 MESSAGE-ID zmcl327 LINE-SIZE 350.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*----------------------------------------------------------------------*<br />
+*&nbsp;변수&nbsp;선언<br />
+*----------------------------------------------------------------------*<br />
+<br />
+   </div>
+   <div class="code">
+TABLES : aufk.<br />
+<br />
+DATA : BEGIN OF gs_result,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;icon&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;icon-id,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;aufnr&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;aufk-aufnr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;auart&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;aufk-auart,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;txt&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;t003p-txt,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;autyp&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;aufk-autyp,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;catext(50),<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ktext&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;aufk-ktext,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gltrp&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;afko-gltrp,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gamng&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;afko-gamng,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gmein&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;afko-gmein,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;plnbez&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;afko-plnbez,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;OF&nbsp;gs_result,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_result&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_result.<br />
+<br />
+DATA : gt_aufk  TYPE TABLE OF aufk,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_aufk&nbsp;&nbsp;TYPE&nbsp;aufk,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_afko&nbsp;&nbsp;TYPE&nbsp;TABLE&nbsp;OF&nbsp;afko,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_afko&nbsp;&nbsp;TYPE&nbsp;afko,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_t003p&nbsp;TYPE&nbsp;TABLE&nbsp;OF&nbsp;t003p,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_t003p&nbsp;TYPE&nbsp;t003p.<br />
+<br />
+DATA : gv_cnt TYPE i.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*----------------------------------------------------------------------*<br />
+*Selection&nbsp;Screen<br />
+*----------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+SELECTION-SCREEN BEGIN OF BLOCK btr1 WITH FRAME TITLE TEXT-t01.<br />
+<br />
+&nbsp;&nbsp;PARAMETERS&nbsp;:&nbsp;pa_auart&nbsp;TYPE&nbsp;aufk-auart&nbsp;OBLIGATORY&nbsp;DEFAULT&nbsp;'PP01'.<br />
+&nbsp;&nbsp;SELECT-OPTIONS&nbsp;:&nbsp;so_aufnr&nbsp;FOR&nbsp;aufk-aufnr.<br />
+&nbsp;&nbsp;PARAMETERS&nbsp;:&nbsp;pa_pop&nbsp;RADIOBUTTON&nbsp;GROUP&nbsp;grp1,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pa_wrt&nbsp;RADIOBUTTON&nbsp;GROUP&nbsp;grp1.<br />
+<br />
+SELECTION-SCREEN END OF BLOCK btr1.<br />
+<br />
+<br />
+   </div>
+   <div class="codeComment">
+*----------------------------------------------------------------------*<br />
+*&nbsp;테이블&nbsp;내용&nbsp;끌고오기<br />
+*----------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+CLEAR : gs_aufk,gt_aufk.<br />
+SELECT aufnr auart autyp ktext<br />
+&nbsp;&nbsp;INTO&nbsp;CORRESPONDING&nbsp;FIELDS&nbsp;OF&nbsp;TABLE&nbsp;gt_aufk<br />
+&nbsp;&nbsp;FROM&nbsp;aufk<br />
+&nbsp;&nbsp;WHERE&nbsp;auart&nbsp;EQ&nbsp;pa_auart<br />
+&nbsp;&nbsp;AND&nbsp;aufnr&nbsp;IN&nbsp;so_aufnr.<br />
+<br />
+IF gt_aufk IS INITIAL.<br />
+&nbsp;&nbsp;MESSAGE&nbsp;s002&nbsp;DISPLAY&nbsp;LIKE&nbsp;'E'.<br />
+&nbsp;&nbsp;STOP.<br />
+ENDIF.<br />
+<br />
+CLEAR : gs_t003p.<br />
+SELECT auart txt<br />
+&nbsp;&nbsp;INTO&nbsp;CORRESPONDING&nbsp;FIELDS&nbsp;OF&nbsp;TABLE&nbsp;gt_t003p<br />
+&nbsp;&nbsp;FROM&nbsp;t003p<br />
+&nbsp;&nbsp;WHERE&nbsp;auart&nbsp;EQ&nbsp;pa_auart<br />
+&nbsp;&nbsp;AND&nbsp;spras&nbsp;EQ&nbsp;sy-langu.<br />
+<br />
+CLEAR : gt_afko, gs_afko.<br />
+SELECT gltrp gamng gmein plnbez aufnr<br />
+&nbsp;&nbsp;INTO&nbsp;CORRESPONDING&nbsp;FIELDS&nbsp;OF&nbsp;TABLE&nbsp;gt_afko<br />
+&nbsp;&nbsp;FROM&nbsp;afko<br />
+&nbsp;&nbsp;WHERE&nbsp;aufnr&nbsp;IN&nbsp;so_aufnr.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;--------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+LOOP AT gt_aufk INTO gs_aufk.<br />
+<br />
+&nbsp;&nbsp;READ&nbsp;TABLE&nbsp;gt_t003p&nbsp;INTO&nbsp;gs_t003p&nbsp;WITH&nbsp;KEY&nbsp;auart&nbsp;=&nbsp;gs_aufk-auart.<br />
+&nbsp;&nbsp;IF&nbsp;sy-subrc&nbsp;EQ&nbsp;0.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;gs_result-txt&nbsp;=&nbsp;gs_t003p-txt.<br />
+&nbsp;&nbsp;ENDIF.<br />
+<br />
+&nbsp;&nbsp;READ&nbsp;TABLE&nbsp;gt_afko&nbsp;INTO&nbsp;gs_afko&nbsp;WITH&nbsp;KEY&nbsp;aufnr&nbsp;=&nbsp;gs_aufk-aufnr.<br />
+&nbsp;&nbsp;IF&nbsp;sy-subrc&nbsp;EQ&nbsp;0.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;gs_result-gltrp&nbsp;=&nbsp;gs_afko-gltrp.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;gs_result-gamng&nbsp;=&nbsp;gs_afko-gamng.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;gs_result-gmein&nbsp;=&nbsp;gs_afko-gmein.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;gs_result-plnbez&nbsp;=&nbsp;gs_afko-plnbez.<br />
+&nbsp;&nbsp;ENDIF.<br />
+<br />
+&nbsp;&nbsp;gs_result-aufnr&nbsp;=&nbsp;gs_aufk-aufnr.<br />
+&nbsp;&nbsp;gs_result-auart&nbsp;=&nbsp;gs_aufk-auart.<br />
+&nbsp;&nbsp;gs_result-autyp&nbsp;=&nbsp;gs_aufk-autyp.<br />
+&nbsp;&nbsp;gs_result-ktext&nbsp;=&nbsp;gs_aufk-ktext.<br />
+<br />
+&nbsp;&nbsp;CASE&nbsp;gs_result-gmein.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;'KG'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-icon&nbsp;=&nbsp;icon_checked.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;OTHERS.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-icon&nbsp;=&nbsp;''.<br />
+&nbsp;&nbsp;ENDCASE.<br />
+<br />
+&nbsp;&nbsp;CASE&nbsp;gs_result-autyp.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;10.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-catext&nbsp;=&nbsp;'PP&nbsp;Production&nbsp;Order'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;20.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-catext&nbsp;=&nbsp;'Network'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;30.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-catext&nbsp;=&nbsp;'Maintenance&nbsp;Order'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;40.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-catext&nbsp;=&nbsp;'Process&nbsp;Order'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;50.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-catext&nbsp;=&nbsp;'Inspection&nbsp;Lot'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;60.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-catext&nbsp;=&nbsp;'Personal&nbsp;Order'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;70.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-catext&nbsp;=&nbsp;'Shipping&nbsp;Deadlines'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;99.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-catext&nbsp;=&nbsp;'Master&nbsp;Planned&nbsp;Order'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;OTHERS.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-catext&nbsp;=&nbsp;''.<br />
+&nbsp;&nbsp;ENDCASE.<br />
+<br />
+&nbsp;&nbsp;APPEND&nbsp;gs_result&nbsp;TO&nbsp;gt_result.<br />
+ENDLOOP.<br />
+<br />
+CASE 'X'.<br />
+&nbsp;&nbsp;WHEN&nbsp;pa_pop.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;cl_demo_output=&gt;display(&nbsp;gt_result&nbsp;).<br />
+&nbsp;&nbsp;WHEN&nbsp;pa_wrt.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;LOOP&nbsp;AT&nbsp;gt_result&nbsp;INTO&nbsp;gs_result.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WRITE&nbsp;:&nbsp;/&nbsp;gs_result-icon,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-aufnr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-auart,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-txt,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-autyp,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-catext,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-ktext,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-gltrp,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-gamng,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-gmein,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-plnbez.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ENDLOOP.<br />
+ENDCASE.<br />
+<br />
+gv_cnt = lines( gt_result ).<br />
+MESSAGE s001 WITH gv_cnt.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*Text&nbsp;elements<br />
+*----------------------------------------------------------<br />
+*&nbsp;T01&nbsp;Condition<br />
+<br />
+<br />
+*Selection&nbsp;texts<br />
+*----------------------------------------------------------<br />
+*&nbsp;PA_AUART&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+*&nbsp;PA_POP&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Popup&nbsp;display<br />
+*&nbsp;PA_WRT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print&nbsp;Display<br />
+*&nbsp;SO_AUFNR&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+<br />
+<br />
+*Messages<br />
+*----------------------------------------------------------<br />
+*<br />
+*&nbsp;Message&nbsp;class:&nbsp;ZMCL327<br />
+*001&nbsp;&nbsp;&nbsp;&&nbsp;rows&nbsp;data&nbsp;founded<br />
+*002&nbsp;&nbsp;&nbsp;No&nbsp;data&nbsp;found<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.5.5 - E.G.Mellodew. 1998-2026. Sap Release 758</td>
+   </tr>
+</table>
+</body>
+</html>

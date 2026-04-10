@@ -1,0 +1,306 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=ISO-8859-1" />
+<title>ZCL3R27_33</title>
+<style type="text/css">
+.code{ font-family:"Courier New", Courier, monospace; color:#000; font-size:14px; background-color:#F2F4F7 }
+  .codeComment {font-family:"Courier New", Courier, monospace; color:#0000F0; font-size:14px; background-color:#F2F4F7 }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: ZCL3R27_33</h2>
+<h3> Description: [CL3] 25-12-11 am 09:35 실습</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Report&nbsp;ZCL3R27_33<br />
+*&---------------------------------------------------------------------*<br />
+*&<br />
+*&---------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+REPORT zcl3r27_33 MESSAGE-ID zmcl327 LINE-SIZE 250.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*----------------------------------------------------------------------*<br />
+*변수&nbsp;선언<br />
+*----------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+TABLES : ekko.<br />
+<br />
+DATA : BEGIN OF gs_result,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;icon&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;icon-id,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ebeln&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;ekko-ebeln,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ebelp&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;ekpo-ebelp,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bstyp&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;ekko-bstyp,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;text1(30),<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bsart&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;ekko-bsart,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;batxt&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;t161t-batxt,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bsakz&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;ekko-bsakz,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;text2(30),<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;matnr&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;ekpo-matnr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;maktx&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;makt-maktx,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;menge&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;ekpo-menge,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;OF&nbsp;gs_result,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_result&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_result.<br />
+<br />
+DATA : gt_ekko  TYPE TABLE OF ekko,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_ekko&nbsp;&nbsp;TYPE&nbsp;ekko,<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_ekpo&nbsp;&nbsp;TYPE&nbsp;TABLE&nbsp;OF&nbsp;ekpo,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_ekpo&nbsp;&nbsp;TYPE&nbsp;ekpo,<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_t161t&nbsp;TYPE&nbsp;TABLE&nbsp;OF&nbsp;t161t,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_t161t&nbsp;TYPE&nbsp;t161t,<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_makt&nbsp;&nbsp;TYPE&nbsp;TABLE&nbsp;OF&nbsp;makt,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_makt&nbsp;&nbsp;TYPE&nbsp;makt.<br />
+<br />
+DATA : gv_tabix TYPE sy-tabix,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_cnt&nbsp;&nbsp;&nbsp;TYPE&nbsp;i.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*----------------------------------------------------------------------*<br />
+*&nbsp;Selection&nbsp;screen<br />
+*----------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+SELECTION-SCREEN BEGIN OF BLOCK br1 WITH FRAME TITLE TEXT-t01.<br />
+<br />
+&nbsp;&nbsp;PARAMETERS&nbsp;:&nbsp;pa_bukr&nbsp;TYPE&nbsp;ekko-bukrs&nbsp;DEFAULT&nbsp;'0001'.<br />
+&nbsp;&nbsp;SELECT-OPTIONS&nbsp;:&nbsp;so_ebel&nbsp;FOR&nbsp;ekko-ebeln.<br />
+&nbsp;&nbsp;PARAMETERS&nbsp;:&nbsp;pa_pop&nbsp;RADIOBUTTON&nbsp;GROUP&nbsp;grp1,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pa_wrt&nbsp;RADIOBUTTON&nbsp;GROUP&nbsp;grp1.<br />
+<br />
+SELECTION-SCREEN END OF BLOCK br1.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*----------------------------------------------------------------------*<br />
+*&nbsp;데이터&nbsp;채우기<br />
+*----------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+SELECT ebeln bstyp bsart bsakz<br />
+INTO CORRESPONDING FIELDS OF TABLE gt_ekko<br />
+&nbsp;&nbsp;FROM&nbsp;ekko<br />
+&nbsp;&nbsp;WHERE&nbsp;bukrs&nbsp;EQ&nbsp;pa_bukr<br />
+&nbsp;&nbsp;AND&nbsp;ebeln&nbsp;IN&nbsp;so_ebel.<br />
+<br />
+IF gt_ekko is INITIAL. "메인데이터 값 들어오지 않으면 출력 금지"<br />
+&nbsp;&nbsp;MESSAGE&nbsp;s003&nbsp;DISPLAY&nbsp;LIKE&nbsp;'E'.<br />
+&nbsp;&nbsp;stop.<br />
+ENDIF.<br />
+<br />
+SELECT ebeln ebelp matnr menge<br />
+INTO CORRESPONDING FIELDS OF TABLE gt_ekpo<br />
+&nbsp;&nbsp;FROM&nbsp;ekpo<br />
+&nbsp;&nbsp;WHERE&nbsp;ebeln&nbsp;IN&nbsp;so_ebel.<br />
+<br />
+SELECT bsart batxt<br />
+INTO CORRESPONDING FIELDS OF TABLE gt_t161t<br />
+&nbsp;&nbsp;FROM&nbsp;t161t<br />
+&nbsp;&nbsp;WHERE&nbsp;spras&nbsp;EQ&nbsp;sy-langu.<br />
+<br />
+SELECT matnr maktx<br />
+INTO CORRESPONDING FIELDS OF TABLE gt_makt<br />
+FROM makt.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*----------------------------------------------------------------------*<br />
+*Begin&nbsp;of&nbsp;logic<br />
+*----------------------------------------------------------------------*<br />
+<br />
+   </div>
+   <div class="code">
+LOOP AT gt_ekko INTO gs_ekko.<br />
+<br />
+&nbsp;&nbsp;MOVE-CORRESPONDING&nbsp;gs_ekko&nbsp;TO&nbsp;gs_result.<br />
+<br />
+&nbsp;&nbsp;READ&nbsp;TABLE&nbsp;gt_ekpo&nbsp;INTO&nbsp;gs_ekpo&nbsp;WITH&nbsp;KEY&nbsp;ebeln&nbsp;=&nbsp;gs_ekko-ebeln.<br />
+&nbsp;&nbsp;IF&nbsp;sy-subrc&nbsp;EQ&nbsp;0.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;gs_result-ebelp&nbsp;=&nbsp;gs_ekpo-ebelp.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;gs_result-matnr&nbsp;=&nbsp;gs_ekpo-matnr.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;gs_result-menge&nbsp;=&nbsp;gs_ekpo-menge.<br />
+&nbsp;&nbsp;ENDIF.<br />
+<br />
+&nbsp;&nbsp;READ&nbsp;TABLE&nbsp;gt_t161t&nbsp;INTO&nbsp;gs_t161t&nbsp;WITH&nbsp;KEY&nbsp;bsart&nbsp;=&nbsp;gs_ekko-bsart.<br />
+&nbsp;&nbsp;IF&nbsp;sy-subrc&nbsp;EQ&nbsp;0.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;gs_result-batxt&nbsp;=&nbsp;gs_t161t-batxt.<br />
+&nbsp;&nbsp;ENDIF.<br />
+<br />
+&nbsp;&nbsp;READ&nbsp;TABLE&nbsp;gt_makt&nbsp;INTO&nbsp;gs_makt&nbsp;WITH&nbsp;KEY&nbsp;matnr&nbsp;=&nbsp;gs_ekpo-matnr.<br />
+&nbsp;&nbsp;IF&nbsp;sy-subrc&nbsp;EQ&nbsp;0.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;gs_result-maktx&nbsp;=&nbsp;gs_makt-maktx.<br />
+&nbsp;&nbsp;ENDIF.<br />
+<br />
+&nbsp;&nbsp;CASE&nbsp;gs_result-bstyp.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;'A'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-text1&nbsp;=&nbsp;TEXT-001.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;'F'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-text1&nbsp;=&nbsp;TEXT-002.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;'K'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-text1&nbsp;=&nbsp;TEXT-003.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;'L'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-text1&nbsp;=&nbsp;TEXT-004.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;'R'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-text1&nbsp;=&nbsp;TEXT-005.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;'O'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-text1&nbsp;=&nbsp;TEXT-006.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;'C'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-text1&nbsp;=&nbsp;TEXT-007.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;'N'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-text1&nbsp;=&nbsp;TEXT-008.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;'T'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-text1&nbsp;=&nbsp;TEXT-009.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;OTHERS.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-text1&nbsp;=&nbsp;''.<br />
+&nbsp;&nbsp;ENDCASE.<br />
+<br />
+&nbsp;&nbsp;CASE&nbsp;gs_result-bsakz.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;'T'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-text2&nbsp;=&nbsp;TEXT-010.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;'R'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-text2&nbsp;=&nbsp;TEXT-011.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;'N'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-text2&nbsp;=&nbsp;TEXT-012.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;'C'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-text2&nbsp;=&nbsp;TEXT-013.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;OTHERS.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-text2&nbsp;=&nbsp;''.<br />
+&nbsp;&nbsp;ENDCASE.<br />
+<br />
+&nbsp;&nbsp;IF&nbsp;gs_result-menge&nbsp;&lt;=&nbsp;200.&nbsp;"아이콘<br />
+&nbsp;&nbsp;&nbsp;&nbsp;gs_result-icon&nbsp;=&nbsp;icon_led_yellow.<br />
+<br />
+&nbsp;&nbsp;ELSEIF&nbsp;gs_result-menge&nbsp;&gt;&nbsp;200.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;gs_result-icon&nbsp;=&nbsp;''.<br />
+&nbsp;&nbsp;ENDIF.<br />
+<br />
+&nbsp;&nbsp;APPEND&nbsp;:&nbsp;gs_result&nbsp;TO&nbsp;gt_result.<br />
+<br />
+ENDLOOP.<br />
+<br />
+<br />
+   </div>
+   <div class="codeComment">
+*----------------------------------------------------------------------*<br />
+*result&nbsp;출력<br />
+*----------------------------------------------------------------------*<br />
+<br />
+   </div>
+   <div class="code">
+CASE 'X'.<br />
+&nbsp;&nbsp;WHEN&nbsp;pa_pop.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;cl_demo_output=&gt;display(&nbsp;gt_result&nbsp;).<br />
+&nbsp;&nbsp;WHEN&nbsp;pa_wrt.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;LOOP&nbsp;AT&nbsp;gt_result&nbsp;INTO&nbsp;gs_result.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WRITE&nbsp;:&nbsp;/&nbsp;gs_result-icon,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-ebeln,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-ebelp,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-bstyp,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-text1,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-bsart,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-batxt,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-bsakz,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-text2,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-matnr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-maktx,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_result-menge.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ENDLOOP.<br />
+ENDCASE.<br />
+<br />
+gv_cnt = lines( gt_result ).<br />
+<br />
+MESSAGE s001 WITH gv_cnt.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*Text&nbsp;elements<br />
+*----------------------------------------------------------<br />
+*&nbsp;001&nbsp;Request&nbsp;for&nbsp;Quotation<br />
+*&nbsp;002&nbsp;Purchase&nbsp;Order<br />
+*&nbsp;003&nbsp;Contract<br />
+*&nbsp;004&nbsp;Scheduling&nbsp;Ahgreemeyt<br />
+*&nbsp;005&nbsp;RFQ<br />
+*&nbsp;006&nbsp;Quotation<br />
+*&nbsp;007&nbsp;Central&nbsp;Contract<br />
+*&nbsp;008&nbsp;Central&nbsp;Request&nbsp;for&nbsp;Quotation<br />
+*&nbsp;009&nbsp;Central&nbsp;Supplier&nbsp;Quotaion<br />
+*&nbsp;010&nbsp;Transport<br />
+*&nbsp;011&nbsp;Purchase&nbsp;requisition&nbsp;for&nbsp;outline&nbsp;agreement<br />
+*&nbsp;012&nbsp;Hierarchy<br />
+*&nbsp;013&nbsp;Subordinate&nbsp;Document<br />
+*&nbsp;T01&nbsp;Condition<br />
+<br />
+<br />
+*Selection&nbsp;texts<br />
+*----------------------------------------------------------<br />
+*&nbsp;PA_BUKR&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+*&nbsp;PA_POP&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Popup&nbsp;display<br />
+*&nbsp;PA_WRT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print&nbsp;Display<br />
+*&nbsp;SO_EBEL&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+<br />
+<br />
+*Messages<br />
+*----------------------------------------------------------<br />
+*<br />
+*&nbsp;Message&nbsp;class:&nbsp;ZMCL327<br />
+*001&nbsp;&nbsp;&nbsp;&&nbsp;rows&nbsp;data&nbsp;founded<br />
+*003&nbsp;&nbsp;&nbsp;Please&nbsp;enter&nbsp;a&nbsp;valid&nbsp;value<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.5.5 - E.G.Mellodew. 1998-2026. Sap Release 758</td>
+   </tr>
+</table>
+</body>
+</html>

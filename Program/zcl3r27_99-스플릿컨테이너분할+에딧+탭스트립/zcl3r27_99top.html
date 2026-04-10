@@ -1,0 +1,83 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<html>
+<head>
+<title>ZCL3R27_99TOP</title>
+</head>
+<body bgcolor="#FFFFE0">
+<font size="3" face = "Arial" color="#000000"><b>Code listing for: ZCL3R27_99TOP</b></font>
+<br>
+<font size="3" face = "Arial" color="#000000"><b>Description:  Include ZCL3R27_99TOP</b></font>
+<hr>
+<pre width="100">
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Include ZCL3R27_99TOP                            - Report ZCL3R27_99</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+REPORT zcl3r27_99 MESSAGE-ID zmcl327.
+
+<font color ="#0000FF">*---------------------------------------------------</font>
+<font color ="#0000FF">*TABLES.</font>
+<font color ="#0000FF">*---------------------------------------------------</font>
+TABLES : bkpf,bseg,mara,marc,scarr,spfli,sflight,aufk,afpo,ztcl3_27_26.
+
+<font color ="#0000FF">*---------------------------------------------------</font>
+"Tabstrip
+<font color ="#0000FF">*---------------------------------------------------</font>
+CONTROLS gtb_tab TYPE TABSTRIP. "탭스트립 준비물 1
+
+DATA : gv_dynnr TYPE sy-dynnr. "탭스트립 준비물 2
+
+<font color ="#0000FF">*---------------------------------------------------</font>
+"Class instance
+<font color ="#0000FF">*---------------------------------------------------</font>
+DATA : go_main_cont   TYPE REF TO cl_gui_custom_container,
+       go_tab2_cont   TYPE REF TO cl_gui_custom_container,
+       go_tab3_cont   TYPE REF TO cl_gui_custom_container,
+       go_split_cont  TYPE REF TO cl_gui_splitter_container,
+       go_split_cont2 TYPE REF TO cl_gui_splitter_container,
+       go_left_cont   TYPE REF TO cl_gui_container,
+       go_right1_cont TYPE REF TO cl_gui_container,
+       go_right2_cont TYPE REF TO cl_gui_container,
+       go_right3_cont TYPE REF TO cl_gui_container,
+       go_main_grid   TYPE REF TO cl_gui_alv_grid,
+       go_left_grid   TYPE REF TO cl_gui_alv_grid,
+       go_right2_grid TYPE REF TO cl_gui_alv_grid,
+       go_right3_grid TYPE REF TO cl_gui_alv_grid,
+       go_text_edit   TYPE REF TO cl_gui_textedit.
+
+<font color ="#0000FF">*---------------------------------------------------</font>
+"Internal table and workarea
+<font color ="#0000FF">*---------------------------------------------------</font>
+DATA : gt_bkpf    TYPE TABLE OF bkpf,
+       gs_bkpf    TYPE bkpf,
+       gt_mara    TYPE TABLE OF mara,
+       gt_scarr   TYPE TABLE OF scarr,
+       gs_scarr   TYPE scarr,
+       gt_spfli   TYPE TABLE OF spfli,
+       gs_spfli   TYPE spfli,
+       gt_sflight TYPE TABLE OF sflight,
+       gs_sflight TYPE spfli,
+       gt_aufk    TYPE TABLE OF aufk.
+
+DATA : BEGIN OF gs_text,
+         text(200),
+       END OF gs_text,
+       gt_text LIKE TABLE OF gs_text.
+
+<font color ="#0000FF">*---For alv</font>
+DATA : gt_fcat   TYPE lvc_t_fcat,
+       gt_lfcat  TYPE lvc_t_fcat,
+       gt_rfcat1 TYPE lvc_t_fcat,
+       gt_rfcat2 TYPE lvc_t_fcat,
+       gs_fcat   TYPE lvc_s_fcat,
+       gs_layout TYPE lvc_s_layo.
+
+<font color ="#0000FF">*---------------------------------------------------</font>
+"Common variable
+<font color ="#0000FF">*---------------------------------------------------</font>
+DATA :    gv_okcode TYPE sy-ucomm.
+</pre>
+<hr>
+<font size="2" face = "Sans Serif">Extracted by Direct Download Enterprise version 1.3.1 - E.G.Mellodew. 1998-2005 UK. Sap Release 758
+</font>
+</body>
+</html>

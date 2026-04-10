@@ -1,0 +1,236 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=UTF-8" />
+<link href="http://cdn.jsdelivr.net/gh/joungkyun/font-d2coding/d2coding.css" rel="stylesheet" type="text/css">
+<link href="/path/d2coding.css" rel="stylesheet" type="text/css">
+<title>ZRT13_PRAC_39</title>
+<style type="text/css">
+body {  font-family: D2Coding, 'D2 coding', monospace; }
+.code{ color:#bcbec4; font-size:14px; background-color:#1e1f22; padding-left: 10px }
+  .codeComment { color:#7a7e85; font-size:14px; background-color:#1e1f22; padding-left: 10px }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: ZRT13_PRAC_39</h2>
+<h3> Description: [T13] Transaction</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Report&nbsp;ZRT13_PRAC_39<br />
+*&---------------------------------------------------------------------*<br />
+*&<br />
+*&---------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+REPORT zrt13_prac_39.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**********************************************************************<br />
+*&nbsp;Internal&nbsp;table&nbsp;and&nbsp;Work&nbsp;area<br />
+**********************************************************************<br />
+   </div>
+   <div class="code">
+DATA : gt_data TYPE TABLE OF ztcl3_t13_02,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_data&nbsp;LIKE&nbsp;LINE&nbsp;OF&nbsp;gt_data.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**********************************************************************<br />
+*&nbsp;START-OF-SELECTION<br />
+**********************************************************************<br />
+   </div>
+   <div class="code">
+START-OF-SELECTION.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;INSERT&nbsp;:&nbsp;Single&nbsp;data<br />
+*--&nbsp;Syntax&nbsp;1<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;gs_data&nbsp;=&nbsp;VALUE&nbsp;#(&nbsp;carrid&nbsp;=&nbsp;'ZZ'&nbsp;connid&nbsp;=&nbsp;'0077'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cityfrom&nbsp;=&nbsp;'SEOUL'&nbsp;cityto&nbsp;=&nbsp;'BUSAN'&nbsp;).<br />
+<br />
+&nbsp;&nbsp;INSERT&nbsp;INTO&nbsp;ztcl3_t13_02&nbsp;VALUES&nbsp;gs_data.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;Syntax&nbsp;2<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;gs_data&nbsp;=&nbsp;VALUE&nbsp;#(&nbsp;carrid&nbsp;=&nbsp;'ZZ'&nbsp;connid&nbsp;=&nbsp;'0078'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cityfrom&nbsp;=&nbsp;'SEOUL'&nbsp;cityto&nbsp;=&nbsp;'GWANGJU'&nbsp;).<br />
+<br />
+&nbsp;&nbsp;INSERT&nbsp;ztcl3_t13_02&nbsp;FROM&nbsp;gs_data.&nbsp;"&nbsp;실무에서&nbsp;주로&nbsp;사용하는&nbsp;유형<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;INSERT&nbsp;:&nbsp;Several&nbsp;data<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;gt_data&nbsp;=&nbsp;VALUE&nbsp;#(&nbsp;(&nbsp;carrid&nbsp;=&nbsp;'ZZ'&nbsp;connid&nbsp;=&nbsp;'0079'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cityfrom&nbsp;=&nbsp;'SEOUL'&nbsp;cityto&nbsp;=&nbsp;'BUSAN'&nbsp;)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(&nbsp;carrid&nbsp;=&nbsp;'ZZ'&nbsp;connid&nbsp;=&nbsp;'0080'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cityfrom&nbsp;=&nbsp;'SEOUL'&nbsp;cityto&nbsp;=&nbsp;'GWANGJU'&nbsp;)&nbsp;).<br />
+<br />
+&nbsp;&nbsp;INSERT&nbsp;ztcl3_t13_02&nbsp;FROM&nbsp;TABLE&nbsp;gt_data&nbsp;ACCEPTING&nbsp;DUPLICATE&nbsp;KEYS.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;UPDATE&nbsp;:&nbsp;Single&nbsp;data<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;gs_data&nbsp;=&nbsp;VALUE&nbsp;#(&nbsp;carrid&nbsp;&nbsp;&nbsp;=&nbsp;'ZZ'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;connid&nbsp;=&nbsp;'0078'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cityfrom&nbsp;=&nbsp;'SEOUL'&nbsp;&nbsp;cityto&nbsp;=&nbsp;'DAEJUN'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;airpfrom&nbsp;=&nbsp;'GMP'&nbsp;&nbsp;&nbsp;&nbsp;airpto&nbsp;=&nbsp;'ICN'&nbsp;).<br />
+<br />
+&nbsp;&nbsp;UPDATE&nbsp;ztcl3_t13_02&nbsp;FROM&nbsp;gs_data.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;UPDATE&nbsp;:&nbsp;Several&nbsp;data<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;SELECT<br />
+&nbsp;&nbsp;&nbsp;&nbsp;FROM&nbsp;ztcl3_t13_02<br />
+&nbsp;&nbsp;FIELDS&nbsp;carrid,&nbsp;connid,&nbsp;countryfr,&nbsp;cityfrom,&nbsp;cityto,&nbsp;airpfrom,&nbsp;airpto<br />
+&nbsp;&nbsp;&nbsp;WHERE&nbsp;carrid&nbsp;=&nbsp;'ZZ'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;INTO&nbsp;TABLE&nbsp;@DATA(lt_data).<br />
+<br />
+&nbsp;&nbsp;LOOP&nbsp;AT&nbsp;lt_data&nbsp;ASSIGNING&nbsp;FIELD-SYMBOL(&lt;fs&gt;).<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;CASE&nbsp;&lt;fs&gt;-connid.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;'0077'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;fs&gt;-airpfrom&nbsp;=&nbsp;'GMP'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;fs&gt;-airpto&nbsp;&nbsp;&nbsp;=&nbsp;'BUP'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;'0078'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;fs&gt;-airpfrom&nbsp;=&nbsp;'ICN'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;fs&gt;-airpto&nbsp;&nbsp;&nbsp;=&nbsp;'CHA'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;'0079'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;'0080'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ENDCASE.<br />
+<br />
+&nbsp;&nbsp;ENDLOOP.<br />
+<br />
+&nbsp;&nbsp;gt_data&nbsp;=&nbsp;CORRESPONDING&nbsp;#(&nbsp;lt_data&nbsp;).<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;UPDATE&nbsp;:&nbsp;SET&nbsp;mode<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;UPDATE&nbsp;ztcl3_t13_02&nbsp;SET&nbsp;countryfr&nbsp;=&nbsp;'KR'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;countryto&nbsp;=&nbsp;'KR'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WHERE&nbsp;carrid&nbsp;=&nbsp;'ZZ'.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;MODIFY&nbsp;:&nbsp;Single&nbsp;data&nbsp;[UPDATE]<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;gs_data&nbsp;=&nbsp;VALUE&nbsp;#(&nbsp;carrid&nbsp;&nbsp;&nbsp;=&nbsp;'A1'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;connid&nbsp;=&nbsp;'0111'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cityfrom&nbsp;=&nbsp;'SEOUL'&nbsp;&nbsp;cityto&nbsp;=&nbsp;'DAEJUN'&nbsp;).<br />
+<br />
+&nbsp;&nbsp;MODIFY&nbsp;ztcl3_t13_02&nbsp;FROM&nbsp;gs_data.<br />
+<br />
+&nbsp;&nbsp;gs_data&nbsp;=&nbsp;VALUE&nbsp;#(&nbsp;carrid&nbsp;&nbsp;&nbsp;=&nbsp;'A1'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;connid&nbsp;=&nbsp;'0111'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cityfrom&nbsp;=&nbsp;'SEOUL'&nbsp;&nbsp;cityto&nbsp;=&nbsp;'GWANGJU'&nbsp;).<br />
+<br />
+&nbsp;&nbsp;MODIFY&nbsp;ztcl3_t13_02&nbsp;FROM&nbsp;gs_data.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;MODIFY&nbsp;:&nbsp;Several&nbsp;data&nbsp;[&nbsp;CREATE&nbsp;&&nbsp;UPDATE&nbsp;]<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;gt_data&nbsp;=&nbsp;VALUE&nbsp;#(&nbsp;(&nbsp;carrid&nbsp;&nbsp;&nbsp;=&nbsp;'A2'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;connid&nbsp;=&nbsp;'0701'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cityfrom&nbsp;=&nbsp;'BERLIN'&nbsp;cityto&nbsp;=&nbsp;'FRANK&nbsp;FURT'&nbsp;)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(&nbsp;carrid&nbsp;&nbsp;&nbsp;=&nbsp;'ZZ'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;connid&nbsp;=&nbsp;'0077'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;countryfr&nbsp;=&nbsp;'KR'&nbsp;&nbsp;countryto&nbsp;=&nbsp;'KR'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cityfrom&nbsp;=&nbsp;'JEJU'&nbsp;&nbsp;&nbsp;cityto&nbsp;=&nbsp;'SEOUL'&nbsp;)&nbsp;).<br />
+<br />
+&nbsp;&nbsp;MODIFY&nbsp;ztcl3_t13_02&nbsp;FROM&nbsp;TABLE&nbsp;gt_data.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;DELETE&nbsp;:&nbsp;Single&nbsp;data<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;gs_data&nbsp;=&nbsp;VALUE&nbsp;#(&nbsp;carrid&nbsp;=&nbsp;'ZZ'&nbsp;connid&nbsp;=&nbsp;'0079'&nbsp;).<br />
+<br />
+&nbsp;&nbsp;DELETE&nbsp;ztcl3_t13_02&nbsp;FROM&nbsp;gs_data.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;DELETE&nbsp;:&nbsp;Several&nbsp;data<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;gt_data&nbsp;=&nbsp;VALUE&nbsp;#(&nbsp;(&nbsp;carrid&nbsp;=&nbsp;'A1'&nbsp;connid&nbsp;=&nbsp;'0111'&nbsp;)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(&nbsp;carrid&nbsp;=&nbsp;'A2'&nbsp;connid&nbsp;=&nbsp;'0701'&nbsp;)&nbsp;).<br />
+<br />
+&nbsp;&nbsp;DELETE&nbsp;ztcl3_t13_02&nbsp;FROM&nbsp;TABLE&nbsp;gt_data.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;DELETE&nbsp;FROM&nbsp;ztcl3_t13_02&nbsp;WHERE&nbsp;carrid&nbsp;=&nbsp;'ZZ'.<br />
+<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;IF&nbsp;sy-subrc&nbsp;=&nbsp;0.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;COMMIT&nbsp;WORK&nbsp;AND&nbsp;WAIT.&nbsp;"&nbsp;대량&nbsp;데이터를&nbsp;넣을&nbsp;때&nbsp;COMMIT만&nbsp;쓰면&nbsp;데이터를&nbsp;놓치는&nbsp;경우가&nbsp;있음.<br />
+&nbsp;&nbsp;ELSE.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"&nbsp;그래서&nbsp;순서에&nbsp;맞게&nbsp;실행되도록&nbsp;AND&nbsp;WAIT을&nbsp;붙여준다.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ROLLBACK&nbsp;WORK.<br />
+&nbsp;&nbsp;ENDIF.<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.4.6 - E.G.Mellodew. 1998-2026. Sap Release 758</td>
+   </tr>
+</table>
+</body>
+</html>

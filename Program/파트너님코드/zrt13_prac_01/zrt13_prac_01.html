@@ -1,0 +1,220 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=UTF-8" />
+<link href="http://cdn.jsdelivr.net/gh/joungkyun/font-d2coding/d2coding.css" rel="stylesheet" type="text/css">
+<link href="/path/d2coding.css" rel="stylesheet" type="text/css">
+<title>ZRT13_PRAC_01</title>
+<style type="text/css">
+body {  font-family: D2Coding, 'D2 coding', monospace; }
+.code{ color:#bcbec4; font-size:14px; background-color:#1e1f22; padding-left: 10px }
+  .codeComment { color:#7a7e85; font-size:14px; background-color:#1e1f22; padding-left: 10px }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: ZRT13_PRAC_01</h2>
+<h3> Description: [T13] Variable study -2025.11.24</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Report&nbsp;ZRT13_PRAC_01<br />
+*&---------------------------------------------------------------------*<br />
+*&<br />
+*&---------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+REPORT zrt13_prac_01.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**********************************************************************<br />
+*&nbsp;Local&nbsp;type&nbsp;Abap&nbsp;dictionary<br />
+*--------------------------------------------------------------------*<br />
+*&nbsp;Data&nbsp;element&nbsp;of&nbsp;local&nbsp;type<br />
+**********************************************************************<br />
+   </div>
+   <div class="code">
+TYPES : tv_carrid TYPE s_carr_id,  " Ref to global type<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tv_connid&nbsp;TYPE&nbsp;s_conn_id.<br />
+<br />
+TYPES : tv_carrid2 TYPE tv_carrid. " Ref to local type<br />
+<br />
+TYPES : tv_carrid3 TYPE scarr-carrid, " Ref to table field<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tv_connid2&nbsp;TYPE&nbsp;spfli-connid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tv_shop&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;ztcart00_01-shop,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tv_shop2&nbsp;&nbsp;&nbsp;TYPE&nbsp;ze_shop_07_01.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;Ref&nbsp;to&nbsp;standard&nbsp;data&nbsp;type<br />
+   </div>
+   <div class="code">
+TYPES : tv_char01     TYPE c LENGTH 3,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tv_char02(3)&nbsp;&nbsp;TYPE&nbsp;c,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tv_char03,&nbsp;&nbsp;&nbsp;"&nbsp;Char&nbsp;length&nbsp;1<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tv_char04(10),<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tv_numc01&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;n&nbsp;LENGTH&nbsp;5,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tv_numc02(5)&nbsp;&nbsp;TYPE&nbsp;n,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tv_numc03&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;n,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tv_dec01&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;p&nbsp;LENGTH&nbsp;3&nbsp;DECIMALS&nbsp;3.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**********************************************************************<br />
+*&nbsp;Declaration&nbsp;of&nbsp;global&nbsp;variable<br />
+**********************************************************************<br />
+   </div>
+   <div class="code">
+DATA : gv_carrid TYPE tv_carrid, " Ref to local type<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_connid&nbsp;TYPE&nbsp;tv_connid.<br />
+<br />
+DATA : gv_carrid2 LIKE gv_carrid. " Ref to variable<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;Ref&nbsp;to&nbsp;global&nbsp;type<br />
+   </div>
+   <div class="code">
+DATA : gv_carrid3 TYPE scarr-carrid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_carrid4&nbsp;TYPE&nbsp;s_carr_id,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_connid2&nbsp;TYPE&nbsp;spfli-connid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_connid3&nbsp;TYPE&nbsp;s_conn_id.<br />
+<br />
+DATA : gv_shop  TYPE ztcart00_01-shop,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_shop2&nbsp;TYPE&nbsp;ze_shop_07_01.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;Abap&nbsp;standard&nbsp;data&nbsp;type&nbsp;-&nbsp;Incomplete&nbsp;type<br />
+   </div>
+   <div class="code">
+DATA : gv_char01    TYPE c LENGTH 3,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_char02(3)&nbsp;TYPE&nbsp;c,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_char03(3),<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_char04.<br />
+<br />
+DATA : gv_numc01    TYPE n LENGTH 5,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_numc02(5)&nbsp;TYPE&nbsp;n,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_numc03&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;n.<br />
+<br />
+DATA : gv_dec01    TYPE p LENGTH 5 DECIMALS 3,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_dec02(5)&nbsp;TYPE&nbsp;p&nbsp;DECIMALS&nbsp;3,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_dec03&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;p&nbsp;DECIMALS&nbsp;2.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;Complete&nbsp;type<br />
+   </div>
+   <div class="code">
+DATA : gv_date  TYPE d, " Date type - yyyyMMdd<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_time&nbsp;&nbsp;TYPE&nbsp;t,&nbsp;"&nbsp;Time&nbsp;type&nbsp;-&nbsp;HHmmSS<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_time2&nbsp;LIKE&nbsp;gv_time,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_str&nbsp;&nbsp;&nbsp;TYPE&nbsp;string&nbsp;VALUE&nbsp;'This&nbsp;is&nbsp;string&nbsp;data',<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_num&nbsp;&nbsp;&nbsp;TYPE&nbsp;i,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_float&nbsp;TYPE&nbsp;f.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;Set&nbsp;default&nbsp;value<br />
+   </div>
+   <div class="code">
+DATA : gv_today TYPE d VALUE '20251124',<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_now&nbsp;&nbsp;&nbsp;TYPE&nbsp;t&nbsp;VALUE&nbsp;'161530'.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;Constants<br />
+   </div>
+   <div class="code">
+CONSTANTS : gc_num        TYPE i VALUE 5000,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gc_char01&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;c&nbsp;LENGTH&nbsp;10&nbsp;VALUE&nbsp;'Payable',<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gc_char02(10)&nbsp;VALUE&nbsp;'So&nbsp;much'.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**********************************************************************<br />
+*&nbsp;Begin&nbsp;of&nbsp;logic<br />
+**********************************************************************<br />
+   </div>
+   <div class="code">
+gv_today = sy-datum. " Set current date<br />
+gv_now   = sy-uzeit. " Set current time<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;Ex)&nbsp;Calculation&nbsp;by&nbsp;variable<br />
+   </div>
+   <div class="code">
+DATA : gv_num1   TYPE i VALUE 100,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_num2&nbsp;&nbsp;&nbsp;TYPE&nbsp;i,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_result&nbsp;TYPE&nbsp;i.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;Add<br />
+   </div>
+   <div class="code">
+gv_num2 = 20. " MOVE 20 TO gv_num2.<br />
+<br />
+<br />
+gv_result = gv_num1 + gv_num2.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;Summary<br />
+   </div>
+   <div class="code">
+gv_result = gv_result + 7.<br />
+<br />
+ADD gv_num1 TO gv_result. " &lt;- gv_result = gv_result + gv_num1<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.4.6 - E.G.Mellodew. 1998-2026. Sap Release 758</td>
+   </tr>
+</table>
+</body>
+</html>

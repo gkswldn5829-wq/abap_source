@@ -1,0 +1,51 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<html>
+<head>
+<title>ZEXCEL_UPLOADO01</title>
+</head>
+<body bgcolor="#FFFFE0">
+<font size="3" face = "Arial" color="#000000"><b>Code listing for: ZEXCEL_UPLOADO01</b></font>
+<hr>
+<pre width="100">
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Include          ZEXCEL_UPLOADO01</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Module STATUS_0100 OUTPUT</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*&</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+MODULE status_0100 OUTPUT.
+<font color ="#0000FF">**********************************************************************</font>
+<font color ="#0000FF">* Display mode인 경우 SAVE 버튼 숨김</font>
+<font color ="#0000FF">**********************************************************************</font>
+  DATA : BEGIN OF gt_menu OCCURS 0,
+          menu(5),
+         END OF gt_menu.
+
+  REFRESH gt_menu.
+
+  IF p_gbn EQ 'R'.
+    gt_menu[] = VALUE #( ( menu = 'SAVE' ) ).
+  ENDIF.
+
+ SET PF-STATUS 'MENU100' EXCLUDING gt_menu.
+ SET TITLEBAR 'TITLE100'.
+
+ENDMODULE.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Module INIT_PROCESS_CONTROL OUTPUT</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*&</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+MODULE init_process_control OUTPUT.
+
+  PERFORM display_screen.
+
+ENDMODULE.
+</pre>
+<hr>
+<font size="2" face = "Sans Serif">Extracted by Direct Download Enterprise version 1.3.1 - E.G.Mellodew. 1998-2005 UK. Sap Release 758
+</font>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<html>
+<head>
+<title>ZCL3R27_90S01</title>
+</head>
+<body bgcolor="#FFFFE0">
+<font size="3" face = "Arial" color="#000000"><b>Code listing for: ZCL3R27_90S01</b></font>
+<br>
+<font size="3" face = "Arial" color="#000000"><b>Description:  Include ZCL3R27_90S01</b></font>
+<hr>
+<pre width="100">
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Include          ZCL3R27_90S01</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+
+<font color ="#0000FF">*SELECTION-SCREEN FUNCTION KEY 1.</font>
+<font color ="#0000FF">*</font>
+<font color ="#0000FF">*SELECTION-SCREEN FUNCTION KEY 2.</font>
+
+SELECTION-SCREEN BEGIN OF BLOCK bt1 WITH FRAME TITLE TEXT-t01.
+
+  " 세금계산서 작성일자
+  PARAMETERS : pa_idat  TYPE zttax_27-zinv_date DEFAULT sy-datum,
+               pa_char1 TYPE zttax_27-zinv_type DEFAULT '1'. " 발행구분 (1:순발행)
+
+  SELECTION-SCREEN BEGIN OF LINE.
+    PARAMETERS: ra_1 RADIOBUTTON GROUP r1 DEFAULT 'X'.
+    SELECTION-SCREEN COMMENT 3(10) TEXT-r01. " 세금계산서
+
+    PARAMETERS: ra_2 RADIOBUTTON GROUP r1.
+    SELECTION-SCREEN COMMENT 16(10) TEXT-r02. " 계산서
+  SELECTION-SCREEN END OF LINE.
+
+  SELECTION-SCREEN BEGIN OF LINE.
+    PARAMETERS: ra_3 RADIOBUTTON GROUP r2 DEFAULT 'X' USER-COMMAND u1.
+    SELECTION-SCREEN COMMENT 3(10) TEXT-r03. " 필수입력
+
+    PARAMETERS: ra_4 RADIOBUTTON GROUP r2.
+    SELECTION-SCREEN COMMENT 16(10) TEXT-r04. " 세부사항
+  SELECTION-SCREEN END OF LINE.
+
+  SELECTION-SCREEN BEGIN OF LINE.
+    PARAMETERS: ra_5 RADIOBUTTON GROUP r3 USER-COMMAND u2.
+    SELECTION-SCREEN COMMENT 3(10) TEXT-r05. " 합산발행
+
+    PARAMETERS: ra_6 RADIOBUTTON GROUP r3 DEFAULT 'X'.
+    SELECTION-SCREEN COMMENT 16(10) TEXT-r06. " 건별발행
+  SELECTION-SCREEN END OF LINE.
+
+SELECTION-SCREEN END OF BLOCK bt1.
+
+<font color ="#0000FF">*----------------------------------------------------------------------*</font>
+<font color ="#0000FF">* 2. 기본 조회 조건 (ZTSALES_27 필드 기반)</font>
+<font color ="#0000FF">*----------------------------------------------------------------------*</font>
+
+SELECTION-SCREEN BEGIN OF BLOCK bt2 WITH FRAME TITLE TEXT-t02.
+
+  " 회사 코드 및 고객 번호
+  PARAMETERS : pa_bukrs TYPE ztsales_27-bukrs DEFAULT 'K100' OBLIGATORY AS LISTBOX VISIBLE LENGTH 10.
+  SELECT-OPTIONS: so_kunnr FOR ztsales_27-kunnr MODIF ID m1. " 고객번호(청구처)
+
+SELECTION-SCREEN END OF BLOCK bt2.
+
+<font color ="#0000FF">*----------------------------------------------------------------------*</font>
+<font color ="#0000FF">* 3. 상세 필터 조건 (ZTSALES_27 필드 기반)</font>
+<font color ="#0000FF">*----------------------------------------------------------------------*</font>
+SELECTION-SCREEN BEGIN OF BLOCK bt3 WITH FRAME TITLE TEXT-t03.
+
+  " 실제 테이블 필드명으로 매핑하여 가독성 및 정합성 확보
+  SELECT-OPTIONS : so_bupla FOR ztsales_27-BUPLA MODIF ID M2,    " 사업장
+                   so_budat FOR ztsales_27-budat OBLIGATORY.    " 전표 전기일
+
+  " 추가 필터가 필요할 경우 (텍스트 기입용)
+  SELECT-OPTIONS : so_cho5 FOR ztsales_27-vbeln MODIF ID m2,     " 전표 번호
+                   so_cho6 FOR ztsales_27-waerk MODIF ID m2.     " 통화 키
+
+SELECTION-SCREEN END OF BLOCK bt3.
+</pre>
+<hr>
+<font size="2" face = "Sans Serif">Extracted by Direct Download Enterprise version 1.3.1 - E.G.Mellodew. 1998-2005 UK. Sap Release 758
+</font>
+</body>
+</html>

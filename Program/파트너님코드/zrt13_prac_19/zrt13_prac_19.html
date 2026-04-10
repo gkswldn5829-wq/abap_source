@@ -1,0 +1,200 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=UTF-8" />
+<link href="http://cdn.jsdelivr.net/gh/joungkyun/font-d2coding/d2coding.css" rel="stylesheet" type="text/css">
+<link href="/path/d2coding.css" rel="stylesheet" type="text/css">
+<title>ZRT13_PRAC_19</title>
+<style type="text/css">
+body {  font-family: D2Coding, 'D2 coding', monospace; }
+.code{ color:#bcbec4; font-size:14px; background-color:#1e1f22; padding-left: 10px }
+  .codeComment { color:#7a7e85; font-size:14px; background-color:#1e1f22; padding-left: 10px }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: ZRT13_PRAC_19</h2>
+<h3> Description: [T13] Test OPEN SQL</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Report&nbsp;ZRT13_PRAC_19<br />
+*&---------------------------------------------------------------------*<br />
+*&<br />
+*&---------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+REPORT zrt13_prac_19.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**********************************************************************<br />
+*&nbsp;Internal&nbsp;Table&nbsp;&&nbsp;Work&nbsp;Area<br />
+**********************************************************************<br />
+*&nbsp;BKPF&nbsp;:&nbsp;Accounting&nbsp;Document&nbsp;Header<br />
+*&nbsp;BSEG&nbsp;:&nbsp;Accounting&nbsp;Document&nbsp;Segment<br />
+*&nbsp;CSKT&nbsp;:&nbsp;Cost&nbsp;Center&nbsp;Texts<br />
+   </div>
+   <div class="code">
+DATA : BEGIN OF gs_bkpf,  "BKPF를 중심으로 생성되는 work area<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bukrs&nbsp;TYPE&nbsp;bkpf-bukrs,&nbsp;"&nbsp;Company&nbsp;Code<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;belnr&nbsp;TYPE&nbsp;bkpf-belnr,&nbsp;"&nbsp;Document&nbsp;Number&nbsp;of&nbsp;an&nbsp;Accounting&nbsp;Document<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gjahr&nbsp;TYPE&nbsp;bkpf-gjahr,&nbsp;"&nbsp;Fiscal&nbsp;Year<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;buzei&nbsp;TYPE&nbsp;bseg-buzei,&nbsp;"&nbsp;Number&nbsp;of&nbsp;Line&nbsp;Item&nbsp;Within&nbsp;Accounting&nbsp;Document<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bktxt&nbsp;TYPE&nbsp;bkpf-bktxt,&nbsp;"&nbsp;Document&nbsp;Header&nbsp;Text<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;koart&nbsp;TYPE&nbsp;bseg-koart,&nbsp;"&nbsp;Account&nbsp;type<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;kostl&nbsp;TYPE&nbsp;bseg-kostl,&nbsp;"&nbsp;Cost&nbsp;Center<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ktext&nbsp;TYPE&nbsp;cskt-ktext,&nbsp;"&nbsp;General&nbsp;Name<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hkont&nbsp;TYPE&nbsp;bseg-hkont,&nbsp;"&nbsp;General&nbsp;Ledger&nbsp;Account<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sgtxt&nbsp;TYPE&nbsp;bseg-sgtxt,&nbsp;"&nbsp;Item&nbsp;Text<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;shkzg&nbsp;TYPE&nbsp;bseg-shkzg,&nbsp;"&nbsp;Debit/Credit&nbsp;Indicator<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;CURR&nbsp;Field<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dmbtr&nbsp;TYPE&nbsp;bseg-dmbtr,&nbsp;"&nbsp;Amount&nbsp;in&nbsp;local&nbsp;currency<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;CUKY&nbsp;Field<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;waers&nbsp;TYPE&nbsp;bkpf-waers,&nbsp;"&nbsp;Currency&nbsp;Key<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;OF&nbsp;gs_bkpf,<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;gs_bkpf를&nbsp;기반으로&nbsp;standard&nbsp;table인&nbsp;gt_bkpf&nbsp;생성<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_bkpf&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_bkpf.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**********************************************************************<br />
+*&nbsp;Selection&nbsp;screen<br />
+**********************************************************************<br />
+*--&nbsp;Selection&nbsp;screen<br />
+   </div>
+   <div class="code">
+SELECTION-SCREEN : BEGIN OF BLOCK b1 WITH FRAME TITLE TEXT-t01. " Title : Condition<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;Parameters<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;PARAMETERS&nbsp;:&nbsp;pa_bukrs&nbsp;TYPE&nbsp;t001-bukrs&nbsp;DEFAULT&nbsp;'0001',&nbsp;"&nbsp;Company&nbsp;Code&nbsp;Parameter<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pa_gjahr&nbsp;TYPE&nbsp;bkpf-gjahr&nbsp;DEFAULT&nbsp;'2025'.&nbsp;"&nbsp;Fiscal&nbsp;Year&nbsp;Parameter<br />
+<br />
+&nbsp;&nbsp;SELECT-OPTIONS&nbsp;:&nbsp;so_bukrs&nbsp;FOR&nbsp;pa_bukrs&nbsp;DEFAULT&nbsp;'1000'&nbsp;SIGN&nbsp;I&nbsp;OPTION&nbsp;NE.<br />
+<br />
+SELECTION-SCREEN : END OF BLOCK b1.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**********************************************************************<br />
+*&nbsp;Start&nbsp;of&nbsp;Selection<br />
+**********************************************************************<br />
+*--&nbsp;Clear&nbsp;Internal&nbsp;Table&nbsp;&&nbsp;Work&nbsp;Area<br />
+   </div>
+   <div class="code">
+CLEAR : gt_bkpf, gs_bkpf.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;Get&nbsp;Data<br />
+*--&nbsp;교재의&nbsp;문법인&nbsp;SELECT&nbsp;&lt;fieldlist&gt;&nbsp;INTO&nbsp;&lt;target&gt;&nbsp;FROM&nbsp;&lt;dbtab&gt;&nbsp;WHERE&nbsp;&lt;condition&gt;&nbsp;형태<br />
+   </div>
+   <div class="code">
+SELECT<br />
+&nbsp;&nbsp;"&nbsp;BKPF&nbsp;Table&nbsp;Field<br />
+&nbsp;&nbsp;a~bukrs&nbsp;a~belnr&nbsp;a~gjahr&nbsp;a~bktxt<br />
+&nbsp;&nbsp;"&nbsp;BSEG&nbsp;Table&nbsp;Field<br />
+&nbsp;&nbsp;b~buzei&nbsp;b~koart&nbsp;b~kostl&nbsp;b~hkont&nbsp;b~sgtxt&nbsp;b~shkzg<br />
+&nbsp;&nbsp;"&nbsp;CSKT&nbsp;Table&nbsp;Field<br />
+&nbsp;&nbsp;c~ktext<br />
+&nbsp;&nbsp;"&nbsp;Work&nbsp;area와&nbsp;순서가&nbsp;다르게&nbsp;Itab에&nbsp;데이터를&nbsp;삽입하기&nbsp;때문에&nbsp;CORRESPONDING&nbsp;사용<br />
+&nbsp;&nbsp;INTO&nbsp;CORRESPONDING&nbsp;FIELDS&nbsp;OF&nbsp;TABLE&nbsp;gt_bkpf<br />
+&nbsp;&nbsp;"&nbsp;Select&nbsp;From&nbsp;BKPF<br />
+&nbsp;&nbsp;FROM&nbsp;bkpf&nbsp;AS&nbsp;a<br />
+&nbsp;&nbsp;"&nbsp;BKPF&nbsp;JOIN&nbsp;BSEG<br />
+&nbsp;&nbsp;INNER&nbsp;JOIN&nbsp;bseg&nbsp;AS&nbsp;b<br />
+&nbsp;&nbsp;"&nbsp;BFPF&nbsp;PK&nbsp;BUKRS&nbsp;BELNR&nbsp;GJAHR<br />
+&nbsp;&nbsp;"&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↕&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↕&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↕<br />
+&nbsp;&nbsp;"&nbsp;BSEG&nbsp;PK&nbsp;BUKRS&nbsp;BELNR&nbsp;GJAHR&nbsp;BUZEI<br />
+&nbsp;&nbsp;ON&nbsp;&nbsp;a~bukrs&nbsp;EQ&nbsp;b~bukrs<br />
+&nbsp;&nbsp;AND&nbsp;a~belnr&nbsp;EQ&nbsp;b~belnr<br />
+&nbsp;&nbsp;AND&nbsp;a~gjahr&nbsp;EQ&nbsp;b~gjahr<br />
+&nbsp;&nbsp;"&nbsp;BSEG&nbsp;JOIN&nbsp;CSKT<br />
+&nbsp;&nbsp;INNER&nbsp;JOIN&nbsp;cskt&nbsp;AS&nbsp;c<br />
+&nbsp;&nbsp;"&nbsp;BSEG&nbsp;PK&nbsp;BUKRS&nbsp;BELNR&nbsp;GJAHR&nbsp;BUZEI<br />
+&nbsp;&nbsp;"&nbsp;CSKT&nbsp;PK&nbsp;SPRAS&nbsp;KOKRS&nbsp;KOSTL&nbsp;DATBI<br />
+&nbsp;&nbsp;"&nbsp;겹치는&nbsp;PK가&nbsp;없으므로&nbsp;BSEG에&nbsp;존재하는&nbsp;CSKT의&nbsp;PK인&nbsp;KOKRS을&nbsp;기준으로&nbsp;조인<br />
+&nbsp;&nbsp;ON&nbsp;b~kostl&nbsp;EQ&nbsp;c~kostl<br />
+&nbsp;&nbsp;"&nbsp;Selection&nbsp;Screen에서&nbsp;입력받은&nbsp;파라미터를&nbsp;조건으로&nbsp;검색<br />
+&nbsp;WHERE&nbsp;a~bukrs&nbsp;=&nbsp;pa_bukrs<br />
+&nbsp;&nbsp;&nbsp;AND&nbsp;a~gjahr&nbsp;=&nbsp;pa_gjahr<br />
+&nbsp;&nbsp;"&nbsp;Text&nbsp;Table을&nbsp;조회하기&nbsp;때문에&nbsp;시스템&nbsp;언어키를&nbsp;기반으로&nbsp;조회<br />
+&nbsp;&nbsp;&nbsp;AND&nbsp;spras&nbsp;=&nbsp;sy-langu.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*Text&nbsp;elements<br />
+*----------------------------------------------------------<br />
+*&nbsp;T01&nbsp;Condition<br />
+<br />
+<br />
+*Selection&nbsp;texts<br />
+*----------------------------------------------------------<br />
+*&nbsp;PA_BUKRS&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+*&nbsp;PA_GJAHR&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.4.6 - E.G.Mellodew. 1998-2026. Sap Release 758</td>
+   </tr>
+</table>
+</body>
+</html>

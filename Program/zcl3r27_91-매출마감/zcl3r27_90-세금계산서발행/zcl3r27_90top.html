@@ -1,0 +1,104 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<html>
+<head>
+<title>ZCL3R27_90TOP</title>
+</head>
+<body bgcolor="#FFFFE0">
+<font size="3" face = "Arial" color="#000000"><b>Code listing for: ZCL3R27_90TOP</b></font>
+<br>
+<font size="3" face = "Arial" color="#000000"><b>Description:  Include ZCL3R27_90TOP</b></font>
+<hr>
+<pre width="100">
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Include ZCL3R27_90TOP                            - Report ZCL3R27_90</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+REPORT zcl3r27_90 MESSAGE-ID zmcl327.
+
+<font color ="#0000FF">*---------------------------------------------------</font>
+"Tables
+<font color ="#0000FF">*---------------------------------------------------</font>
+TABLES : zttax_27,ztsales_27,zstax_pop_27,sscrfields.
+
+<font color ="#0000FF">*---------------------------------------------------</font>
+<font color ="#0000FF">*Class instance</font>
+<font color ="#0000FF">*---------------------------------------------------</font>
+DATA : go_main_cont TYPE REF TO cl_gui_custom_container,
+       go_main_grid TYPE REF TO cl_gui_alv_grid.
+
+<font color ="#0000FF">*---------------------------------------------------</font>
+<font color ="#0000FF">*internal table and work area</font>
+<font color ="#0000FF">*---------------------------------------------------</font>
+DATA: BEGIN OF gs_result,
+        kunnr      TYPE ztsales_27-kunnr,    " 1. 고객번호
+        kunnr_nm   TYPE ztsales_27-kunnr_nm, " 2. 고객명
+        bupla      TYPE ztsales_27-bupla,    " 3. 사업장
+        budat_from TYPE ztsales_27-budat,    " 4. 시작일 (MIN)
+        budat_to   TYPE ztsales_27-budat,    " 5. 종료일 (MAX)
+        netwr      TYPE ztsales_27-netwr,    " 4. 공급가액 (SUM 결과)
+        waerk      TYPE ztsales_27-waerk,    " 5. 통화키
+        count      TYPE i,                   " 6. 전표건수 (COUNT 결과)
+        " --- 여기서부터는 DB에서 안 가져오고 나중에 계산할 필드들 ---
+        z_check    TYPE ztsales_27-z_check,
+        vat_amt    TYPE ztsales_27-netwr,    " 7. 부가세 (계산용) 워크아리아 필드 다 더해서 구함
+        total_amt  TYPE ztsales_27-netwr,    " 8. 총 합계금액 (계산용) 이하동문
+        r_ceo      TYPE zttax_27-r_ceo,
+        r_addr     TYPE zttax_27-r_addr,
+        r_email    TYPE zttax_27-r_email,
+        r_name1    TYPE zttax_27-r_name1,
+        bigo(30),
+        bigo2(30),
+        zinvnr     TYPE zttax_27-zinvnr,
+        vbeln      TYPE ztsales_27-vbeln,
+      END OF gs_result,
+      gt_result LIKE TABLE OF gs_result.
+
+DATA : BEGIN OF gs_body,
+         kunnr     TYPE zttax_27-kunnr,
+         r_ceo     TYPE zttax_27-r_ceo,
+         r_addr    TYPE zttax_27-r_addr,
+         r_email   TYPE zttax_27-r_email,
+         r_name1   TYPE zttax_27-r_name1,
+         bigo(30),
+         bigo2(30),
+       END OF gs_body,
+       gt_body LIKE TABLE OF gs_body.
+
+DATA : BEGIN OF gs_pop_result.
+         include structure <a href ="zstax_pop_27/dictionary-zstax_pop_27.html">zstax_pop_27</a>.
+DATA :   bigo(30),
+         bigo2(30),
+         type(1),
+         mode(5),
+         zinvnr    TYPE zttax_27-zinvnr,
+       END OF gs_pop_result,
+       gt_pop_result LIKE TABLE OF gs_pop_result.
+
+<font color ="#0000FF">*---------------------------------------------------</font>
+"For alv
+<font color ="#0000FF">*---------------------------------------------------</font>
+DATA : gt_fcat   TYPE lvc_t_fcat,
+       gs_fcat   TYPE lvc_s_fcat,
+       gs_layout TYPE lvc_s_layo,
+       gt_button TYPE ttb_button,
+       gs_button TYPE stb_button.
+
+<font color ="#0000FF">*---------------------------------------------------</font>
+"Common Variable
+<font color ="#0000FF">*---------------------------------------------------</font>
+DATA : gv_okcode         TYPE sy-ucomm,
+       gv_flag           TYPE i,
+       gv_budat_low(20),
+       gv_budat_high(20),
+       gv_kunnr_nm(20),
+       gv_kunnr_nm2(20),
+       gv_kunnr_nm3(20),
+       gv_kunnr_nm4(20),
+       gv_kunnr_nm5(20),
+       gv_index          TYPE i.
+<font color ="#0000FF">*       gv_invnr          TYPE zttax_27-zinvnr.</font>
+</pre>
+<hr>
+<font size="2" face = "Sans Serif">Extracted by Direct Download Enterprise version 1.3.1 - E.G.Mellodew. 1998-2005 UK. Sap Release 758
+</font>
+</body>
+</html>

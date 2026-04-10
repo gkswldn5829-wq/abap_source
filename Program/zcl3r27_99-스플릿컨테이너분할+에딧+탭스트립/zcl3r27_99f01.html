@@ -1,0 +1,468 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<html>
+<head>
+<title>ZCL3R27_99F01</title>
+</head>
+<body bgcolor="#FFFFE0">
+<font size="3" face = "Arial" color="#000000"><b>Code listing for: ZCL3R27_99F01</b></font>
+<br>
+<font size="3" face = "Arial" color="#000000"><b>Description:  Include ZCL3R27_99F01</b></font>
+<hr>
+<pre width="100">
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Include          ZCL3R27_99F01</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form get_main_data</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM get_main_data .
+<font color ="#0000FF">*---get main data</font>
+  CLEAR : gt_bkpf,gt_mara,gt_aufk,gt_scarr,gt_sflight,gt_spfli.
+
+  SELECT *
+    INTO CORRESPONDING FIELDS OF TABLE gt_bkpf
+    FROM bkpf.
+
+  SELECT *
+    INTO CORRESPONDING FIELDS OF TABLE gt_scarr
+    FROM scarr.
+
+  SELECT *
+   INTO CORRESPONDING FIELDS OF TABLE gt_sflight
+   FROM sflight.
+
+  SELECT *
+   INTO CORRESPONDING FIELDS OF TABLE gt_spfli
+   FROM spfli.
+
+  ztcl3_27_26-crdat = sy-datum.
+
+  ztcl3_27_26-author = sy-uname.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form display_main</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM display_main .
+
+  IF go_main_cont IS NOT BOUND.
+
+    PERFORM create_object.
+    PERFORM layout_data.
+
+    CLEAR : gt_fcat,gs_fcat,gt_rfcat1,gt_rfcat2,gt_lfcat.
+    PERFORM field_catalog USING : 'M'  'X' 'BUKRS'       'BKPF'    ' ' ' ',
+                                  'M'  'X' 'belnr'       'BKPF'    ' ' ' ',
+                                  'M'  ' ' 'GJAHR'       'BKPF'    ' ' ' ',
+                                  'M'  ' ' 'BLART'       'BKPF'    ' ' ' ',
+                                  'M'  ' ' 'BUDAT'       'BKPF'    ' ' ' ',
+                                  'M'  ' ' 'MONAT'       'BKPF'    ' ' ' ',
+                                  'M'  ' ' 'WAERS'       'BKPF'    ' ' ' ',
+                                  'M'  ' ' 'BKTXT'       'BKPF'    ' ' ' ',
+                                  'M'  ' ' 'RLDNR'       'BKPF'    ' ' ' ',
+                                  'L'  'X' 'CARRID'      'SCARR'   ' ' ' ',
+                                  'L'  ' ' 'CARRNAME'    'SCARR'   ' ' ' ',
+                                  'L'  ' ' 'CURRCODE'    'SCARR'   ' ' ' ',
+                                  'L'  ' ' 'URL'         'SCARR'   ' ' ' ',
+                                  'R1' 'X' 'CARRID'     'SPFLI'   ' ' ' ',
+                                  'R1' 'X' 'CONNID'     'SPFLI'   ' ' ' ',
+                                  'R1' ' ' 'COUNTRYFR'  'SPFLI'   ' ' ' ',
+                                  'R1' ' ' 'CITYFROM'   'SPFLI'   ' ' ' ',
+                                  'R1' ' ' 'AIRPFROM'   'SPFLI'   ' ' ' ',
+                                  'R2' 'X' 'CARRID'     'SFLIGHT' ' ' ' ',
+                                  'R2' ' ' 'CONNID'     'SFLIGHT' ' ' ' ',
+                                  'R2' ' ' 'FLDATE'     'SFLIGHT' ' ' ' ',
+                                  'R2' ' ' 'CURRENCY'   'SFLIGHT' ' ' ' ',
+                                  'R2' ' ' 'SEATSMAX'   'SFLIGHT' ' ' ' ',
+                                  'R2' ' ' 'SEATSOCC'   'SFLIGHT' ' ' ' '.
+    SET HANDLER : lcl_event_handler=&gt;on_double FOR go_left_grid.
+    PERFORM call_first_method.
+
+  ENDIF.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form call_screen</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM call_screen .
+
+  CASE gtb_tab-activetab.
+    WHEN 'TAB1'.
+      gv_dynnr  = '0101'.
+    WHEN 'TAB2'.
+      gv_dynnr  = '0102'.
+    WHEN 'TAB3'.
+      gv_dynnr  = '0103'.
+    WHEN OTHERS.
+      gtb_tab-activetab = 'TAB3'.
+      gv_dynnr  = '0103'.
+  ENDCASE.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form create_object</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM create_object .
+<font color ="#0000FF">*---1번째 탭</font>
+  CREATE OBJECT go_main_cont
+    EXPORTING
+      container_name = 'MAIN_CONT'.  " Name of the Screen CustCtrl Name to Link Container To
+
+
+  CREATE OBJECT go_main_grid
+    EXPORTING
+      i_parent = go_main_cont.
+
+<font color ="#0000FF">*--2번째 탭</font>
+  CREATE OBJECT go_tab2_cont
+    EXPORTING
+      container_name = 'TAB2_CONT'.  " Name of the Screen CustCtrl Name to Link Container To
+
+  CREATE OBJECT go_split_cont
+    EXPORTING
+      parent  = go_tab2_cont
+      rows    = 1
+      columns = 2.
+
+  CALL METHOD go_split_cont-&gt;get_container
+    EXPORTING
+      row       = 1
+      column    = 1
+    RECEIVING
+      container = go_left_cont.
+
+  CALL METHOD go_split_cont-&gt;set_column_width
+    EXPORTING
+      id    = 1               " Column ID
+      width = 30.              " NPlWidth
+
+  CALL METHOD go_split_cont-&gt;get_container
+    EXPORTING
+      row       = 1
+      column    = 2
+    RECEIVING
+      container = go_right1_cont.
+
+  CREATE OBJECT go_split_cont2
+    EXPORTING
+      parent  = go_right1_cont
+      rows    = 2
+      columns = 1.
+
+  CALL METHOD go_split_cont2-&gt;get_container
+    EXPORTING
+      row       = 1
+      column    = 1
+    RECEIVING
+      container = go_right2_cont.
+
+  CALL METHOD go_split_cont2-&gt;get_container
+    EXPORTING
+      row       = 2
+      column    = 1
+    RECEIVING
+      container = go_right3_cont.
+
+  CREATE OBJECT go_left_grid
+    EXPORTING
+      i_parent = go_left_cont.
+
+  CREATE OBJECT go_right2_grid
+    EXPORTING
+      i_parent = go_right2_cont.
+
+  CREATE OBJECT go_right3_grid
+    EXPORTING
+      i_parent = go_right3_cont.
+
+
+<font color ="#0000FF">*---3번째 탭</font>
+  CREATE OBJECT go_tab3_cont
+    EXPORTING
+      container_name = 'TAB3_CONT'.
+
+  CREATE OBJECT go_text_edit
+    EXPORTING
+      parent = go_tab3_cont.
+
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form layout_data</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM layout_data .
+
+  gs_layout-zebra         = 'X'.
+  gs_layout-cwidth_opt    = 'A'.
+  gs_layout-sel_mode      = 'D'.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form field_catalog</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*&      --&gt; P_</font>
+<font color ="#0000FF">*&      --&gt; P_</font>
+<font color ="#0000FF">*&      --&gt; P_</font>
+<font color ="#0000FF">*&      --&gt; P_</font>
+<font color ="#0000FF">*&      --&gt; P_</font>
+<font color ="#0000FF">*&      --&gt; P_</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM field_catalog  USING    VALUE(pv_flag)
+                             VALUE(pv_key)
+                             VALUE(pv_field)
+                             VALUE(pv_reftable)
+                             VALUE(pv_just)
+                             VALUE(pv_emph).
+
+  gs_fcat-key         = pv_key.
+  gs_fcat-fieldname   = pv_field.
+  gs_fcat-ref_table   = pv_reftable.
+  gs_fcat-just        = pv_just.
+  gs_fcat-emphasize   = pv_emph.
+
+  CASE pv_flag.
+    WHEN 'M'.
+
+      APPEND gs_fcat TO gt_fcat.
+    WHEN 'L'.
+
+      APPEND gs_fcat TO gt_lfcat.
+    WHEN 'R1'.
+
+      APPEND gs_fcat TO gt_rfcat1.
+    WHEN 'R2'.
+
+      APPEND gs_fcat TO gt_rfcat2.
+
+  ENDCASE.
+
+  CLEAR gs_fcat.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form call_first_method</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM call_first_method .
+  CALL METHOD go_main_grid-&gt;set_table_for_first_display
+    EXPORTING
+      i_save          = 'A'
+      i_default       = 'X'
+      is_layout       = gs_layout
+    CHANGING
+      it_outtab       = gt_bkpf
+      it_fieldcatalog = gt_fcat.
+
+  CALL METHOD go_left_grid-&gt;set_table_for_first_display
+    EXPORTING
+      i_save          = 'A'
+      i_default       = 'X'
+      is_layout       = gs_layout
+    CHANGING
+      it_outtab       = gt_scarr
+      it_fieldcatalog = gt_lfcat.
+
+  CALL METHOD go_right2_grid-&gt;set_table_for_first_display
+    EXPORTING
+      i_save          = 'A'
+      i_default       = 'X'
+      is_layout       = gs_layout
+    CHANGING
+      it_outtab       = gt_spfli
+      it_fieldcatalog = gt_rfcat1.
+
+  CALL METHOD go_right3_grid-&gt;set_table_for_first_display
+    EXPORTING
+      i_save          = 'A'
+      i_default       = 'X'
+      is_layout       = gs_layout
+    CHANGING
+      it_outtab       = gt_sflight
+      it_fieldcatalog = gt_rfcat2.
+
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form btn1</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM btn1 .
+
+  SELECT SINGLE *
+    FROM ztcl3_27_26
+    WHERE seq_no = ztcl3_27_26-seq_no.
+
+  CLEAR gt_text.
+  SPLIT ztcl3_27_26-contents AT cl_abap_char_utilities=&gt;newline
+                                INTO TABLE gt_text.
+
+  CALL METHOD go_text_edit-&gt;set_autoindent_mode
+    EXPORTING
+      auto_indent            = 1                " TRUE (1): enable; ne 1: disable
+    EXCEPTIONS
+      error_cntl_call_method = 1                " Error while calling auto indent method of TextEdit control!
+      OTHERS                 = 2.
+
+  CALL METHOD go_text_edit-&gt;delete_text.
+
+  CALL METHOD go_text_edit-&gt;set_text_as_r3table
+    EXPORTING
+      table           = gt_text                 " table with text
+    EXCEPTIONS
+      error_dp        = 1                " Error while sending R/3 table to TextEdit control!
+      error_dp_create = 2                " ERROR_DP_CREATE
+      OTHERS          = 3.
+
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form BTN2</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM btn2 .
+
+  CLEAR : ztcl3_27_26-seq_no,
+          ztcl3_27_26-title.
+
+  CALL METHOD go_text_edit-&gt;delete_text.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form SAVE</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM save .
+  CLEAR : gs_text,gt_text.
+
+  CALL METHOD go_text_edit-&gt;get_text_as_r3table
+    IMPORTING
+      table                  = gt_text
+    EXCEPTIONS
+      error_dp               = 1
+      error_cntl_call_method = 2
+      error_dp_create        = 3
+      potential_data_loss    = 4
+      OTHERS                 = 5.
+
+
+  CLEAR ztcl3_27_26-contents.
+
+  LOOP AT gt_text INTO gs_text.
+
+    CONCATENATE ztcl3_27_26-contents gs_text-text
+                cl_abap_char_utilities=&gt;newline INTO ztcl3_27_26-contents.
+
+  ENDLOOP.
+
+  MODIFY ztcl3_27_26 FROM ztcl3_27_26.
+  COMMIT WORK AND WAIT.
+
+  IF sy-subrc = 0.
+    MESSAGE s004.
+  ENDIF.
+
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form set_init_data</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM set_init_data .
+
+
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form handle_on_double</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*&      --&gt; E_COLUMN</font>
+<font color ="#0000FF">*&      --&gt; E_ROW</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM handle_on_double  USING    pv_column
+                                pv_row.
+
+  CLEAR gs_scarr.
+  READ TABLE gt_scarr INTO gs_scarr INDEX pv_row.
+
+  SELECT *
+    INTO CORRESPONDING FIELDS OF TABLE gt_spfli
+    FROM spfli
+    WHERE carrid = gs_scarr-carrid.
+
+  PERFORM refresh.
+
+ENDFORM.
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Form refresh</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& --&gt;  p1        text</font>
+<font color ="#0000FF">*& &lt;--  p2        text</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+FORM refresh .
+  DATA : ls_stbl TYPE lvc_s_stbl.
+
+  ls_stbl-col    = abap_true.
+  ls_stbl-row    = abap_true.
+
+  CALL METHOD go_right2_grid-&gt;refresh_table_display
+    EXPORTING
+      is_stable = ls_stbl.
+
+ENDFORM.
+</pre>
+<hr>
+<font size="2" face = "Sans Serif">Extracted by Direct Download Enterprise version 1.3.1 - E.G.Mellodew. 1998-2005 UK. Sap Release 758
+</font>
+</body>
+</html>

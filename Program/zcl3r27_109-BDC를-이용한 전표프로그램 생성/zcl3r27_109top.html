@@ -1,0 +1,49 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<html>
+<head>
+<title>ZCL3R27_109TOP</title>
+</head>
+<body bgcolor="#FFFFE0">
+<font size="3" face = "Arial" color="#000000"><b>Code listing for: ZCL3R27_109TOP</b></font>
+<br>
+<font size="3" face = "Arial" color="#000000"><b>Description:  Include ZCL3R27_109TOP</b></font>
+<hr>
+<pre width="100">
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Include ZCL3R27_109TOP                           - Report ZCL3R27_109</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+REPORT zcl3r27_109 MESSAGE-ID zmcl327.
+
+<font color ="#0000FF">*----------------------------------------------------------------------*</font>
+<font color ="#0000FF">*TABLES.</font>
+<font color ="#0000FF">*----------------------------------------------------------------------*</font>
+TABLES : bkpf,bseg,ska1.
+
+<font color ="#0000FF">*----------------------------------------------------------------------*</font>
+<font color ="#0000FF">*Internal table and workarea</font>
+<font color ="#0000FF">*----------------------------------------------------------------------*</font>
+DATA : gt_bdcdata TYPE TABLE OF bdcdata,      "BDC Data 설계도
+       gt_messtab TYPE TABLE OF bdcmsgcoll,   "BDC Result message 블랙박스
+       gs_bdcdata TYPE bdcdata,
+       gs_messtab TYPE bdcmsgcoll,
+       gs_params  TYPE ctu_params.            "BDC Option 리모콘
+
+<font color ="#0000FF">*----------------------------------------------------------------------*</font>
+<font color ="#0000FF">*Common variable</font>
+<font color ="#0000FF">*----------------------------------------------------------------------*</font>
+DATA : gv_debit    TYPE bseg-bschl,             "전기키(차변)
+       gv_credit   TYPE bseg-bschl,             "전기키(대변)
+       gv_samt(20),                             "차변금액
+       gv_hamt(20),                             "대변금액
+       gv_hkont_s  TYPE bseg-hkont,             "차변계정
+       gv_hkont_h  TYPE bseg-hkont.             "대변계정
+
+DATA : gv_mode   TYPE ctu_mode VALUE 'N',     "BDC Mode : A,N,E
+       gv_okcode TYPE sy-ucomm,
+       gv_belnr  TYPE bkpf-belnr.             "생성된 전표번호 저장
+</pre>
+<hr>
+<font size="2" face = "Sans Serif">Extracted by Direct Download Enterprise version 1.3.1 - E.G.Mellodew. 1998-2005 UK. Sap Release 758
+</font>
+</body>
+</html>

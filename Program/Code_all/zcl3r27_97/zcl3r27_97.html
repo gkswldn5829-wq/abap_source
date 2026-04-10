@@ -1,0 +1,190 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=ISO-8859-1" />
+<title>ZCL3R27_97</title>
+<style type="text/css">
+.code{ font-family:"Courier New", Courier, monospace; color:#000; font-size:14px; background-color:#F2F4F7 }
+  .codeComment {font-family:"Courier New", Courier, monospace; color:#0000F0; font-size:14px; background-color:#F2F4F7 }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: ZCL3R27_97</h2>
+<h3> Description: [CL3] FOR ALL ENTRIES IN</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Report&nbsp;ZCL3R27_97<br />
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;구문법&nbsp;ECC&nbsp;환경에서의&nbsp;Cluster&nbsp;table을&nbsp;마주쳤을&nbsp;때의&nbsp;활용<br />
+*&---------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+REPORT zcl3r27_97 MESSAGE-ID zmcl327.<br />
+"gt_bkpf에 select 한 데이터로 cluster table  인 bseg의 데이터를 select 하고 최종적으로 gt_open에 담는다.<br />
+   </div>
+   <div class="codeComment">
+*----------------------------------------------------------------------*<br />
+*Internal&nbsp;table&nbsp;and&nbsp;work&nbsp;area<br />
+*----------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+DATA : BEGIN OF gs_open,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bukrs&nbsp;TYPE&nbsp;bkpf-bukrs,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;belnr&nbsp;TYPE&nbsp;bkpf-belnr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gjahr&nbsp;TYPE&nbsp;bkpf-gjahr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bktxt&nbsp;TYPE&nbsp;bkpf-bktxt,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;waers&nbsp;TYPE&nbsp;bkpf-waers,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;OF&nbsp;gs_open,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_open&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_open.<br />
+<br />
+DATA : gt_bkpf TYPE TABLE OF bkpf,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_bkpf&nbsp;TYPE&nbsp;bkpf,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_bseg&nbsp;TYPE&nbsp;TABLE&nbsp;OF&nbsp;bseg,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_bseg&nbsp;TYPE&nbsp;bseg.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*----------------------------------------------------------------------*<br />
+*START-OF-SELECTION.<br />
+*----------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+START-OF-SELECTION.<br />
+<br />
+&nbsp;&nbsp;CLEAR&nbsp;:&nbsp;gt_bkpf.<br />
+&nbsp;&nbsp;SELECT&nbsp;bukrs&nbsp;belnr&nbsp;gjahr&nbsp;budat&nbsp;bktxt<br />
+&nbsp;&nbsp;&nbsp;&nbsp;INTO&nbsp;CORRESPONDING&nbsp;FIELDS&nbsp;OF&nbsp;TABLE&nbsp;gt_bkpf<br />
+&nbsp;&nbsp;&nbsp;&nbsp;FROM&nbsp;bkpf<br />
+&nbsp;&nbsp;&nbsp;WHERE&nbsp;bukrs&nbsp;EQ&nbsp;'0001'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;gjahr&nbsp;EQ&nbsp;sy-datum(4)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;stblg&nbsp;EQ&nbsp;space.&nbsp;"역분개&nbsp;전표&nbsp;제외&nbsp;이&nbsp;필드가&nbsp;공백이면&nbsp;역분개&nbsp;전표를&nbsp;제외해서&nbsp;가져옴<br />
+<br />
+&nbsp;&nbsp;DATA&nbsp;:&nbsp;lt_backup&nbsp;TYPE&nbsp;TABLE&nbsp;OF&nbsp;bkpf.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*---get&nbsp;document&nbsp;line&nbsp;item<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;IF&nbsp;gt_bkpf&nbsp;IS&nbsp;NOT&nbsp;INITIAL.&nbsp;"이런식으로&nbsp;반드시&nbsp;결과를&nbsp;받아오는&nbsp;테이블이&nbsp;비어있는지&nbsp;아닌지&nbsp;확인을&nbsp;해야한다.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*---원본&nbsp;데이터의&nbsp;손실을&nbsp;방지하기&nbsp;위해&nbsp;Backup&nbsp;table&nbsp;이용<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;MOVE-CORRESPONDING&nbsp;gt_bkpf&nbsp;TO&nbsp;lt_backup.&nbsp;"레이아웃이&nbsp;동일해서&nbsp;데이터가&nbsp;들어감//&nbsp;중복값&nbsp;제거&nbsp;전에&nbsp;원본&nbsp;데이터&nbsp;저장<br />
+<br />
+   </div>
+   <div class="codeComment">
+*---중복값&nbsp;제거<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;SORT&nbsp;:lt_backup&nbsp;BY&nbsp;bukrs&nbsp;belnr&nbsp;gjahr.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;DELETE&nbsp;ADJACENT&nbsp;DUPLICATES&nbsp;FROM&nbsp;lt_backup&nbsp;COMPARING&nbsp;bukrs&nbsp;belnr&nbsp;gjahr.&nbsp;"중복값을&nbsp;제거&nbsp;//&nbsp;COMPARING&nbsp;ALL&nbsp;FIELDS&nbsp;도&nbsp;가능<br />
+   </div>
+   <div class="codeComment">
+*---1.&nbsp;결과&nbsp;받아올&nbsp;인터널&nbsp;테이블&nbsp;비우기<br />
+*---2.&nbsp;조인하는&nbsp;비교&nbsp;대상자의&nbsp;중복값&nbsp;제거<br />
+*--상단의&nbsp;조건&nbsp;모두&nbsp;만족시&nbsp;아래처럼&nbsp;FOR&nbsp;ALL&nbsp;ENTRIES&nbsp;IN을&nbsp;통해&nbsp;조인&nbsp;가능<br />
+<br />
+*---Select&nbsp;data<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;SELECT&nbsp;bukrs&nbsp;belnr&nbsp;gjahr&nbsp;buzei&nbsp;shkzg&nbsp;wrbtr&nbsp;sgtxt<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;INTO&nbsp;CORRESPONDING&nbsp;FIELDS&nbsp;OF&nbsp;TABLE&nbsp;gt_bseg<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FROM&nbsp;bseg<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FOR&nbsp;ALL&nbsp;ENTRIES&nbsp;IN&nbsp;lt_backup<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WHERE&nbsp;bukrs&nbsp;=&nbsp;lt_backup-bukrs<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;belnr&nbsp;=&nbsp;lt_backup-belnr<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;gjahr&nbsp;=&nbsp;lt_backup-gjahr<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;hkont&nbsp;=&nbsp;'0000100000'.&nbsp;"&nbsp;&lt;-&nbsp;결합조건&nbsp;외에&nbsp;다른&nbsp;조건도&nbsp;연결가능<br />
+   </div>
+   <div class="codeComment">
+*--상단처럼&nbsp;for&nbsp;all&nbsp;entries&nbsp;in&nbsp;구문을&nbsp;사용해서&nbsp;내가&nbsp;가진&nbsp;인터널&nbsp;테이블과<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"db테이블의&nbsp;조건을&nbsp;비교할&nbsp;수&nbsp;있다.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*---결과데이터&nbsp;구성<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;CLEAR&nbsp;:&nbsp;gt_open,gs_open.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;LOOP&nbsp;AT&nbsp;gt_bkpf&nbsp;INTO&nbsp;gs_bkpf.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CLEAR&nbsp;gs_bseg.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;READ&nbsp;TABLE&nbsp;gt_bseg&nbsp;INTO&nbsp;gs_bseg&nbsp;WITH&nbsp;KEY&nbsp;bukrs&nbsp;=&nbsp;gs_bkpf-bukrs<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;belnr&nbsp;=&nbsp;gs_bkpf-belnr<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gjahr&nbsp;=&nbsp;gs_bkpf-gjahr.<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;&nbsp;&nbsp;gs_open-bukrs&nbsp;=&nbsp;gs_bkpf-bukrs.<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;gs_open-.....<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;APPEND&nbsp;gs_open&nbsp;TO&nbsp;gt_open.<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"&nbsp;OR<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;&nbsp;&nbsp;MOVE-CORRESPONDING&nbsp;gs_bseg&nbsp;TO&nbsp;gs_open.<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;CLEAR&nbsp;gs_open.<br />
+<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;ENDLOOP.<br />
+<br />
+&nbsp;&nbsp;ENDIF.<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.5.5 - E.G.Mellodew. 1998-2026. Sap Release 758</td>
+   </tr>
+</table>
+</body>
+</html>

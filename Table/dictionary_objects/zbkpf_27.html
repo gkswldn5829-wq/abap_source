@@ -1,0 +1,2286 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=UTF-8" />
+<link href="http://cdn.jsdelivr.net/gh/joungkyun/font-d2coding/d2coding.css" rel="stylesheet" type="text/css">
+<link href="/path/d2coding.css" rel="stylesheet" type="text/css">
+<title>Dictionary object- ZBKPF_27</title>
+<style type="text/css">
+  th{text-align:left}
+  .cell{
+     font-family: D2Coding, 'D2 coding', monospace;
+     color:#000;
+     font-size:12px;
+     background-color:#F2F4F7;
+  }
+  .cell td { border: thin solid #ccc; }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+  <table class="outerTable">
+    <tr>
+      <td><h2>Table: ZBKPF_27</h2>
+  <h3>Description: 회계 전표 헤더</h3></td>
+    </tr>
+    <tr>
+      <td><!--This is where our main table begins  -->
+<table class="innerTable">
+<tr>
+  <th>Row</th>
+  <th>Field name</th>
+  <th>Position</th>
+  <th>Key</th>
+  <th>Data element</th>
+  <th>Domain</th>
+  <th>Datatype</th>
+  <th>Length</th>
+  <th>Lowercase</th>
+  <th>Domain text</th>
+</tr>
+<tr class="cell">
+  <td> 1</td>
+  <td>MANDT</td>
+  <td>1</td>
+  <td>X</td>
+  <td>MANDT</td>
+  <td>MANDT</td>
+  <td>CLNT</td>
+  <td>3</td>
+  <td>&nbsp;</td>
+  <td>클라이언트</td>
+</tr>
+<tr class="cell">
+  <td> 2</td>
+  <td>BUKRS</td>
+  <td>2</td>
+  <td>X</td>
+  <td>BUKRS</td>
+  <td>BUKRS</td>
+  <td>CHAR</td>
+  <td>4</td>
+  <td>&nbsp;</td>
+  <td>회사 코드</td>
+</tr>
+<tr class="cell">
+  <td> 3</td>
+  <td>BELNR</td>
+  <td>3</td>
+  <td>X</td>
+  <td>BELNR_D</td>
+  <td>BELNR</td>
+  <td>CHAR</td>
+  <td>10</td>
+  <td>&nbsp;</td>
+  <td>회계 전표의 전표 번호</td>
+</tr>
+<tr class="cell">
+  <td> 4</td>
+  <td>GJAHR</td>
+  <td>4</td>
+  <td>X</td>
+  <td>GJAHR</td>
+  <td>GJAHR</td>
+  <td>NUMC</td>
+  <td>4</td>
+  <td>&nbsp;</td>
+  <td>회계연도</td>
+</tr>
+<tr class="cell">
+  <td> 5</td>
+  <td>BLART</td>
+  <td>5</td>
+  <td>&nbsp;</td>
+  <td>BLART</td>
+  <td>BLART</td>
+  <td>CHAR</td>
+  <td>2</td>
+  <td>&nbsp;</td>
+  <td>문서 유형</td>
+</tr>
+<tr class="cell">
+  <td> 6</td>
+  <td>BLDAT</td>
+  <td>6</td>
+  <td>&nbsp;</td>
+  <td>BLDAT</td>
+  <td>DATUM</td>
+  <td>DATS</td>
+  <td>8</td>
+  <td>&nbsp;</td>
+  <td>문서 증빙일</td>
+</tr>
+<tr class="cell">
+  <td> 7</td>
+  <td>BUDAT</td>
+  <td>7</td>
+  <td>&nbsp;</td>
+  <td>BUDAT</td>
+  <td>DATUM</td>
+  <td>DATS</td>
+  <td>8</td>
+  <td>&nbsp;</td>
+  <td>전표의 전기일</td>
+</tr>
+<tr class="cell">
+  <td> 8</td>
+  <td>MONAT</td>
+  <td>8</td>
+  <td>&nbsp;</td>
+  <td>MONAT</td>
+  <td>MONAT</td>
+  <td>NUMC</td>
+  <td>2</td>
+  <td>&nbsp;</td>
+  <td>회계 기간</td>
+</tr>
+<tr class="cell">
+  <td> 9</td>
+  <td>CPUDT</td>
+  <td>9</td>
+  <td>&nbsp;</td>
+  <td>CPUDT</td>
+  <td>DATUM</td>
+  <td>DATS</td>
+  <td>8</td>
+  <td>&nbsp;</td>
+  <td>회계 전표 입력일</td>
+</tr>
+<tr class="cell">
+  <td>10</td>
+  <td>CPUTM</td>
+  <td>10</td>
+  <td>&nbsp;</td>
+  <td>CPUTM</td>
+  <td>UZEIT</td>
+  <td>TIMS</td>
+  <td>6</td>
+  <td>&nbsp;</td>
+  <td>입력 시간</td>
+</tr>
+<tr class="cell">
+  <td>11</td>
+  <td>AEDAT</td>
+  <td>11</td>
+  <td>&nbsp;</td>
+  <td>AEDAT_BKPF</td>
+  <td>DATUM</td>
+  <td>DATS</td>
+  <td>8</td>
+  <td>&nbsp;</td>
+  <td>거래별 최종 전표 변경일</td>
+</tr>
+<tr class="cell">
+  <td>12</td>
+  <td>UPDDT</td>
+  <td>12</td>
+  <td>&nbsp;</td>
+  <td>UPDDT</td>
+  <td>DATUM</td>
+  <td>DATS</td>
+  <td>8</td>
+  <td>&nbsp;</td>
+  <td>최종 전표 갱신일</td>
+</tr>
+<tr class="cell">
+  <td>13</td>
+  <td>WWERT</td>
+  <td>13</td>
+  <td>&nbsp;</td>
+  <td>WWERT_D</td>
+  <td>DATUM</td>
+  <td>DATS</td>
+  <td>8</td>
+  <td>&nbsp;</td>
+  <td>환산일</td>
+</tr>
+<tr class="cell">
+  <td>14</td>
+  <td>USNAM</td>
+  <td>14</td>
+  <td>&nbsp;</td>
+  <td>USNAM</td>
+  <td>XUBNAME</td>
+  <td>CHAR</td>
+  <td>12</td>
+  <td>&nbsp;</td>
+  <td>사용자 이름</td>
+</tr>
+<tr class="cell">
+  <td>15</td>
+  <td>TCODE</td>
+  <td>15</td>
+  <td>&nbsp;</td>
+  <td>TCODE</td>
+  <td>TCODE</td>
+  <td>CHAR</td>
+  <td>20</td>
+  <td>&nbsp;</td>
+  <td>트랜잭션 코드</td>
+</tr>
+<tr class="cell">
+  <td>16</td>
+  <td>BVORG</td>
+  <td>16</td>
+  <td>&nbsp;</td>
+  <td>BVORG</td>
+  <td>BVORG</td>
+  <td>CHAR</td>
+  <td>16</td>
+  <td>&nbsp;</td>
+  <td>회사코드간 거래번호</td>
+</tr>
+<tr class="cell">
+  <td>17</td>
+  <td>XBLNR</td>
+  <td>17</td>
+  <td>&nbsp;</td>
+  <td>XBLNR1</td>
+  <td>XBLNR1</td>
+  <td>CHAR</td>
+  <td>16</td>
+  <td>&nbsp;</td>
+  <td>참조 문서 번호</td>
+</tr>
+<tr class="cell">
+  <td>18</td>
+  <td>DBBLG</td>
+  <td>18</td>
+  <td>&nbsp;</td>
+  <td>DBBLG</td>
+  <td>BELNR</td>
+  <td>CHAR</td>
+  <td>10</td>
+  <td>&nbsp;</td>
+  <td>반복 분개 전표 번호</td>
+</tr>
+<tr class="cell">
+  <td>19</td>
+  <td>DBBLG_GJAHR</td>
+  <td>19</td>
+  <td>&nbsp;</td>
+  <td>DBBLG_GJAHR</td>
+  <td>GJAHR</td>
+  <td>NUMC</td>
+  <td>4</td>
+  <td>&nbsp;</td>
+  <td>반복 분개 전표 회계연도</td>
+</tr>
+<tr class="cell">
+  <td>20</td>
+  <td>DBBLG_BUKRS</td>
+  <td>20</td>
+  <td>&nbsp;</td>
+  <td>DBBLG_BUKRS</td>
+  <td>BUKRS</td>
+  <td>CHAR</td>
+  <td>4</td>
+  <td>&nbsp;</td>
+  <td>반복 분개 전표 회사 코드</td>
+</tr>
+<tr class="cell">
+  <td>21</td>
+  <td>STBLG</td>
+  <td>21</td>
+  <td>&nbsp;</td>
+  <td>STBLG</td>
+  <td>BELNR</td>
+  <td>CHAR</td>
+  <td>10</td>
+  <td>&nbsp;</td>
+  <td>역분개 전표 번호</td>
+</tr>
+<tr class="cell">
+  <td>22</td>
+  <td>STJAH</td>
+  <td>22</td>
+  <td>&nbsp;</td>
+  <td>STJAH</td>
+  <td>GJAHR</td>
+  <td>NUMC</td>
+  <td>4</td>
+  <td>&nbsp;</td>
+  <td>역분개 전표의 회계연도</td>
+</tr>
+<tr class="cell">
+  <td>23</td>
+  <td>BKTXT</td>
+  <td>23</td>
+  <td>&nbsp;</td>
+  <td>BKTXT</td>
+  <td>TEXT25</td>
+  <td>CHAR</td>
+  <td>25</td>
+  <td>X</td>
+  <td>문서 헤더 텍스트</td>
+</tr>
+<tr class="cell">
+  <td>24</td>
+  <td>WAERS</td>
+  <td>24</td>
+  <td>&nbsp;</td>
+  <td>WAERS</td>
+  <td>WAERS</td>
+  <td>CUKY</td>
+  <td>5</td>
+  <td>&nbsp;</td>
+  <td>통화 키</td>
+</tr>
+<tr class="cell">
+  <td>25</td>
+  <td>KURSF</td>
+  <td>25</td>
+  <td>&nbsp;</td>
+  <td>KURSF</td>
+  <td>KURSF</td>
+  <td>DEC</td>
+  <td>9</td>
+  <td>&nbsp;</td>
+  <td>환율</td>
+</tr>
+<tr class="cell">
+  <td>26</td>
+  <td>KZWRS</td>
+  <td>26</td>
+  <td>&nbsp;</td>
+  <td>KZWRS</td>
+  <td>WAERS</td>
+  <td>CUKY</td>
+  <td>5</td>
+  <td>&nbsp;</td>
+  <td>그룹 통화에 대한 통화 키</td>
+</tr>
+<tr class="cell">
+  <td>27</td>
+  <td>KZKRS</td>
+  <td>27</td>
+  <td>&nbsp;</td>
+  <td>KZKRS</td>
+  <td>KURSF</td>
+  <td>DEC</td>
+  <td>9</td>
+  <td>&nbsp;</td>
+  <td>그룹 통화 환율</td>
+</tr>
+<tr class="cell">
+  <td>28</td>
+  <td>BSTAT</td>
+  <td>28</td>
+  <td>&nbsp;</td>
+  <td>BSTAT_D</td>
+  <td>BSTAT</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>전표 상태</td>
+</tr>
+<tr class="cell">
+  <td>29</td>
+  <td>XNETB</td>
+  <td>29</td>
+  <td>&nbsp;</td>
+  <td>XNETB</td>
+  <td>XFELD</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>지시자: 순액으로 전표를 전기합니까?</td>
+</tr>
+<tr class="cell">
+  <td>30</td>
+  <td>FRATH</td>
+  <td>30</td>
+  <td>&nbsp;</td>
+  <td>FRATH</td>
+  <td>WERT7</td>
+  <td>CURR</td>
+  <td>13</td>
+  <td>&nbsp;</td>
+  <td>비계획운송비용</td>
+</tr>
+<tr class="cell">
+  <td>31</td>
+  <td>XRUEB</td>
+  <td>31</td>
+  <td>&nbsp;</td>
+  <td>XRUEB</td>
+  <td>XFELD</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>지시자: 전표를 이전 기간에 전기</td>
+</tr>
+<tr class="cell">
+  <td>32</td>
+  <td>GLVOR</td>
+  <td>32</td>
+  <td>&nbsp;</td>
+  <td>GLVOR</td>
+  <td>CHAR4</td>
+  <td>CHAR</td>
+  <td>4</td>
+  <td>&nbsp;</td>
+  <td>비즈니스 트랜잭션</td>
+</tr>
+<tr class="cell">
+  <td>33</td>
+  <td>GRPID</td>
+  <td>33</td>
+  <td>&nbsp;</td>
+  <td>GRPID_BKPF</td>
+  <td>CHAR12</td>
+  <td>CHAR</td>
+  <td>12</td>
+  <td>&nbsp;</td>
+  <td>배치 입력 세션 이름</td>
+</tr>
+<tr class="cell">
+  <td>34</td>
+  <td>DOKID</td>
+  <td>34</td>
+  <td>&nbsp;</td>
+  <td>DOKID_BKPF</td>
+  <td>CHAR40</td>
+  <td>CHAR</td>
+  <td>40</td>
+  <td>&nbsp;</td>
+  <td>아카이브 시스템의 전표 이름</td>
+</tr>
+<tr class="cell">
+  <td>35</td>
+  <td>ARCID</td>
+  <td>35</td>
+  <td>&nbsp;</td>
+  <td>EXTID_BKPF</td>
+  <td>CHAR10</td>
+  <td>CHAR</td>
+  <td>10</td>
+  <td>&nbsp;</td>
+  <td>추출 ID 전표 헤더</td>
+</tr>
+<tr class="cell">
+  <td>36</td>
+  <td>IBLAR</td>
+  <td>36</td>
+  <td>&nbsp;</td>
+  <td>IBLAR</td>
+  <td>IBLAR</td>
+  <td>CHAR</td>
+  <td>2</td>
+  <td>&nbsp;</td>
+  <td>전표 통제를 위한 내부 전표 유형</td>
+</tr>
+<tr class="cell">
+  <td>37</td>
+  <td>AWTYP</td>
+  <td>37</td>
+  <td>&nbsp;</td>
+  <td>AWTYP</td>
+  <td>AWTYP</td>
+  <td>CHAR</td>
+  <td>5</td>
+  <td>&nbsp;</td>
+  <td>참조절차</td>
+</tr>
+<tr class="cell">
+  <td>38</td>
+  <td>AWKEY</td>
+  <td>38</td>
+  <td>&nbsp;</td>
+  <td>AWKEY</td>
+  <td>AWKEY</td>
+  <td>CHAR</td>
+  <td>20</td>
+  <td>&nbsp;</td>
+  <td>참조 키</td>
+</tr>
+<tr class="cell">
+  <td>39</td>
+  <td>FIKRS</td>
+  <td>39</td>
+  <td>&nbsp;</td>
+  <td>FIKRS</td>
+  <td>FIKRS</td>
+  <td>CHAR</td>
+  <td>4</td>
+  <td>&nbsp;</td>
+  <td>재무 관리 영역</td>
+</tr>
+<tr class="cell">
+  <td>40</td>
+  <td>HWAER</td>
+  <td>40</td>
+  <td>&nbsp;</td>
+  <td>HWAER</td>
+  <td>WAERS</td>
+  <td>CUKY</td>
+  <td>5</td>
+  <td>&nbsp;</td>
+  <td>현지 통화</td>
+</tr>
+<tr class="cell">
+  <td>41</td>
+  <td>HWAE2</td>
+  <td>41</td>
+  <td>&nbsp;</td>
+  <td>HWAE2</td>
+  <td>WAERS</td>
+  <td>CUKY</td>
+  <td>5</td>
+  <td>&nbsp;</td>
+  <td>두번째 현지통화키</td>
+</tr>
+<tr class="cell">
+  <td>42</td>
+  <td>HWAE3</td>
+  <td>42</td>
+  <td>&nbsp;</td>
+  <td>HWAE3</td>
+  <td>WAERS</td>
+  <td>CUKY</td>
+  <td>5</td>
+  <td>&nbsp;</td>
+  <td>세번째 현지통화키</td>
+</tr>
+<tr class="cell">
+  <td>43</td>
+  <td>KURS2</td>
+  <td>43</td>
+  <td>&nbsp;</td>
+  <td>KURS2</td>
+  <td>KURSF</td>
+  <td>DEC</td>
+  <td>9</td>
+  <td>&nbsp;</td>
+  <td>환율(두 번째 현지 통화)</td>
+</tr>
+<tr class="cell">
+  <td>44</td>
+  <td>KURS3</td>
+  <td>44</td>
+  <td>&nbsp;</td>
+  <td>KURS3</td>
+  <td>KURSF</td>
+  <td>DEC</td>
+  <td>9</td>
+  <td>&nbsp;</td>
+  <td>환율(세 번째 현지 통화)</td>
+</tr>
+<tr class="cell">
+  <td>45</td>
+  <td>BASW2</td>
+  <td>45</td>
+  <td>&nbsp;</td>
+  <td>CURSR</td>
+  <td>CURSR</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>통화 환산의 소스 통화</td>
+</tr>
+<tr class="cell">
+  <td>46</td>
+  <td>BASW3</td>
+  <td>46</td>
+  <td>&nbsp;</td>
+  <td>CURSR</td>
+  <td>CURSR</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>통화 환산의 소스 통화</td>
+</tr>
+<tr class="cell">
+  <td>47</td>
+  <td>UMRD2</td>
+  <td>47</td>
+  <td>&nbsp;</td>
+  <td>UMRD2</td>
+  <td>CURDT</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>환산일 유형(두 번째 현지 통화)</td>
+</tr>
+<tr class="cell">
+  <td>48</td>
+  <td>UMRD3</td>
+  <td>48</td>
+  <td>&nbsp;</td>
+  <td>UMRD3</td>
+  <td>CURDT</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>환산일 유형(세 번째 현지 통화)</td>
+</tr>
+<tr class="cell">
+  <td>49</td>
+  <td>XSTOV</td>
+  <td>49</td>
+  <td>&nbsp;</td>
+  <td>XSTOV</td>
+  <td>XFELD</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>지시자: 전표 역분개 표시</td>
+</tr>
+<tr class="cell">
+  <td>50</td>
+  <td>STODT</td>
+  <td>50</td>
+  <td>&nbsp;</td>
+  <td>STODT</td>
+  <td>DATUM</td>
+  <td>DATS</td>
+  <td>8</td>
+  <td>&nbsp;</td>
+  <td>역분개 전기 계획일</td>
+</tr>
+<tr class="cell">
+  <td>51</td>
+  <td>XMWST</td>
+  <td>51</td>
+  <td>&nbsp;</td>
+  <td>XMWST</td>
+  <td>XFELD</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>자동 세금 계산</td>
+</tr>
+<tr class="cell">
+  <td>52</td>
+  <td>CURT2</td>
+  <td>52</td>
+  <td>&nbsp;</td>
+  <td>CURT2</td>
+  <td>CURTP</td>
+  <td>CHAR</td>
+  <td>2</td>
+  <td>&nbsp;</td>
+  <td>통화 유형(두 번째 현지 통화)</td>
+</tr>
+<tr class="cell">
+  <td>53</td>
+  <td>CURT3</td>
+  <td>53</td>
+  <td>&nbsp;</td>
+  <td>CURT3</td>
+  <td>CURTP</td>
+  <td>CHAR</td>
+  <td>2</td>
+  <td>&nbsp;</td>
+  <td>통화 유형(세 번째 현지 통화)</td>
+</tr>
+<tr class="cell">
+  <td>54</td>
+  <td>KUTY2</td>
+  <td>54</td>
+  <td>&nbsp;</td>
+  <td>KURST</td>
+  <td>KURST</td>
+  <td>CHAR</td>
+  <td>4</td>
+  <td>&nbsp;</td>
+  <td>환율 유형</td>
+</tr>
+<tr class="cell">
+  <td>55</td>
+  <td>KUTY3</td>
+  <td>55</td>
+  <td>&nbsp;</td>
+  <td>KURST</td>
+  <td>KURST</td>
+  <td>CHAR</td>
+  <td>4</td>
+  <td>&nbsp;</td>
+  <td>환율 유형</td>
+</tr>
+<tr class="cell">
+  <td>56</td>
+  <td>XSNET</td>
+  <td>56</td>
+  <td>&nbsp;</td>
+  <td>XSNET</td>
+  <td>XFELD</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>입력한 G/L 계정 금액에서 세금 제외</td>
+</tr>
+<tr class="cell">
+  <td>57</td>
+  <td>AUSBK</td>
+  <td>57</td>
+  <td>&nbsp;</td>
+  <td>AUSBK</td>
+  <td>BUKRS</td>
+  <td>CHAR</td>
+  <td>4</td>
+  <td>&nbsp;</td>
+  <td>소스 회사 코드</td>
+</tr>
+<tr class="cell">
+  <td>58</td>
+  <td>XUSVR</td>
+  <td>58</td>
+  <td>&nbsp;</td>
+  <td>XUSVR_BKPF</td>
+  <td>XFELD</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>세부사항 화면에 입력한 TSP, 사용세, 매출 부가가치세</td>
+</tr>
+<tr class="cell">
+  <td>59</td>
+  <td>DUEFL</td>
+  <td>59</td>
+  <td>&nbsp;</td>
+  <td>DUEFL_BKPF</td>
+  <td>DUEFL_BKPF</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>후속 릴리스로의 데이터 전송 상태</td>
+</tr>
+<tr class="cell">
+  <td>60</td>
+  <td>AWSYS</td>
+  <td>60</td>
+  <td>&nbsp;</td>
+  <td>LOGSYSTEM</td>
+  <td>LOGSYS</td>
+  <td>CHAR</td>
+  <td>10</td>
+  <td>&nbsp;</td>
+  <td>논리 시스템</td>
+</tr>
+<tr class="cell">
+  <td>61</td>
+  <td>TXKRS</td>
+  <td>61</td>
+  <td>&nbsp;</td>
+  <td>TXKRS_BKPF</td>
+  <td>KURSF</td>
+  <td>DEC</td>
+  <td>9</td>
+  <td>&nbsp;</td>
+  <td>세금 환율</td>
+</tr>
+<tr class="cell">
+  <td>62</td>
+  <td>CTXKRS</td>
+  <td>62</td>
+  <td>&nbsp;</td>
+  <td>CTXKRS</td>
+  <td>KURSF</td>
+  <td>DEC</td>
+  <td>9</td>
+  <td>&nbsp;</td>
+  <td>세액의 세율(보고 통화)</td>
+</tr>
+<tr class="cell">
+  <td>63</td>
+  <td>LOTKZ</td>
+  <td>63</td>
+  <td>&nbsp;</td>
+  <td>PSO_LOTKZ</td>
+  <td>LOTKZ</td>
+  <td>CHAR</td>
+  <td>10</td>
+  <td>&nbsp;</td>
+  <td>요청 로트 번호</td>
+</tr>
+<tr class="cell">
+  <td>64</td>
+  <td>XWVOF</td>
+  <td>64</td>
+  <td>&nbsp;</td>
+  <td>XWVOF</td>
+  <td>XFELD</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>지시자: 만기일 이전에 고객 어음 지급</td>
+</tr>
+<tr class="cell">
+  <td>65</td>
+  <td>STGRD</td>
+  <td>65</td>
+  <td>&nbsp;</td>
+  <td>STGRD</td>
+  <td>STGRD</td>
+  <td>CHAR</td>
+  <td>2</td>
+  <td>&nbsp;</td>
+  <td>역분개 또는 역분개 전기의 사유</td>
+</tr>
+<tr class="cell">
+  <td>66</td>
+  <td>PPNAM</td>
+  <td>66</td>
+  <td>&nbsp;</td>
+  <td>PPNAM</td>
+  <td>XUBNAME</td>
+  <td>CHAR</td>
+  <td>12</td>
+  <td>&nbsp;</td>
+  <td>해당 전표를 임시 저장한 사용자 이름</td>
+</tr>
+<tr class="cell">
+  <td>67</td>
+  <td>PPDAT</td>
+  <td>67</td>
+  <td>&nbsp;</td>
+  <td>PPDATE</td>
+  <td>DATUM</td>
+  <td>DATS</td>
+  <td>8</td>
+  <td>&nbsp;</td>
+  <td>회계 전표의 임시 저장 일자</td>
+</tr>
+<tr class="cell">
+  <td>68</td>
+  <td>PPTME</td>
+  <td>68</td>
+  <td>&nbsp;</td>
+  <td>PPTME</td>
+  <td>UZEIT</td>
+  <td>TIMS</td>
+  <td>6</td>
+  <td>&nbsp;</td>
+  <td>임시 저장 시간</td>
+</tr>
+<tr class="cell">
+  <td>69</td>
+  <td>PPTCOD</td>
+  <td>69</td>
+  <td>&nbsp;</td>
+  <td>PPTCOD</td>
+  <td>TCODE</td>
+  <td>CHAR</td>
+  <td>20</td>
+  <td>&nbsp;</td>
+  <td>임시 저장 트랜잭션</td>
+</tr>
+<tr class="cell">
+  <td>70</td>
+  <td>BRNCH</td>
+  <td>70</td>
+  <td>&nbsp;</td>
+  <td>J_1ABRNCH</td>
+  <td>J_1BBRANCH</td>
+  <td>CHAR</td>
+  <td>4</td>
+  <td>&nbsp;</td>
+  <td>지점 번호</td>
+</tr>
+<tr class="cell">
+  <td>71</td>
+  <td>NUMPG</td>
+  <td>71</td>
+  <td>&nbsp;</td>
+  <td>J_1ANOPG</td>
+  <td>J_1ANOPG</td>
+  <td>NUMC</td>
+  <td>3</td>
+  <td>&nbsp;</td>
+  <td>송장 페이지 수</td>
+</tr>
+<tr class="cell">
+  <td>72</td>
+  <td>ADISC</td>
+  <td>72</td>
+  <td>&nbsp;</td>
+  <td>J_1ADISC</td>
+  <td>ADISC</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>지시자: 엔트리는 할인전표를 표시합니다.</td>
+</tr>
+<tr class="cell">
+  <td>73</td>
+  <td>XREF1_HD</td>
+  <td>73</td>
+  <td>&nbsp;</td>
+  <td>XREF1_HD</td>
+  <td>CHAR20</td>
+  <td>CHAR</td>
+  <td>20</td>
+  <td>&nbsp;</td>
+  <td>문서 헤더에 대한 참조 키 1 내부</td>
+</tr>
+<tr class="cell">
+  <td>74</td>
+  <td>XREF2_HD</td>
+  <td>74</td>
+  <td>&nbsp;</td>
+  <td>XREF2_HD</td>
+  <td>CHAR20</td>
+  <td>CHAR</td>
+  <td>20</td>
+  <td>&nbsp;</td>
+  <td>문서 헤더에 대한 참조 키 2 내부</td>
+</tr>
+<tr class="cell">
+  <td>75</td>
+  <td>XREVERSAL</td>
+  <td>75</td>
+  <td>&nbsp;</td>
+  <td>XREVERSAL</td>
+  <td>XREVERSAL</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>전표가 역분개 전표 또는 역분개된 전표인지 지정</td>
+</tr>
+<tr class="cell">
+  <td>76</td>
+  <td>REINDAT</td>
+  <td>76</td>
+  <td>&nbsp;</td>
+  <td>REINDAT</td>
+  <td>DATUM</td>
+  <td>DATS</td>
+  <td>8</td>
+  <td>&nbsp;</td>
+  <td>송장 수령일</td>
+</tr>
+<tr class="cell">
+  <td>77</td>
+  <td>RLDNR</td>
+  <td>77</td>
+  <td>&nbsp;</td>
+  <td>FINS_LEDGER</td>
+  <td>FINS_LEDGER</td>
+  <td>CHAR</td>
+  <td>2</td>
+  <td>&nbsp;</td>
+  <td>총계정원장 회계의 원장</td>
+</tr>
+<tr class="cell">
+  <td>78</td>
+  <td>LDGRP</td>
+  <td>78</td>
+  <td>&nbsp;</td>
+  <td>FAGL_LDGRP</td>
+  <td>FAGL_LDGRP</td>
+  <td>CHAR</td>
+  <td>4</td>
+  <td>&nbsp;</td>
+  <td>원장 그룹</td>
+</tr>
+<tr class="cell">
+  <td>79</td>
+  <td>PROPMANO</td>
+  <td>79</td>
+  <td>&nbsp;</td>
+  <td>RE_MANDAT</td>
+  <td>RE_MANDAT</td>
+  <td>CHAR</td>
+  <td>13</td>
+  <td>&nbsp;</td>
+  <td>부동산 관리 필수</td>
+</tr>
+<tr class="cell">
+  <td>80</td>
+  <td>XBLNR_ALT</td>
+  <td>80</td>
+  <td>&nbsp;</td>
+  <td>XBLNR_ALT</td>
+  <td>XBLNR_ALT</td>
+  <td>CHAR</td>
+  <td>26</td>
+  <td>&nbsp;</td>
+  <td>대체 참조 번호</td>
+</tr>
+<tr class="cell">
+  <td>81</td>
+  <td>VATDATE</td>
+  <td>81</td>
+  <td>&nbsp;</td>
+  <td>VATDATE</td>
+  <td>DATUM</td>
+  <td>DATS</td>
+  <td>8</td>
+  <td>&nbsp;</td>
+  <td>세무 신고일</td>
+</tr>
+<tr class="cell">
+  <td>82</td>
+  <td>FULFILLDATE</td>
+  <td>82</td>
+  <td>&nbsp;</td>
+  <td>FOT_FULFILLDATE</td>
+  <td>DATUM</td>
+  <td>DATS</td>
+  <td>8</td>
+  <td>&nbsp;</td>
+  <td>세무 이행일</td>
+</tr>
+<tr class="cell">
+  <td>83</td>
+  <td>DOCCAT</td>
+  <td>83</td>
+  <td>&nbsp;</td>
+  <td>DOCUMENT_CATEGORY</td>
+  <td>DOCUMENT_CATEGORY</td>
+  <td>CHAR</td>
+  <td>6</td>
+  <td>&nbsp;</td>
+  <td>FI 전표 분류</td>
+</tr>
+<tr class="cell">
+  <td>84</td>
+  <td>XSPLIT</td>
+  <td>84</td>
+  <td>&nbsp;</td>
+  <td>SPLIT_POSTING</td>
+  <td>XFELD</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>분할 전기에서 FI 전표 생성(지시자)</td>
+</tr>
+<tr class="cell">
+  <td>85</td>
+  <td>CASH_ALLOC</td>
+  <td>85</td>
+  <td>&nbsp;</td>
+  <td>FAGL_CASH_ALLOC</td>
+  <td>BOOLE</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>현금 관련 전표</td>
+</tr>
+<tr class="cell">
+  <td>86</td>
+  <td>FOLLOW_ON</td>
+  <td>86</td>
+  <td>&nbsp;</td>
+  <td>FAGL_FOLLOW_ON</td>
+  <td>FAGL_FOLLOW_ON</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>후속 전표 ID</td>
+</tr>
+<tr class="cell">
+  <td>87</td>
+  <td>XREORG</td>
+  <td>87</td>
+  <td>&nbsp;</td>
+  <td>FAGL_R_XDOC_REORG</td>
+  <td>FLAG</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>전표에 재구성 시 전송된 미결 항목이 있음</td>
+</tr>
+<tr class="cell">
+  <td>88</td>
+  <td>SUBSET</td>
+  <td>88</td>
+  <td>&nbsp;</td>
+  <td>ACC_SUBSET</td>
+  <td>ACC_SUBSET</td>
+  <td>CHAR</td>
+  <td>4</td>
+  <td>&nbsp;</td>
+  <td>FI/CO 인터페이스에 대한 구성요소 하위세트 정의</td>
+</tr>
+<tr class="cell">
+  <td>89</td>
+  <td>KURST</td>
+  <td>89</td>
+  <td>&nbsp;</td>
+  <td>KURST</td>
+  <td>KURST</td>
+  <td>CHAR</td>
+  <td>4</td>
+  <td>&nbsp;</td>
+  <td>환율 유형</td>
+</tr>
+<tr class="cell">
+  <td>90</td>
+  <td>KURSX</td>
+  <td>90</td>
+  <td>&nbsp;</td>
+  <td>GLE_FXR_DTE_RATEX28</td>
+  <td>GLE_FXR_RATEX28</td>
+  <td>DEC</td>
+  <td>28</td>
+  <td>&nbsp;</td>
+  <td>시장 데이터 환율</td>
+</tr>
+<tr class="cell">
+  <td>91</td>
+  <td>KUR2X</td>
+  <td>91</td>
+  <td>&nbsp;</td>
+  <td>GLE_FXR_DTE_RATE2X28</td>
+  <td>GLE_FXR_RATEX28</td>
+  <td>DEC</td>
+  <td>28</td>
+  <td>&nbsp;</td>
+  <td>시장 데이터 환율 2</td>
+</tr>
+<tr class="cell">
+  <td>92</td>
+  <td>KUR3X</td>
+  <td>92</td>
+  <td>&nbsp;</td>
+  <td>GLE_FXR_DTE_RATE3X28</td>
+  <td>GLE_FXR_RATEX28</td>
+  <td>DEC</td>
+  <td>28</td>
+  <td>&nbsp;</td>
+  <td>시장 데이터 환율 3</td>
+</tr>
+<tr class="cell">
+  <td>93</td>
+  <td>XMCA</td>
+  <td>93</td>
+  <td>&nbsp;</td>
+  <td>GLE_DTE_MCA_XMCA</td>
+  <td>XFELD</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>복수 통화 회계에서 전표 생성</td>
+</tr>
+<tr class="cell">
+  <td>94</td>
+  <td>RESUBMISSION</td>
+  <td>94</td>
+  <td>&nbsp;</td>
+  <td>FM_RESUBDAT</td>
+  <td>DATUM</td>
+  <td>DATS</td>
+  <td>8</td>
+  <td>&nbsp;</td>
+  <td>다시 제출일</td>
+</tr>
+<tr class="cell">
+  <td>95</td>
+  <td>LOGSYSTEM_SENDER</td>
+  <td>95</td>
+  <td>&nbsp;</td>
+  <td>LOGSYSTEM_SENDER</td>
+  <td>LOGSYS</td>
+  <td>CHAR</td>
+  <td>10</td>
+  <td>&nbsp;</td>
+  <td>센더의 논리 시스템</td>
+</tr>
+<tr class="cell">
+  <td>96</td>
+  <td>BUKRS_SENDER</td>
+  <td>96</td>
+  <td>&nbsp;</td>
+  <td>BUKRS_SENDER</td>
+  <td>CHAR4</td>
+  <td>CHAR</td>
+  <td>4</td>
+  <td>&nbsp;</td>
+  <td>발신 시스템의 회사 코드</td>
+</tr>
+<tr class="cell">
+  <td>97</td>
+  <td>BELNR_SENDER</td>
+  <td>97</td>
+  <td>&nbsp;</td>
+  <td>BELNR_SENDER</td>
+  <td>BELNR</td>
+  <td>CHAR</td>
+  <td>10</td>
+  <td>&nbsp;</td>
+  <td>발신 시스템의 회계 전표 번호</td>
+</tr>
+<tr class="cell">
+  <td>98</td>
+  <td>GJAHR_SENDER</td>
+  <td>98</td>
+  <td>&nbsp;</td>
+  <td>GJAHR_SENDER</td>
+  <td>GJAHR</td>
+  <td>NUMC</td>
+  <td>4</td>
+  <td>&nbsp;</td>
+  <td>발신 시스템의 회계 전표 회계연도</td>
+</tr>
+<tr class="cell">
+  <td>99</td>
+  <td>INTSUBID</td>
+  <td>99</td>
+  <td>&nbsp;</td>
+  <td>INTSUBID</td>
+  <td>INTSUBID</td>
+  <td>NUMC</td>
+  <td>6</td>
+  <td>&nbsp;</td>
+  <td>AWKEY의 내부 지정된 보조 ID</td>
+</tr>
+<tr class="cell">
+  <td>100</td>
+  <td>AWORG_REV</td>
+  <td>100</td>
+  <td>&nbsp;</td>
+  <td>AWORG_REV</td>
+  <td>AWORG</td>
+  <td>CHAR</td>
+  <td>10</td>
+  <td>&nbsp;</td>
+  <td>역분개: 역분개할 전표의 참조 조직</td>
+</tr>
+<tr class="cell">
+  <td>101</td>
+  <td>AWREF_REV</td>
+  <td>101</td>
+  <td>&nbsp;</td>
+  <td>AWREF_REV</td>
+  <td>AWREF</td>
+  <td>CHAR</td>
+  <td>10</td>
+  <td>&nbsp;</td>
+  <td>역분개: 역분개할 전표의 참조 전표 번호</td>
+</tr>
+<tr class="cell">
+  <td>102</td>
+  <td>XREVERSING</td>
+  <td>102</td>
+  <td>&nbsp;</td>
+  <td>CO_STFLG</td>
+  <td>FLAG</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>역분개 전표에 대한 식별자</td>
+</tr>
+<tr class="cell">
+  <td>103</td>
+  <td>XREVERSED</td>
+  <td>103</td>
+  <td>&nbsp;</td>
+  <td>CO_STOKZ</td>
+  <td>FLAG</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>지시자: 전표가 역분개됨</td>
+</tr>
+<tr class="cell">
+  <td>104</td>
+  <td>GLBTGRP</td>
+  <td>104</td>
+  <td>&nbsp;</td>
+  <td>FINS_GLBTGRP</td>
+  <td>FINS_GLBTGRP</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>총계정원장 비즈니스 트랜잭션 그룹</td>
+</tr>
+<tr class="cell">
+  <td>105</td>
+  <td>CO_VRGNG</td>
+  <td>105</td>
+  <td>&nbsp;</td>
+  <td>CO_VORGANG</td>
+  <td>J_VORGANG</td>
+  <td>CHAR</td>
+  <td>4</td>
+  <td>&nbsp;</td>
+  <td>CO 비즈니스 트랜잭션</td>
+</tr>
+<tr class="cell">
+  <td>106</td>
+  <td>CO_REFBT</td>
+  <td>106</td>
+  <td>&nbsp;</td>
+  <td>CO_REFBT</td>
+  <td>BELTY</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>참조 전표의 문서 유형</td>
+</tr>
+<tr class="cell">
+  <td>107</td>
+  <td>CO_ALEBN</td>
+  <td>107</td>
+  <td>&nbsp;</td>
+  <td>CO_ALEBN</td>
+  <td>BELNR</td>
+  <td>CHAR</td>
+  <td>10</td>
+  <td>&nbsp;</td>
+  <td>ALE:  시스템 생성 시 CO 전표 번호</td>
+</tr>
+<tr class="cell">
+  <td>108</td>
+  <td>CO_VALDT</td>
+  <td>108</td>
+  <td>&nbsp;</td>
+  <td>CO_VALDT</td>
+  <td>DATUM</td>
+  <td>DATS</td>
+  <td>8</td>
+  <td>&nbsp;</td>
+  <td>원가 회계 특별 평가일</td>
+</tr>
+<tr class="cell">
+  <td>109</td>
+  <td>CO_BELNR_SENDER</td>
+  <td>109</td>
+  <td>&nbsp;</td>
+  <td>COBELNR_SENDER</td>
+  <td>CO_BELNR</td>
+  <td>CHAR</td>
+  <td>10</td>
+  <td>&nbsp;</td>
+  <td>발신 시스템 관리회계 전표의 CO 전표 번호</td>
+</tr>
+<tr class="cell">
+  <td>110</td>
+  <td>KOKRS_SENDER</td>
+  <td>110</td>
+  <td>&nbsp;</td>
+  <td>KOKRS_SENDER</td>
+  <td>CACCD</td>
+  <td>CHAR</td>
+  <td>4</td>
+  <td>&nbsp;</td>
+  <td>발신 시스템의 관리회계 영역</td>
+</tr>
+<tr class="cell">
+  <td>111</td>
+  <td>ACC_PRINCIPLE</td>
+  <td>111</td>
+  <td>&nbsp;</td>
+  <td>ACCOUNTING_PRINCIPLE</td>
+  <td>ACCOUNTING_PRINCIPLE</td>
+  <td>CHAR</td>
+  <td>4</td>
+  <td>&nbsp;</td>
+  <td>회계 원칙</td>
+</tr>
+<tr class="cell">
+  <td>112</td>
+  <td>_DATAAGING</td>
+  <td>112</td>
+  <td>&nbsp;</td>
+  <td>DATA_TEMPERATURE</td>
+  <td>DATA_TEMPERATURE</td>
+  <td>DATS</td>
+  <td>8</td>
+  <td>&nbsp;</td>
+  <td>Data Filter Value for Data Aging</td>
+</tr>
+<tr class="cell">
+  <td>113</td>
+  <td>.INCLU-_PN</td>
+  <td>113</td>
+  <td>&nbsp;</td>
+  <td>FAA_S_DOC_HEADER_PN</td>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+  <td>0</td>
+  <td>&nbsp;</td>
+  <td>Source Document Fields FIAA of Document Header</td>
+</tr>
+<tr class="cell">
+  <td>114</td>
+  <td>TRAVA_PN</td>
+  <td>114</td>
+  <td>&nbsp;</td>
+  <td>TRANSVAR</td>
+  <td>TRANSVAR</td>
+  <td>CHAR</td>
+  <td>4</td>
+  <td>&nbsp;</td>
+  <td>회사간 자산대체를 위한 대체변형</td>
+</tr>
+<tr class="cell">
+  <td>115</td>
+  <td>LDGRPSPEC_PN</td>
+  <td>115</td>
+  <td>&nbsp;</td>
+  <td>XLDGRPSPEC</td>
+  <td>XFELD</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>지시자: LDGRP 고유 전표 입력</td>
+</tr>
+<tr class="cell">
+  <td>116</td>
+  <td>AFABESPEC_PN</td>
+  <td>116</td>
+  <td>&nbsp;</td>
+  <td>XAFABESPEC</td>
+  <td>XFELD</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>지시자: 영역 제한 포함 전기</td>
+</tr>
+<tr class="cell">
+  <td>117</td>
+  <td>XSECONDARY</td>
+  <td>117</td>
+  <td>&nbsp;</td>
+  <td>FINS_SECONDARY_ENTRY</td>
+  <td>BOOLE</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>2차 분개</td>
+</tr>
+<tr class="cell">
+  <td>118</td>
+  <td>REPROCESSING_STATUS_CODE</td>
+  <td>118</td>
+  <td>&nbsp;</td>
+  <td>FINS_REPROCESSING_STATUS_CODE</td>
+  <td>FINS_REPROCESSING_STATUS_CODE</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>재처리 상태 코드</td>
+</tr>
+<tr class="cell">
+  <td>119</td>
+  <td>TRR_PARTIAL_IND</td>
+  <td>119</td>
+  <td>&nbsp;</td>
+  <td>FINS_TRR_PARTIAL_IND</td>
+  <td>KKA_YES_NO</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>부분 처리 지시자</td>
+</tr>
+<tr class="cell">
+  <td>120</td>
+  <td>ITEM_REMOVAL_STATUS</td>
+  <td>120</td>
+  <td>&nbsp;</td>
+  <td>FINS_ITEM_REMOVAL_STATUS</td>
+  <td>FINS_ITEM_REMOVAL_STATUS</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>분개 항목 제거 상태</td>
+</tr>
+<tr class="cell">
+  <td>121</td>
+  <td>PENRC</td>
+  <td>121</td>
+  <td>&nbsp;</td>
+  <td>PENRC</td>
+  <td>CHAR2</td>
+  <td>CHAR</td>
+  <td>2</td>
+  <td>&nbsp;</td>
+  <td>Reason for Late Payment</td>
+</tr>
+<tr class="cell">
+  <td>122</td>
+  <td>.INCLUDE</td>
+  <td>122</td>
+  <td>&nbsp;</td>
+  <td>FAC_BKPF_EXT_GLO</td>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+  <td>0</td>
+  <td>&nbsp;</td>
+  <td>Document Header: Extension include for globalisation</td>
+</tr>
+<tr class="cell">
+  <td>123</td>
+  <td>GLO_REF1_HD</td>
+  <td>123</td>
+  <td>&nbsp;</td>
+  <td>FAC_GLO_REF1_HD</td>
+  <td>FAC_GLO_REF1_HD</td>
+  <td>CHAR</td>
+  <td>80</td>
+  <td>X</td>
+  <td>전표의 국가/지역별 참조 1</td>
+</tr>
+<tr class="cell">
+  <td>124</td>
+  <td>GLO_DAT1_HD</td>
+  <td>124</td>
+  <td>&nbsp;</td>
+  <td>FAC_GLO_DAT1_HD</td>
+  <td>DATUM</td>
+  <td>DATS</td>
+  <td>8</td>
+  <td>&nbsp;</td>
+  <td>전표의 국가/지역별 일자 1</td>
+</tr>
+<tr class="cell">
+  <td>125</td>
+  <td>GLO_REF2_HD</td>
+  <td>125</td>
+  <td>&nbsp;</td>
+  <td>FAC_GLO_REF2_HD</td>
+  <td>FAC_GLO_REF2_HD</td>
+  <td>CHAR</td>
+  <td>25</td>
+  <td>X</td>
+  <td>전표의 국가/지역별 참조 2</td>
+</tr>
+<tr class="cell">
+  <td>126</td>
+  <td>GLO_DAT2_HD</td>
+  <td>126</td>
+  <td>&nbsp;</td>
+  <td>FAC_GLO_DAT2_HD</td>
+  <td>DATUM</td>
+  <td>DATS</td>
+  <td>8</td>
+  <td>&nbsp;</td>
+  <td>전표의 국가/지역별 일자 2</td>
+</tr>
+<tr class="cell">
+  <td>127</td>
+  <td>GLO_REF3_HD</td>
+  <td>127</td>
+  <td>&nbsp;</td>
+  <td>FAC_GLO_REF3_HD</td>
+  <td>FAC_GLO_REF3_HD</td>
+  <td>CHAR</td>
+  <td>25</td>
+  <td>X</td>
+  <td>전표의 국가/지역별 참조 3</td>
+</tr>
+<tr class="cell">
+  <td>128</td>
+  <td>GLO_DAT3_HD</td>
+  <td>128</td>
+  <td>&nbsp;</td>
+  <td>FAC_GLO_DAT3_HD</td>
+  <td>DATUM</td>
+  <td>DATS</td>
+  <td>8</td>
+  <td>&nbsp;</td>
+  <td>전표의 국가/지역별 일자 3</td>
+</tr>
+<tr class="cell">
+  <td>129</td>
+  <td>GLO_REF4_HD</td>
+  <td>129</td>
+  <td>&nbsp;</td>
+  <td>FAC_GLO_REF4_HD</td>
+  <td>FAC_GLO_REF4_HD</td>
+  <td>CHAR</td>
+  <td>50</td>
+  <td>X</td>
+  <td>전표의 국가/지역별 참조 4</td>
+</tr>
+<tr class="cell">
+  <td>130</td>
+  <td>GLO_DAT4_HD</td>
+  <td>130</td>
+  <td>&nbsp;</td>
+  <td>FAC_GLO_DAT4_HD</td>
+  <td>DATUM</td>
+  <td>DATS</td>
+  <td>8</td>
+  <td>&nbsp;</td>
+  <td>전표의 국가/지역별 일자 4</td>
+</tr>
+<tr class="cell">
+  <td>131</td>
+  <td>GLO_REF5_HD</td>
+  <td>131</td>
+  <td>&nbsp;</td>
+  <td>FAC_GLO_REF5_HD</td>
+  <td>FAC_GLO_REF5_HD</td>
+  <td>CHAR</td>
+  <td>50</td>
+  <td>X</td>
+  <td>전표의 국가/지역별 참조 5</td>
+</tr>
+<tr class="cell">
+  <td>132</td>
+  <td>GLO_DAT5_HD</td>
+  <td>132</td>
+  <td>&nbsp;</td>
+  <td>FAC_GLO_DAT5_HD</td>
+  <td>DATUM</td>
+  <td>DATS</td>
+  <td>8</td>
+  <td>&nbsp;</td>
+  <td>전표의 국가/지역별 일자 5</td>
+</tr>
+<tr class="cell">
+  <td>133</td>
+  <td>GLO_BP1_HD</td>
+  <td>133</td>
+  <td>&nbsp;</td>
+  <td>FAC_GLO_BP1_HD</td>
+  <td>BU_PARTNER</td>
+  <td>CHAR</td>
+  <td>10</td>
+  <td>&nbsp;</td>
+  <td>전표의 국가/지역별 비즈니스 파트너 1</td>
+</tr>
+<tr class="cell">
+  <td>134</td>
+  <td>GLO_BP2_HD</td>
+  <td>134</td>
+  <td>&nbsp;</td>
+  <td>FAC_GLO_BP2_HD</td>
+  <td>BU_PARTNER</td>
+  <td>CHAR</td>
+  <td>10</td>
+  <td>&nbsp;</td>
+  <td>전표의 국가/지역별 비즈니스 파트너 2</td>
+</tr>
+<tr class="cell">
+  <td>135</td>
+  <td>EV_POSTNG_CTRL</td>
+  <td>135</td>
+  <td>&nbsp;</td>
+  <td>FINS_ENTRY_VIEW_POSTNG_CONTROL</td>
+  <td>FINS_ENTRY_VIEW_POSTNG_CONTROL</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>입력 뷰의 전기 관리</td>
+</tr>
+<tr class="cell">
+  <td>136</td>
+  <td>WHTDATE</td>
+  <td>136</td>
+  <td>&nbsp;</td>
+  <td>WHTDATE</td>
+  <td>DATUM</td>
+  <td>DATS</td>
+  <td>8</td>
+  <td>&nbsp;</td>
+  <td>원천세 신고일</td>
+</tr>
+<tr class="cell">
+  <td>137</td>
+  <td>CBTTYPE</td>
+  <td>137</td>
+  <td>&nbsp;</td>
+  <td>FINS_CUSTBTTYPE</td>
+  <td>FINS_CUSTBTTYPE</td>
+  <td>CHAR</td>
+  <td>4</td>
+  <td>&nbsp;</td>
+  <td>비즈니스 트랜잭션 유형</td>
+</tr>
+<tr class="cell">
+  <td>138</td>
+  <td>CLOSINGSTEP</td>
+  <td>138</td>
+  <td>&nbsp;</td>
+  <td>FINS_CLOSINGSTEP</td>
+  <td>FINS_CLOSINGSTEP</td>
+  <td>NUMC</td>
+  <td>3</td>
+  <td>&nbsp;</td>
+  <td>결산 단계</td>
+</tr>
+<tr class="cell">
+  <td>139</td>
+  <td>XDIFFLEDGERVALUES</td>
+  <td>139</td>
+  <td>&nbsp;</td>
+  <td>FINS_XDIFFLEDGERVALUES</td>
+  <td>FINS_FLAG_WITH_UNDEFINED</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>지시자: 전기에 입력된 원장 고유 값</td>
+</tr>
+<tr class="cell">
+  <td>140</td>
+  <td>XLEDGERMISSING</td>
+  <td>140</td>
+  <td>&nbsp;</td>
+  <td>FINS_XLEDGERMISSING</td>
+  <td>FINS_FLAG_WITH_UNDEFINED</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>지시자: 원장 고유 평가를 사용한 전기에서 제외된 원장</td>
+</tr>
+<tr class="cell">
+  <td>141</td>
+  <td>XUNIQUECVTYPS</td>
+  <td>141</td>
+  <td>&nbsp;</td>
+  <td>FINS_XUNIQUECVTYPS</td>
+  <td>FINS_FLAG_WITH_UNDEFINED</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>지시자: 고유 통화 유형으로 전기</td>
+</tr>
+<tr class="cell">
+  <td>142</td>
+  <td>TAX_COUNTRY_HD</td>
+  <td>142</td>
+  <td>&nbsp;</td>
+  <td>FOT_TAX_COUNTRY_HD</td>
+  <td>LAND1</td>
+  <td>CHAR</td>
+  <td>3</td>
+  <td>&nbsp;</td>
+  <td>전표 헤더의 세무 신고 국가/지역</td>
+</tr>
+<tr class="cell">
+  <td>143</td>
+  <td>LAST_CHANGE_DATETIME</td>
+  <td>143</td>
+  <td>&nbsp;</td>
+  <td>FIS_CHNG_TSTAMP</td>
+  <td>TZNTSTMPS</td>
+  <td>DEC</td>
+  <td>15</td>
+  <td>&nbsp;</td>
+  <td>최종 변경 타임스탬프</td>
+</tr>
+<tr class="cell">
+  <td>144</td>
+  <td>ANXTYPE</td>
+  <td>144</td>
+  <td>&nbsp;</td>
+  <td>/ILE/TMTYP</td>
+  <td>XFELD</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>Invoice Type</td>
+</tr>
+<tr class="cell">
+  <td>145</td>
+  <td>ANXAMNT</td>
+  <td>145</td>
+  <td>&nbsp;</td>
+  <td>/ILE/TMANXA</td>
+  <td>ANLKWERT</td>
+  <td>CURR</td>
+  <td>13</td>
+  <td>&nbsp;</td>
+  <td>Annexation Amount</td>
+</tr>
+<tr class="cell">
+  <td>146</td>
+  <td>ANXPERC</td>
+  <td>146</td>
+  <td>&nbsp;</td>
+  <td>/ILE/TMANXP</td>
+  <td>DEC3_3V</td>
+  <td>DEC</td>
+  <td>6</td>
+  <td>&nbsp;</td>
+  <td>Annexation Percentage</td>
+</tr>
+<tr class="cell">
+  <td>147</td>
+  <td>ZVAT_INDC</td>
+  <td>147</td>
+  <td>&nbsp;</td>
+  <td>/ILE/TVAT_INDC</td>
+  <td>/ILE/TVAT_INDC</td>
+  <td>DATS</td>
+  <td>8</td>
+  <td>&nbsp;</td>
+  <td>VAT indicator contain run date of vat file</td>
+</tr>
+<tr class="cell">
+  <td>148</td>
+  <td>/SAPF15/STATUS</td>
+  <td>148</td>
+  <td>&nbsp;</td>
+  <td>/SAPF15/STATUS</td>
+  <td>/SAPF15/STATUS</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>Document Status</td>
+</tr>
+<tr class="cell">
+  <td>149</td>
+  <td>.INCLUDE</td>
+  <td>149</td>
+  <td>&nbsp;</td>
+  <td>IBKPF_PSO</td>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+  <td>0</td>
+  <td>&nbsp;</td>
+  <td>IS-PS: BKPF 지급요청 전표헤더 Include 구조</td>
+</tr>
+<tr class="cell">
+  <td>150</td>
+  <td>.INCLUDE</td>
+  <td>150</td>
+  <td>&nbsp;</td>
+  <td>IVBKPF_PSO</td>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+  <td>0</td>
+  <td>&nbsp;</td>
+  <td>IS-PS: 임시지급요청 전표헤더 추가에 대한 Include</td>
+</tr>
+<tr class="cell">
+  <td>151</td>
+  <td>PSOTY</td>
+  <td>151</td>
+  <td>&nbsp;</td>
+  <td>PSOTY_D</td>
+  <td>PSOTY</td>
+  <td>CHAR</td>
+  <td>2</td>
+  <td>&nbsp;</td>
+  <td>전표 범주 지급 요청</td>
+</tr>
+<tr class="cell">
+  <td>152</td>
+  <td>PSOAK</td>
+  <td>152</td>
+  <td>&nbsp;</td>
+  <td>PSOAK</td>
+  <td>PSOAK</td>
+  <td>CHAR</td>
+  <td>10</td>
+  <td>&nbsp;</td>
+  <td>사유</td>
+</tr>
+<tr class="cell">
+  <td>153</td>
+  <td>PSOKS</td>
+  <td>153</td>
+  <td>&nbsp;</td>
+  <td>PSOKS</td>
+  <td>PSOKS</td>
+  <td>CHAR</td>
+  <td>10</td>
+  <td>&nbsp;</td>
+  <td>지역</td>
+</tr>
+<tr class="cell">
+  <td>154</td>
+  <td>PSOSG</td>
+  <td>154</td>
+  <td>&nbsp;</td>
+  <td>PSOSG</td>
+  <td>PSOSG</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>역분개 사유 - IS-PS 요청</td>
+</tr>
+<tr class="cell">
+  <td>155</td>
+  <td>PSOFN</td>
+  <td>155</td>
+  <td>&nbsp;</td>
+  <td>PSOFN</td>
+  <td>CHAR30</td>
+  <td>CHAR</td>
+  <td>30</td>
+  <td>&nbsp;</td>
+  <td>IS-PS: 파일 번호</td>
+</tr>
+<tr class="cell">
+  <td>156</td>
+  <td>INTFORM</td>
+  <td>156</td>
+  <td>&nbsp;</td>
+  <td>FM_INTFORM</td>
+  <td>CHAR4</td>
+  <td>CHAR</td>
+  <td>4</td>
+  <td>&nbsp;</td>
+  <td>이자 계산식</td>
+</tr>
+<tr class="cell">
+  <td>157</td>
+  <td>INTDATE</td>
+  <td>157</td>
+  <td>&nbsp;</td>
+  <td>FM_INTDATE</td>
+  <td>DATUM</td>
+  <td>DATS</td>
+  <td>8</td>
+  <td>&nbsp;</td>
+  <td>이자 계산일</td>
+</tr>
+<tr class="cell">
+  <td>158</td>
+  <td>PSOBT</td>
+  <td>158</td>
+  <td>&nbsp;</td>
+  <td>PSOBT</td>
+  <td>DATUM</td>
+  <td>DATS</td>
+  <td>8</td>
+  <td>&nbsp;</td>
+  <td>전기일</td>
+</tr>
+<tr class="cell">
+  <td>159</td>
+  <td>PSOZL</td>
+  <td>159</td>
+  <td>&nbsp;</td>
+  <td>PSOZL</td>
+  <td>XFELD</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>실제 전기</td>
+</tr>
+<tr class="cell">
+  <td>160</td>
+  <td>PSODT</td>
+  <td>160</td>
+  <td>&nbsp;</td>
+  <td>AEDAT</td>
+  <td>DATUM</td>
+  <td>DATS</td>
+  <td>8</td>
+  <td>&nbsp;</td>
+  <td>최종 변경일</td>
+</tr>
+<tr class="cell">
+  <td>161</td>
+  <td>PSOTM</td>
+  <td>161</td>
+  <td>&nbsp;</td>
+  <td>PSOTM</td>
+  <td>UZEIT</td>
+  <td>TIMS</td>
+  <td>6</td>
+  <td>&nbsp;</td>
+  <td>최종 변경 시간</td>
+</tr>
+<tr class="cell">
+  <td>162</td>
+  <td>FM_UMART</td>
+  <td>162</td>
+  <td>&nbsp;</td>
+  <td>FM_UMART</td>
+  <td>FM_UMART</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>지급 대체 유형</td>
+</tr>
+<tr class="cell">
+  <td>163</td>
+  <td>.INCLUDE</td>
+  <td>163</td>
+  <td>&nbsp;</td>
+  <td>FCRD_VBKPF</td>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+  <td>0</td>
+  <td>&nbsp;</td>
+  <td>신용카드: BKPF, VBKPF에 대한 추가 Include</td>
+</tr>
+<tr class="cell">
+  <td>164</td>
+  <td>CCINS</td>
+  <td>164</td>
+  <td>&nbsp;</td>
+  <td>CCINS_30F</td>
+  <td>CCINS_30F</td>
+  <td>CHAR</td>
+  <td>4</td>
+  <td>&nbsp;</td>
+  <td>지급카드: 카드유형</td>
+</tr>
+<tr class="cell">
+  <td>165</td>
+  <td>CCNUM</td>
+  <td>165</td>
+  <td>&nbsp;</td>
+  <td>CCNUM_30F</td>
+  <td>CCNUM_30F</td>
+  <td>CHAR</td>
+  <td>25</td>
+  <td>&nbsp;</td>
+  <td>지급 카드: 카드 번호</td>
+</tr>
+<tr class="cell">
+  <td>166</td>
+  <td>SSBLK</td>
+  <td>166</td>
+  <td>&nbsp;</td>
+  <td>SSBLK</td>
+  <td>SSBLK</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>Payment Statistical Sampling Block</td>
+</tr>
+<tr class="cell">
+  <td>167</td>
+  <td>BATCH</td>
+  <td>167</td>
+  <td>&nbsp;</td>
+  <td>LOTKZ</td>
+  <td>LOTKZ</td>
+  <td>CHAR</td>
+  <td>10</td>
+  <td>&nbsp;</td>
+  <td>전표에 대한 로트 수</td>
+</tr>
+<tr class="cell">
+  <td>168</td>
+  <td>SNAME</td>
+  <td>168</td>
+  <td>&nbsp;</td>
+  <td>UNAME</td>
+  <td>UNAME</td>
+  <td>CHAR</td>
+  <td>12</td>
+  <td>&nbsp;</td>
+  <td>사용자 이름</td>
+</tr>
+<tr class="cell">
+  <td>169</td>
+  <td>SAMPLED</td>
+  <td>169</td>
+  <td>&nbsp;</td>
+  <td>SAMPLED</td>
+  <td>SSBLK</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>Sampled Invoice by Payment Certification</td>
+</tr>
+<tr class="cell">
+  <td>170</td>
+  <td>EXCLUDE_FLAG</td>
+  <td>170</td>
+  <td>&nbsp;</td>
+  <td>EXCLUDE_FLG</td>
+  <td>XFELD</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>PPA 제외 지시자</td>
+</tr>
+<tr class="cell">
+  <td>171</td>
+  <td>BLIND</td>
+  <td>171</td>
+  <td>&nbsp;</td>
+  <td>FM_BLIND</td>
+  <td>FM_BLIND</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>예산 원장 지시자</td>
+</tr>
+<tr class="cell">
+  <td>172</td>
+  <td>OFFSET_STATUS</td>
+  <td>172</td>
+  <td>&nbsp;</td>
+  <td>FMFG_OFFSET_STATUS</td>
+  <td>FMFG_OFFSET_STATUS</td>
+  <td>CHAR</td>
+  <td>2</td>
+  <td>&nbsp;</td>
+  <td>자금 관리 상계 상태</td>
+</tr>
+<tr class="cell">
+  <td>173</td>
+  <td>OFFSET_REFER_DAT</td>
+  <td>173</td>
+  <td>&nbsp;</td>
+  <td>FMFG_REFERRED_OFFSET_DAT</td>
+  <td>DATUM</td>
+  <td>DATS</td>
+  <td>8</td>
+  <td>&nbsp;</td>
+  <td>자금 관리 참조 레코드 일자</td>
+</tr>
+<tr class="cell">
+  <td>174</td>
+  <td>KNUMV</td>
+  <td>174</td>
+  <td>&nbsp;</td>
+  <td>KNUMV</td>
+  <td>KNUMV</td>
+  <td>CHAR</td>
+  <td>10</td>
+  <td>&nbsp;</td>
+  <td>문서 조건 번호</td>
+</tr>
+<tr class="cell">
+  <td>175</td>
+  <td>BLO</td>
+  <td>175</td>
+  <td>&nbsp;</td>
+  <td>PFM_1BLO</td>
+  <td>CHAR1</td>
+  <td>CHAR</td>
+  <td>1</td>
+  <td>&nbsp;</td>
+  <td>Document block</td>
+</tr>
+<tr class="cell">
+  <td>176</td>
+  <td>CNT</td>
+  <td>176</td>
+  <td>&nbsp;</td>
+  <td>PFM_1CNT</td>
+  <td>BELNR</td>
+  <td>CHAR</td>
+  <td>10</td>
+  <td>&nbsp;</td>
+  <td>Contract number</td>
+</tr>
+<tr class="cell">
+  <td>177</td>
+  <td>.INCLUDE</td>
+  <td>177</td>
+  <td>&nbsp;</td>
+  <td>SAFM_AP_S_EXT_HD</td>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+  <td>0</td>
+  <td>&nbsp;</td>
+  <td>KSA specific fields used in Accounting header extension</td>
+</tr>
+<tr class="cell">
+  <td>178</td>
+  <td>PYBASTYP</td>
+  <td>178</td>
+  <td>&nbsp;</td>
+  <td>SAFM_AP_PYBSTYP</td>
+  <td>SAFM_AP_PYBSTYP</td>
+  <td>CHAR</td>
+  <td>2</td>
+  <td>&nbsp;</td>
+  <td>Type of Payment Basis Document</td>
+</tr>
+<tr class="cell">
+  <td>179</td>
+  <td>PYBASNO</td>
+  <td>179</td>
+  <td>&nbsp;</td>
+  <td>SAFM_AP_PYBSNO</td>
+  <td>SAFM_AP_PYBSNO</td>
+  <td>CHAR</td>
+  <td>16</td>
+  <td>&nbsp;</td>
+  <td>Payment Basis Document Number</td>
+</tr>
+<tr class="cell">
+  <td>180</td>
+  <td>PYBASDAT</td>
+  <td>180</td>
+  <td>&nbsp;</td>
+  <td>SAFM_AP_PYBSDAT</td>
+  <td>DATS</td>
+  <td>DATS</td>
+  <td>8</td>
+  <td>&nbsp;</td>
+  <td>Payment Basis Document Date</td>
+</tr>
+<tr class="cell">
+  <td>181</td>
+  <td>PYIBAN</td>
+  <td>181</td>
+  <td>&nbsp;</td>
+  <td>IBAN</td>
+  <td>IBAN</td>
+  <td>CHAR</td>
+  <td>34</td>
+  <td>&nbsp;</td>
+  <td>IBAN(국제 은행 계좌 번호)</td>
+</tr>
+<tr class="cell">
+  <td>182</td>
+  <td>.INCLUDE</td>
+  <td>182</td>
+  <td>&nbsp;</td>
+  <td>SAFM_AP_S_INWARD_HD</td>
+  <td>&nbsp;</td>
+  <td>&nbsp;</td>
+  <td>0</td>
+  <td>&nbsp;</td>
+  <td>KSA Public Sector inward doc information in header</td>
+</tr>
+<tr class="cell">
+  <td>183</td>
+  <td>INWARDNO_HD</td>
+  <td>183</td>
+  <td>&nbsp;</td>
+  <td>SAFM_AP_INWARD_NO</td>
+  <td>&nbsp;</td>
+  <td>CHAR</td>
+  <td>30</td>
+  <td>&nbsp;</td>
+  <td>Incoming Document Number</td>
+</tr>
+<tr class="cell">
+  <td>184</td>
+  <td>INWARDDT_HD</td>
+  <td>184</td>
+  <td>&nbsp;</td>
+  <td>SAFM_AP_INWARD_DT</td>
+  <td>DATS</td>
+  <td>DATS</td>
+  <td>8</td>
+  <td>&nbsp;</td>
+  <td>Incoming Document Date</td>
+</tr>
+      </table>
+     </td>
+   </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.4.6 - E.G.Mellodew. 1998-2026. Sap Release 758</td>
+   </tr>
+</table>
+</body>
+</html>

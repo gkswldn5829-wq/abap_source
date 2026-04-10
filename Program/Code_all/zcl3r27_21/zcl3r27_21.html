@@ -1,0 +1,242 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=ISO-8859-1" />
+<title>ZCL3R27_21</title>
+<style type="text/css">
+.code{ font-family:"Courier New", Courier, monospace; color:#000; font-size:14px; background-color:#F2F4F7 }
+  .codeComment {font-family:"Courier New", Courier, monospace; color:#0000F0; font-size:14px; background-color:#F2F4F7 }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: ZCL3R27_21</h2>
+<h3> Description: [CL3]25-12-08 SELECT OPTIONS 실습</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Report&nbsp;ZCL3R27_21<br />
+*&---------------------------------------------------------------------*<br />
+*&<br />
+*&---------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+REPORT zcl3r27_21.<br />
+   </div>
+   <div class="codeComment">
+*----------------------------------------------------------------------*<br />
+*변수&nbsp;+테이블스&nbsp;선언<br />
+*----------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+TABLES : sflight, bkpf, bseg, afpo, aufk.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*DATA&nbsp;:&nbsp;BEGIN&nbsp;OF&nbsp;gs_air,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;carrid&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;scarr-carrid,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;connid&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;sflight-connid,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fldate&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;sflight-fldate,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;carrname&nbsp;&nbsp;TYPE&nbsp;scarr-carrname,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;price&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;sflight-price,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;planetype&nbsp;TYPE&nbsp;sflight-planetype,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;currency&nbsp;&nbsp;TYPE&nbsp;sflight-currency,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;OF&nbsp;gs_air,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_air&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_air.<br />
+*<br />
+*SELECTION-SCREEN&nbsp;BEGIN&nbsp;OF&nbsp;BLOCK&nbsp;btl1&nbsp;WITH&nbsp;FRAME&nbsp;TITLE&nbsp;TEXT-t01.<br />
+*&nbsp;&nbsp;PARAMETERS&nbsp;:&nbsp;pa_carid&nbsp;TYPE&nbsp;scarr-carrid&nbsp;OBLIGATORY&nbsp;DEFAULT&nbsp;'AZ'.<br />
+*<br />
+*&nbsp;&nbsp;SELECT-OPTIONS&nbsp;:&nbsp;so_conid&nbsp;FOR&nbsp;sflight-connid&nbsp;DEFAULT&nbsp;'0555'&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TO&nbsp;'0788',<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;so_flt&nbsp;&nbsp;&nbsp;FOR&nbsp;sflight-fldate&nbsp;DEFAULT&nbsp;'20250501'&nbsp;TO&nbsp;'20251030'.<br />
+*<br />
+*SELECTION-SCREEN&nbsp;END&nbsp;OF&nbsp;BLOCK&nbsp;btl1.<br />
+*<br />
+*SELECT<br />
+*&nbsp;&nbsp;a~carrid<br />
+*&nbsp;&nbsp;connid<br />
+*&nbsp;&nbsp;fldate<br />
+*&nbsp;&nbsp;a~carrname<br />
+*&nbsp;&nbsp;price<br />
+*&nbsp;&nbsp;planetype<br />
+*&nbsp;&nbsp;currency<br />
+*INTO&nbsp;CORRESPONDING&nbsp;FIELDS&nbsp;OF&nbsp;TABLE&nbsp;gt_air<br />
+*FROM&nbsp;scarr&nbsp;AS&nbsp;a&nbsp;INNER&nbsp;JOIN&nbsp;sflight&nbsp;AS&nbsp;b<br />
+*&nbsp;&nbsp;ON&nbsp;a~carrid&nbsp;EQ&nbsp;b~carrid<br />
+*&nbsp;&nbsp;WHERE&nbsp;a~carrid&nbsp;EQ&nbsp;pa_carid<br />
+*&nbsp;&nbsp;AND&nbsp;b~connid&nbsp;IN&nbsp;so_conid<br />
+*&nbsp;&nbsp;AND&nbsp;b~fldate&nbsp;IN&nbsp;so_flt.<br />
+*<br />
+*cl_demo_output=&gt;display(&nbsp;gt_air&nbsp;).<br />
+*<br />
+*CLEAR&nbsp;:&nbsp;gs_air,gt_air.<br />
+*<br />
+**----------------------------------------------------------------------*<br />
+**2번째&nbsp;실습&nbsp;예제<br />
+**----------------------------------------------------------------------*<br />
+*DATA&nbsp;:&nbsp;BEGIN&nbsp;OF&nbsp;gs_data,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bukrs&nbsp;TYPE&nbsp;bkpf-bukrs,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;belnr&nbsp;TYPE&nbsp;bkpf-belnr,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gjahr&nbsp;TYPE&nbsp;bkpf-gjahr,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;buzei&nbsp;TYPE&nbsp;bseg-buzei,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;budat&nbsp;TYPE&nbsp;bkpf-budat,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;blart&nbsp;TYPE&nbsp;bkpf-blart,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bktxt&nbsp;TYPE&nbsp;bkpf-bktxt,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;waers&nbsp;TYPE&nbsp;bkpf-waers,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;koart&nbsp;TYPE&nbsp;bseg-koart,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dmbtr&nbsp;TYPE&nbsp;bseg-dmbtr,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wrbtr&nbsp;TYPE&nbsp;bseg-wrbtr,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;OF&nbsp;gs_data,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_data&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_data.<br />
+*<br />
+*SELECTION-SCREEN&nbsp;BEGIN&nbsp;OF&nbsp;BLOCK&nbsp;btl2&nbsp;WITH&nbsp;FRAME&nbsp;TITLE&nbsp;TEXT-t02.<br />
+*&nbsp;&nbsp;PARAMETERS&nbsp;:&nbsp;pa_bukrs&nbsp;TYPE&nbsp;bkpf-bukrs&nbsp;OBLIGATORY&nbsp;DEFAULT&nbsp;'0001',<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pa_gjahr&nbsp;TYPE&nbsp;bkpf-gjahr&nbsp;OBLIGATORY&nbsp;DEFAULT&nbsp;'2010'.<br />
+*<br />
+*&nbsp;&nbsp;SELECT-OPTIONS&nbsp;:&nbsp;so_budat&nbsp;FOR&nbsp;bkpf-budat&nbsp;DEFAULT&nbsp;'20100620'&nbsp;TO&nbsp;'20100710',<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;so_koart&nbsp;FOR&nbsp;bseg-koart&nbsp;NO-EXTENSION&nbsp;DEFAULT&nbsp;'S'&nbsp;SIGN&nbsp;I&nbsp;OPTION&nbsp;EQ.<br />
+*<br />
+*&nbsp;&nbsp;PARAMETERS&nbsp;:&nbsp;pa_pop&nbsp;RADIOBUTTON&nbsp;GROUP&nbsp;grp1,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pa_wrt&nbsp;RADIOBUTTON&nbsp;GROUP&nbsp;grp1.<br />
+*<br />
+*SELECTION-SCREEN&nbsp;END&nbsp;OF&nbsp;BLOCK&nbsp;btl2.<br />
+*<br />
+*SELECT<br />
+*&nbsp;&nbsp;a~bukrs&nbsp;a~belnr&nbsp;a~gjahr&nbsp;buzei&nbsp;budat<br />
+*&nbsp;&nbsp;blart&nbsp;bktxt&nbsp;waers&nbsp;koart&nbsp;dmbtr&nbsp;wrbtr<br />
+*&nbsp;&nbsp;INTO&nbsp;CORRESPONDING&nbsp;FIELDS&nbsp;OF&nbsp;TABLE&nbsp;gt_data<br />
+*&nbsp;&nbsp;FROM&nbsp;bkpf&nbsp;AS&nbsp;a&nbsp;INNER&nbsp;JOIN&nbsp;bseg&nbsp;AS&nbsp;b<br />
+*&nbsp;&nbsp;ON&nbsp;a~bukrs&nbsp;&nbsp;EQ&nbsp;b~bukrs<br />
+*&nbsp;&nbsp;AND&nbsp;a~belnr&nbsp;EQ&nbsp;b~belnr<br />
+*&nbsp;&nbsp;AND&nbsp;a~gjahr&nbsp;EQ&nbsp;b~gjahr<br />
+*<br />
+*&nbsp;&nbsp;WHERE&nbsp;a~bukrs&nbsp;EQ&nbsp;pa_bukrs<br />
+*&nbsp;&nbsp;AND&nbsp;a~gjahr&nbsp;EQ&nbsp;pa_gjahr<br />
+*&nbsp;&nbsp;AND&nbsp;a~budat&nbsp;IN&nbsp;so_budat<br />
+*&nbsp;&nbsp;AND&nbsp;b~koart&nbsp;IN&nbsp;so_koart.<br />
+*<br />
+*CASE&nbsp;'X'.<br />
+*&nbsp;&nbsp;WHEN&nbsp;pa_pop.<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;cl_demo_output=&gt;display(&nbsp;gt_data&nbsp;).<br />
+*<br />
+*&nbsp;&nbsp;WHEN&nbsp;pa_wrt.<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;LOOP&nbsp;AT&nbsp;gt_data&nbsp;INTO&nbsp;gs_data.<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WRITE&nbsp;:&nbsp;/&nbsp;gs_data-bukrs,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_data-belnr,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_data-gjahr,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_data-buzei,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_data-budat,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_data-blart,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_data-bktxt,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_data-waers,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_data-koart,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_data-dmbtr,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_data-wrbtr.<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;ENDLOOP.<br />
+*ENDCASE.<br />
+<br />
+*----------------------------------------------------------------------*<br />
+*3번째&nbsp;예제&nbsp;실습<br />
+*----------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+DATA : BEGIN OF gs_data2,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;aufnr&nbsp;TYPE&nbsp;aufk-aufnr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;posnr&nbsp;TYPE&nbsp;afpo-posnr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;auart&nbsp;TYPE&nbsp;aufk-auart,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;autyp&nbsp;TYPE&nbsp;aufk-autyp,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ktext&nbsp;TYPE&nbsp;aufk-ktext,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;psmng&nbsp;TYPE&nbsp;afpo-psmng,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;amein&nbsp;TYPE&nbsp;afpo-amein,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;matnr&nbsp;TYPE&nbsp;afpo-matnr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;OF&nbsp;gs_data2,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_data2&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_data2.<br />
+<br />
+<br />
+SELECTION-SCREEN BEGIN OF BLOCK btl3 WITH FRAME TITLE TEXT-t03.<br />
+&nbsp;&nbsp;PARAMETERS&nbsp;:&nbsp;pa_aufnr&nbsp;TYPE&nbsp;aufk-aufnr&nbsp;OBLIGATORY&nbsp;DEFAULT&nbsp;100000050.<br />
+&nbsp;&nbsp;SELECT-OPTIONS&nbsp;:&nbsp;so_posnr&nbsp;FOR&nbsp;afpo-posnr&nbsp;DEFAULT&nbsp;1&nbsp;TO&nbsp;5&nbsp;SIGN&nbsp;I&nbsp;OPTION&nbsp;BT.<br />
+<br />
+SELECTION-SCREEN END OF BLOCK btl3.<br />
+<br />
+SELECT a~aufnr b~posnr a~auart autyp ktext psmng amein matnr<br />
+&nbsp;&nbsp;INTO&nbsp;CORRESPONDING&nbsp;FIELDS&nbsp;OF&nbsp;TABLE&nbsp;gt_data2<br />
+&nbsp;&nbsp;FROM&nbsp;aufk&nbsp;AS&nbsp;a&nbsp;INNER&nbsp;JOIN&nbsp;afpo&nbsp;AS&nbsp;b<br />
+&nbsp;&nbsp;ON&nbsp;a~aufnr&nbsp;EQ&nbsp;b~aufnr<br />
+&nbsp;&nbsp;WHERE&nbsp;a~aufnr&nbsp;EQ&nbsp;pa_aufnr<br />
+&nbsp;&nbsp;AND&nbsp;b~posnr&nbsp;IN&nbsp;so_posnr.<br />
+<br />
+&nbsp;&nbsp;cl_demo_output=&gt;display(&nbsp;gt_data2&nbsp;).<br />
+<br />
+   </div>
+   <div class="codeComment">
+*Text&nbsp;elements<br />
+*----------------------------------------------------------<br />
+*&nbsp;T01&nbsp;1번째&nbsp;실습예제<br />
+*&nbsp;T02&nbsp;2번째&nbsp;실습예제<br />
+*&nbsp;T03&nbsp;3번째&nbsp;실습예제<br />
+<br />
+<br />
+*Selection&nbsp;texts<br />
+*----------------------------------------------------------<br />
+*&nbsp;PA_AUFNR&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+*&nbsp;PA_BUKRS&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+*&nbsp;PA_CARID&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+*&nbsp;PA_GJAHR&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+*&nbsp;PA_POP&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Popup&nbsp;display<br />
+*&nbsp;PA_WRT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print&nbsp;Display<br />
+*&nbsp;SO_BUDAT&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+*&nbsp;SO_CONID&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+*&nbsp;SO_FLT&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+*&nbsp;SO_KOART&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+*&nbsp;SO_POSNR&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.5.5 - E.G.Mellodew. 1998-2026. Sap Release 758</td>
+   </tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=UTF-8" />
+<link href="http://cdn.jsdelivr.net/gh/joungkyun/font-d2coding/d2coding.css" rel="stylesheet" type="text/css">
+<link href="/path/d2coding.css" rel="stylesheet" type="text/css">
+<title>ZRT13_PRAC_09</title>
+<style type="text/css">
+body {  font-family: D2Coding, 'D2 coding', monospace; }
+.code{ color:#bcbec4; font-size:14px; background-color:#1e1f22; padding-left: 10px }
+  .codeComment { color:#7a7e85; font-size:14px; background-color:#1e1f22; padding-left: 10px }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: ZRT13_PRAC_09</h2>
+<h3> Description: [T13] Single Select - 2025.12.01</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Report&nbsp;ZRT13_PRAC_09<br />
+*&---------------------------------------------------------------------*<br />
+*&<br />
+*&---------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+REPORT zrt13_prac_09.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**********************************************************************<br />
+*&nbsp;INITIALIZATION<br />
+**********************************************************************<br />
+**********************************************************************<br />
+*&nbsp;Internal&nbsp;table&nbsp;and&nbsp;Work&nbsp;area<br />
+**********************************************************************<br />
+   </div>
+   <div class="code">
+DATA : gt_scarr TYPE TABLE OF scarr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_spfli&nbsp;TYPE&nbsp;TABLE&nbsp;OF&nbsp;spfli,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_scarr&nbsp;TYPE&nbsp;scarr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_spfli&nbsp;TYPE&nbsp;spfli.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**********************************************************************<br />
+*&nbsp;START-OF-SELECTION<br />
+**********************************************************************<br />
+**********************************************************************<br />
+*&nbsp;Begin&nbsp;of&nbsp;Logic&nbsp;body<br />
+*--------------------------------------------------------------------*<br />
+*&nbsp;SELECT&nbsp;(SINGLE)&nbsp;&lt;field&gt;&nbsp;FROM&nbsp;&lt;dbtab&gt;&nbsp;INTO&nbsp;(TABLE)&nbsp;&lt;target&gt;&nbsp;WHERE&nbsp;&lt;condition&gt;<br />
+**********************************************************************<br />
+*--&nbsp;Get&nbsp;Single&nbsp;record<br />
+   </div>
+   <div class="code">
+CLEAR : gs_scarr.<br />
+SELECT SINGLE mandt carrid carrname currcode url<br />
+&nbsp;&nbsp;FROM&nbsp;scarr<br />
+&nbsp;&nbsp;INTO&nbsp;gs_scarr.<br />
+<br />
+SELECT SINGLE *<br />
+&nbsp;&nbsp;FROM&nbsp;spfli<br />
+&nbsp;&nbsp;INTO&nbsp;gs_spfli.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;With&nbsp;Where&nbsp;condition<br />
+   </div>
+   <div class="code">
+CLEAR : gs_scarr.<br />
+SELECT SINGLE mandt carrid carrname currcode url<br />
+&nbsp;&nbsp;FROM&nbsp;scarr<br />
+&nbsp;&nbsp;INTO&nbsp;gs_scarr<br />
+&nbsp;&nbsp;WHERE&nbsp;carrid&nbsp;EQ&nbsp;'LH'.<br />
+<br />
+SELECT SINGLE *<br />
+&nbsp;&nbsp;FROM&nbsp;spfli<br />
+&nbsp;&nbsp;INTO&nbsp;gs_spfli<br />
+&nbsp;&nbsp;WHERE&nbsp;carrid&nbsp;EQ&nbsp;'LH'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;connid&nbsp;EQ&nbsp;'0400'.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**********************************************************************<br />
+*&nbsp;과제)&nbsp;SCARR&nbsp;Table에서&nbsp;아래의&nbsp;Field를&nbsp;Select하여&nbsp;Work&nbsp;area에&nbsp;담는다.<br />
+*--------------------------------------------------------------------*<br />
+*&nbsp;CARRID,&nbsp;CARRRNAME,&nbsp;URL<br />
+*&nbsp;CARRID가&nbsp;'DL'인&nbsp;데이터를&nbsp;가지고&nbsp;온다.<br />
+**********************************************************************<br />
+*--&nbsp;과제&nbsp;풀이(신문법)<br />
+   </div>
+   <div class="code">
+SELECT SINGLE<br />
+&nbsp;&nbsp;FROM&nbsp;scarr<br />
+&nbsp;&nbsp;FIELDS&nbsp;carrid,&nbsp;carrname,&nbsp;url<br />
+&nbsp;&nbsp;WHERE&nbsp;carrid&nbsp;=&nbsp;'DL'<br />
+&nbsp;&nbsp;INTO&nbsp;@DATA(ls_scarr).<br />
+<br />
+   </div>
+   <div class="codeComment">
+**********************************************************************<br />
+*&nbsp;과제)&nbsp;SPFLI&nbsp;Table에서&nbsp;아래의&nbsp;Field를&nbsp;Select하여&nbsp;Work&nbsp;area에&nbsp;담는다.<br />
+*--------------------------------------------------------------------*<br />
+*&nbsp;CARRID,&nbsp;CONNID,&nbsp;CITYFROM,&nbsp;CITYTO<br />
+*&nbsp;CARRID가&nbsp;'AZ'이고&nbsp;CONNID가&nbsp;'0555'인&nbsp;데이터를&nbsp;가지고&nbsp;온다.<br />
+**********************************************************************<br />
+*--&nbsp;Work&nbsp;area&nbsp;또는&nbsp;Internal&nbsp;table의&nbsp;내용을&nbsp;popup으로&nbsp;보여줌<br />
+   </div>
+   <div class="code">
+cl_demo_output=&gt;display( ls_scarr ).<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.4.6 - E.G.Mellodew. 1998-2026. Sap Release 758</td>
+   </tr>
+</table>
+</body>
+</html>

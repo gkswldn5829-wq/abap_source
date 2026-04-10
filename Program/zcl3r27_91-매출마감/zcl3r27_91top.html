@@ -1,0 +1,70 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<html>
+<head>
+<title>ZCL3R27_91TOP</title>
+</head>
+<body bgcolor="#FFFFE0">
+<font size="3" face = "Arial" color="#000000"><b>Code listing for: ZCL3R27_91TOP</b></font>
+<br>
+<font size="3" face = "Arial" color="#000000"><b>Description:  Include ZCL3R27_91TOP</b></font>
+<hr>
+<pre width="100">
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Include ZCL3R27_91TOP                            - Report ZCL3R27_91</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+REPORT zcl3r27_91 MESSAGE-ID zmcl327.
+
+<font color ="#0000FF">*----------------------------------------------------------------------*</font>
+<font color ="#0000FF">*tables</font>
+<font color ="#0000FF">*----------------------------------------------------------------------*</font>
+TABLES :bkpf,ztsales_27,sscrfields.
+
+<font color ="#0000FF">*----------------------------------------------------------------------*</font>
+<font color ="#0000FF">*internal table and work area</font>
+<font color ="#0000FF">*----------------------------------------------------------------------*</font>
+
+DATA: BEGIN OF gs_result.
+        include structure <a href ="ztsales_27/dictionary-ztsales_27.html">ztsales_27</a>. " 테이블 필드 그대로 가져오기
+DATA:   icon    TYPE icon-id, " 아이콘 표시용 가상 필드
+        celltab TYPE lvc_t_styl,
+      END OF gs_result,
+      gt_result LIKE TABLE OF gs_result,
+      gt_delt   TYPE TABLE OF ztsales_27,
+      gs_delt   TYPE ztsales_27.
+
+DATA: gt_sales  TYPE TABLE OF ztsales_27,
+      gs_sales  TYPE ztsales_27,
+      gt_zsicon TYPE RANGE OF char1,
+      gs_zsicon LIKE LINE OF gt_zsicon.
+
+<font color ="#0000FF">*---------------------------------------------------</font>
+"class
+<font color ="#0000FF">*---------------------------------------------------</font>
+DATA : go_main_cont TYPE REF TO cl_gui_docking_container,
+       go_main_grid TYPE REF TO cl_gui_alv_grid.
+
+
+<font color ="#0000FF">*---for alv</font>
+DATA : gt_fcat    TYPE lvc_t_fcat,
+       gs_fcat    TYPE lvc_s_fcat,
+       gt_pfcat   TYPE lvc_t_fcat,
+       gs_pfcat   TYPE lvc_s_fcat,
+       gt_sort    TYPE lvc_t_sort,
+       gs_sort    TYPE lvc_s_sort,
+       gs_layout  TYPE lvc_s_layo,
+       gs_playout TYPE lvc_s_layo,
+       gt_toolbar TYPE ui_functions,
+       gs_button  TYPE stb_button,
+       gs_variant TYPE disvariant.
+
+<font color ="#0000FF">*---------------------------------------------------</font>
+"Common Variable
+<font color ="#0000FF">*---------------------------------------------------</font>
+DATA : gv_okcode TYPE sy-ucomm,
+       gv_flag   TYPE i.
+</pre>
+<hr>
+<font size="2" face = "Sans Serif">Extracted by Direct Download Enterprise version 1.3.1 - E.G.Mellodew. 1998-2005 UK. Sap Release 758
+</font>
+</body>
+</html>

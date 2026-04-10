@@ -1,0 +1,107 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<html>
+<head>
+<title>ZCL3R27_90</title>
+</head>
+<body bgcolor="#FFFFE0">
+<font size="3" face = "Arial" color="#000000"><b>Code listing for: ZCL3R27_90</b></font>
+<br>
+<font size="3" face = "Arial" color="#000000"><b>Description:  [FI] 매출세금계산서 발행</b></font>
+<hr>
+<pre width="100">
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Report ZCL3R27_90</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*&</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+
+include <a href ="zcl3r27_90top.html">zcl3r27_90top</a>.    " Global Data
+
+include <a href ="zcl3r27_90s01.html">ZCL3R27_90s01</a>.  " Selection screen
+include <a href ="zcl3r27_90c01.html">ZCL3R27_90c01</a>.  " Local class
+include <a href ="zcl3r27_90o01.html">zcl3r27_90o01</a>.  " PBO-Modules
+include <a href ="zcl3r27_90i01.html">zcl3r27_90i01</a>.  " PAI-Modules
+include <a href ="zcl3r27_90f01.html">zcl3r27_90f01</a>.  " FORM-Routines
+
+<font color ="#0000FF">*----------------------------------------------------------------------*</font>
+<font color ="#0000FF">*INITIALIZATION.</font>
+<font color ="#0000FF">*----------------------------------------------------------------------*</font>
+INITIALIZATION.
+  PERFORM Set_init_value.
+
+<font color ="#0000FF">*----------------------------------------------------------------------*</font>
+<font color ="#0000FF">*AT SELECTION-SCREEN OUTPUT.</font>
+<font color ="#0000FF">*----------------------------------------------------------------------*</font>
+AT SELECTION-SCREEN OUTPUT.
+  PERFORM screen_change.
+
+<font color ="#0000FF">*---------------------------------------------------</font>
+<font color ="#0000FF">*AT SELECTION-SCREEN.</font>
+<font color ="#0000FF">*---------------------------------------------------</font>
+AT SELECTION-SCREEN.
+  PERFORM stop_datum.
+
+<font color ="#0000FF">*---------------------------------------------------</font>
+<font color ="#0000FF">*START-OF-SELECTION.</font>
+<font color ="#0000FF">*---------------------------------------------------</font>
+START-OF-SELECTION.
+  PERFORM get_main_data.
+
+<font color ="#0000FF">*  cl_demo_output=&gt;display( gt_result ).</font>
+
+  CALL SCREEN 100.
+
+<font color ="#0000FF">*GUI Texts</font>
+<font color ="#0000FF">*----------------------------------------------------------</font>
+<font color ="#0000FF">* TITLE100 --&gt; [FI] 세금계산서 조회 및 발행</font>
+
+<font color ="#0000FF">*Text elements</font>
+<font color ="#0000FF">*----------------------------------------------------------</font>
+<font color ="#0000FF">* E01 발행일은 금일 날짜만 선택 가능합니다.</font>
+<font color ="#0000FF">* E10 선택된 행 정보가 없습니다.</font>
+<font color ="#0000FF">* I01 한번 저장된 정보는 변경이 어렵습니다.           그래도 저장하시겠습니까?</font>
+<font color ="#0000FF">* R01 세금계산서</font>
+<font color ="#0000FF">* R02 계산서</font>
+<font color ="#0000FF">* R03 필수입력</font>
+<font color ="#0000FF">* R04 세부사항</font>
+<font color ="#0000FF">* R05 합산발행</font>
+<font color ="#0000FF">* R06 건별발행</font>
+<font color ="#0000FF">* S01 조회된 데이터가 없습니다</font>
+<font color ="#0000FF">* S02 올바른 행을 선택해주세요</font>
+<font color ="#0000FF">* S03 성공적으로 내용이 변경 되었습니다.</font>
+<font color ="#0000FF">* S04 세금계산서가 정상적으로 발행 되었습니다.</font>
+<font color ="#0000FF">* S05 발행 대상(확인 완료된 행)이 없습니다.</font>
+<font color ="#0000FF">* S06 이미 저장된 데이터입니다.</font>
+<font color ="#0000FF">* S07 내용확인 및 변경을 먼저 진행해주세요</font>
+<font color ="#0000FF">* S11 사용자가 동작을 취소했습니다.</font>
+<font color ="#0000FF">* T01 발행정보</font>
+<font color ="#0000FF">* T02 회사코드</font>
+<font color ="#0000FF">* T03 추가 옵션</font>
+
+
+<font color ="#0000FF">*Selection texts</font>
+<font color ="#0000FF">*----------------------------------------------------------</font>
+<font color ="#0000FF">* PA_BUKRS D       .</font>
+<font color ="#0000FF">* PA_CHAR1         발행구분 (1:순발행, 2:역발행)</font>
+<font color ="#0000FF">* PA_IDAT D       .</font>
+<font color ="#0000FF">* RA_1         세금계산서</font>
+<font color ="#0000FF">* RA_2         계산서</font>
+<font color ="#0000FF">* RA_5         합산발행</font>
+<font color ="#0000FF">* SO_BUDAT D       .</font>
+<font color ="#0000FF">* SO_BUPLA D       .</font>
+<font color ="#0000FF">* SO_CHO5         전표번호</font>
+<font color ="#0000FF">* SO_CHO6         통화키</font>
+<font color ="#0000FF">* SO_KUNNR D       .</font>
+
+
+<font color ="#0000FF">*Messages</font>
+<font color ="#0000FF">*----------------------------------------------------------</font>
+<font color ="#0000FF">*</font>
+<font color ="#0000FF">* Message class: ZMCL327</font>
+<font color ="#0000FF">*000   & & & &</font>
+</pre>
+<hr>
+<font size="2" face = "Sans Serif">Extracted by Direct Download Enterprise version 1.3.1 - E.G.Mellodew. 1998-2005 UK. Sap Release 758
+</font>
+</body>
+</html>

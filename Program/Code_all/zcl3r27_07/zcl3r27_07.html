@@ -1,0 +1,130 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=ISO-8859-1" />
+<title>ZCL3R27_07</title>
+<style type="text/css">
+.code{ font-family:"Courier New", Courier, monospace; color:#000; font-size:14px; background-color:#F2F4F7 }
+  .codeComment {font-family:"Courier New", Courier, monospace; color:#0000F0; font-size:14px; background-color:#F2F4F7 }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: ZCL3R27_07</h2>
+<h3> Description: [CL3] Loop를 통해 Internal Table 내용 변경</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Report&nbsp;ZCL3R27_07<br />
+*&---------------------------------------------------------------------*<br />
+*&<br />
+*&---------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+REPORT zcl3r27_07.<br />
+<br />
+DATA : gt_vehicle TYPE TABLE OF ztcl3_27_18,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_vehicle&nbsp;TYPE&nbsp;ztcl3_27_18.<br />
+<br />
+CLEAR : gt_vehicle, gs_vehicle.<br />
+<br />
+gs_vehicle-bukrs = '1000'.<br />
+gs_vehicle-gjahr = 2023.<br />
+gs_vehicle-kind = 'A'.<br />
+gs_vehicle-biz_city = 'A1'.<br />
+gs_vehicle-seq = 1.<br />
+gs_vehicle-remark = 'Herry up'.<br />
+gs_vehicle-wrbtr = 1500000.<br />
+gs_vehicle-waers = 'KRW'.<br />
+gs_vehicle-rent_cnt = 27.<br />
+<br />
+APPEND gs_vehicle TO gt_vehicle.<br />
+CLEAR gs_vehicle.<br />
+<br />
+gs_vehicle-bukrs = '1000'.<br />
+gs_vehicle-gjahr = 2023.<br />
+gs_vehicle-kind = 'B'.<br />
+gs_vehicle-biz_city = 'A2'.<br />
+gs_vehicle-seq = 2.<br />
+gs_vehicle-remark = 'For transport'.<br />
+gs_vehicle-wrbtr = 765.<br />
+gs_vehicle-waers = 'USD'.<br />
+gs_vehicle-rent_cnt = 35.<br />
+<br />
+APPEND gs_vehicle TO gt_vehicle.<br />
+CLEAR gs_vehicle.<br />
+<br />
+gs_vehicle-bukrs = '1000'.<br />
+gs_vehicle-gjahr = 2024.<br />
+gs_vehicle-kind = 'C'.<br />
+gs_vehicle-biz_city = 'A3'.<br />
+gs_vehicle-seq = 3.<br />
+gs_vehicle-remark = 'Travel'.<br />
+gs_vehicle-wrbtr = 800.<br />
+gs_vehicle-waers = 'EUR'.<br />
+gs_vehicle-rent_cnt = 52.<br />
+<br />
+APPEND gs_vehicle TO gt_vehicle.<br />
+CLEAR gs_vehicle.<br />
+<br />
+<br />
+<br />
+LOOP AT gt_vehicle INTO gs_vehicle.<br />
+<br />
+&nbsp;&nbsp;gs_vehicle-extends&nbsp;=&nbsp;(&nbsp;gs_vehicle-rent_cnt&nbsp;/&nbsp;70&nbsp;)&nbsp;*&nbsp;100.<br />
+<br />
+&nbsp;&nbsp;MODIFY&nbsp;gt_vehicle&nbsp;FROM&nbsp;gs_vehicle&nbsp;INDEX&nbsp;sy-tabix&nbsp;TRANSPORTING&nbsp;extends.<br />
+<br />
+ENDLOOP.<br />
+<br />
+CLEAR gs_vehicle.<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.5.5 - E.G.Mellodew. 1998-2026. Sap Release 758</td>
+   </tr>
+</table>
+</body>
+</html>

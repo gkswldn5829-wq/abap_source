@@ -1,0 +1,180 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=ISO-8859-1" />
+<title>ZCL3R27_90</title>
+<style type="text/css">
+.code{ font-family:"Courier New", Courier, monospace; color:#000; font-size:14px; background-color:#F2F4F7 }
+  .codeComment {font-family:"Courier New", Courier, monospace; color:#0000F0; font-size:14px; background-color:#F2F4F7 }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: ZCL3R27_90</h2>
+<h3> Description: [FI] 매출세금계산서 발행</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Report&nbsp;ZCL3R27_90<br />
+*&---------------------------------------------------------------------*<br />
+*&<br />
+*&---------------------------------------------------------------------*<br />
+<br />
+   </div>
+   <div class="code">
+include <a href ="zcl3r27_90top.html">zcl3r27_90top</a>.    " Global Data<br />
+<br />
+include <a href ="zcl3r27_90s01.html">ZCL3R27_90s01</a>.  " Selection screen<br />
+include <a href ="zcl3r27_90c01.html">ZCL3R27_90c01</a>.  " Local class<br />
+include <a href ="zcl3r27_90o01.html">zcl3r27_90o01</a>.  " PBO-Modules<br />
+include <a href ="zcl3r27_90i01.html">zcl3r27_90i01</a>.  " PAI-Modules<br />
+include <a href ="zcl3r27_90f01.html">zcl3r27_90f01</a>.  " FORM-Routines<br />
+<br />
+   </div>
+   <div class="codeComment">
+*----------------------------------------------------------------------*<br />
+*INITIALIZATION.<br />
+*----------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+INITIALIZATION.<br />
+&nbsp;&nbsp;PERFORM&nbsp;Set_init_value.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*----------------------------------------------------------------------*<br />
+*AT&nbsp;SELECTION-SCREEN&nbsp;OUTPUT.<br />
+*----------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+AT SELECTION-SCREEN OUTPUT.<br />
+&nbsp;&nbsp;PERFORM&nbsp;screen_change.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*---------------------------------------------------<br />
+*AT&nbsp;SELECTION-SCREEN.<br />
+*---------------------------------------------------<br />
+   </div>
+   <div class="code">
+AT SELECTION-SCREEN.<br />
+&nbsp;&nbsp;PERFORM&nbsp;stop_datum.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*---------------------------------------------------<br />
+*START-OF-SELECTION.<br />
+*---------------------------------------------------<br />
+   </div>
+   <div class="code">
+START-OF-SELECTION.<br />
+&nbsp;&nbsp;PERFORM&nbsp;get_main_data.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;cl_demo_output=&gt;display(&nbsp;gt_result&nbsp;).<br />
+<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;CALL&nbsp;SCREEN&nbsp;100.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*GUI&nbsp;Texts<br />
+*----------------------------------------------------------<br />
+*&nbsp;TITLE100&nbsp;--&gt;&nbsp;[FI]&nbsp;세금계산서&nbsp;조회&nbsp;및&nbsp;발행<br />
+<br />
+*Text&nbsp;elements<br />
+*----------------------------------------------------------<br />
+*&nbsp;E01&nbsp;발행일은&nbsp;금일&nbsp;날짜만&nbsp;선택&nbsp;가능합니다.<br />
+*&nbsp;E10&nbsp;선택된&nbsp;행&nbsp;정보가&nbsp;없습니다.<br />
+*&nbsp;I01&nbsp;한번&nbsp;저장된&nbsp;정보는&nbsp;변경이&nbsp;어렵습니다.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;그래도&nbsp;저장하시겠습니까?<br />
+*&nbsp;R01&nbsp;세금계산서<br />
+*&nbsp;R02&nbsp;계산서<br />
+*&nbsp;R03&nbsp;필수입력<br />
+*&nbsp;R04&nbsp;세부사항<br />
+*&nbsp;R05&nbsp;합산발행<br />
+*&nbsp;R06&nbsp;건별발행<br />
+*&nbsp;S01&nbsp;조회된&nbsp;데이터가&nbsp;없습니다<br />
+*&nbsp;S02&nbsp;올바른&nbsp;행을&nbsp;선택해주세요<br />
+*&nbsp;S03&nbsp;성공적으로&nbsp;내용이&nbsp;변경&nbsp;되었습니다.<br />
+*&nbsp;S04&nbsp;세금계산서가&nbsp;정상적으로&nbsp;발행&nbsp;되었습니다.<br />
+*&nbsp;S05&nbsp;발행&nbsp;대상(확인&nbsp;완료된&nbsp;행)이&nbsp;없습니다.<br />
+*&nbsp;S06&nbsp;이미&nbsp;저장된&nbsp;데이터입니다.<br />
+*&nbsp;S07&nbsp;내용확인&nbsp;및&nbsp;변경을&nbsp;먼저&nbsp;진행해주세요<br />
+*&nbsp;S11&nbsp;사용자가&nbsp;동작을&nbsp;취소했습니다.<br />
+*&nbsp;T01&nbsp;발행정보<br />
+*&nbsp;T02&nbsp;회사코드<br />
+*&nbsp;T03&nbsp;추가&nbsp;옵션<br />
+<br />
+<br />
+*Selection&nbsp;texts<br />
+*----------------------------------------------------------<br />
+*&nbsp;PA_BUKRS&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+*&nbsp;PA_CHAR1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;발행구분&nbsp;(1:순발행,&nbsp;2:역발행)<br />
+*&nbsp;PA_IDAT&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+*&nbsp;RA_1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;세금계산서<br />
+*&nbsp;RA_2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;계산서<br />
+*&nbsp;RA_5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;합산발행<br />
+*&nbsp;SO_BUDAT&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+*&nbsp;SO_BUPLA&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+*&nbsp;SO_CHO5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;전표번호<br />
+*&nbsp;SO_CHO6&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;통화키<br />
+*&nbsp;SO_KUNNR&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+<br />
+<br />
+*Messages<br />
+*----------------------------------------------------------<br />
+*<br />
+*&nbsp;Message&nbsp;class:&nbsp;ZMCL327<br />
+*000&nbsp;&nbsp;&nbsp;&&nbsp;&&nbsp;&&nbsp;&<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.5.5 - E.G.Mellodew. 1998-2026. Sap Release 758</td>
+   </tr>
+</table>
+</body>
+</html>

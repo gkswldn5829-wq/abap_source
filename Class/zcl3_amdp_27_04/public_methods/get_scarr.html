@@ -1,0 +1,149 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=UTF-8" />
+<link href="http://cdn.jsdelivr.net/gh/joungkyun/font-d2coding/d2coding.css" rel="stylesheet" type="text/css">
+<link href="/path/d2coding.css" rel="stylesheet" type="text/css">
+<title>GET_SCARR</title>
+<style type="text/css">
+body {  font-family: D2Coding, 'D2 coding', monospace; }
+.code{ color:#bcbec4; font-size:14px; background-color:#1e1f22; padding-left: 10px }
+  .codeComment { color:#7a7e85; font-size:14px; background-color:#1e1f22; padding-left: 10px }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: GET_SCARR</h2>
+<h3> Description: </h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+**************************************************************************<br />
+*&nbsp;&nbsp;&nbsp;Method&nbsp;attributes.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*<br />
+**************************************************************************<br />
+   </div>
+   <div class="code">
+Instantiation: Public<br />
+   </div>
+   <div class="codeComment">
+**************************************************************************<br />
+<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;METHOD&nbsp;get_scarr&nbsp;BY&nbsp;DATABASE&nbsp;PROCEDURE&nbsp;FOR&nbsp;HDB&nbsp;LANGUAGE&nbsp;SQLSCRIPT<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;USING&nbsp;scarr.<br />
+   </div>
+   <div class="codeComment">
+*---Decalration&nbsp;of&nbsp;variable<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;DECLARE&nbsp;lv_index&nbsp;&nbsp;&nbsp;&nbsp;INTEGER&nbsp;:=&nbsp;0;<br />
+&nbsp;&nbsp;&nbsp;&nbsp;DECLARE&nbsp;CARRID&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;NVARCHAR(&nbsp;3&nbsp;)&nbsp;&nbsp;ARRAY;<br />
+&nbsp;&nbsp;&nbsp;&nbsp;DECLARE&nbsp;CARRNAME&nbsp;&nbsp;&nbsp;&nbsp;NVARCHAR(&nbsp;20&nbsp;)&nbsp;ARRAY;<br />
+&nbsp;&nbsp;&nbsp;&nbsp;DECLARE&nbsp;URL&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;NVARCHAR(&nbsp;30&nbsp;)&nbsp;ARRAY;<br />
+&nbsp;&nbsp;&nbsp;&nbsp;DECLARE&nbsp;DIVISION&nbsp;&nbsp;&nbsp;&nbsp;NVARCHAR(&nbsp;20&nbsp;)&nbsp;ARRAY;<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--Get&nbsp;data&nbsp;and&nbsp;append&nbsp;to&nbsp;cursor<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;DECLARE&nbsp;cursor&nbsp;lt_scarr&nbsp;for&nbsp;select&nbsp;carrid,carrname,url<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;from&nbsp;scarr<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;where&nbsp;mandt&nbsp;=&nbsp;session_context(&nbsp;'CLIENT'&nbsp;)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and&nbsp;carrid&nbsp;=&nbsp;:iv_carrid;<br />
+   </div>
+   <div class="codeComment">
+*--Loop&nbsp;at&nbsp;cursor<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;ls_scarr&nbsp;as&nbsp;lt_Scarr&nbsp;do<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lv_index&nbsp;:=&nbsp;lv_index&nbsp;+1;<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;carrid[&nbsp;lv_index&nbsp;]&nbsp;&nbsp;&nbsp;:=&nbsp;ls_scarr.CARRID;<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;carrname[&nbsp;lv_index&nbsp;]&nbsp;:=&nbsp;ls_scarr.carrname;<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;url[&nbsp;lv_index&nbsp;]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:=&nbsp;ls_scarr.url;<br />
+<br />
+   </div>
+   <div class="codeComment">
+*---Set&nbsp;division&nbsp;by&nbsp;airline<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;ls_scarr.carrid&nbsp;=&nbsp;'AA'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;then&nbsp;division[&nbsp;lv_index&nbsp;]&nbsp;:=&nbsp;'America';<br />
+&nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;if;<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;ls_scarr.carrid&nbsp;=&nbsp;'JL'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;then&nbsp;division[&nbsp;lv_index&nbsp;]&nbsp;:=&nbsp;'Asia';<br />
+&nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;if;<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;ls_scarr.carrid&nbsp;=&nbsp;'BA'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;then&nbsp;division[&nbsp;lv_index&nbsp;]&nbsp;:=&nbsp;'Europe';<br />
+&nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;if;<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;end&nbsp;for;<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--Set&nbsp;data&nbsp;to&nbsp;export&nbsp;ITAB<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;et_scarr&nbsp;=&nbsp;UNNEST&nbsp;(&nbsp;:carrid,&nbsp;:CARRNAME,&nbsp;:url,&nbsp;:division&nbsp;)<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AS&nbsp;(&nbsp;"CARRID","CARRNAME","URL","DIVISION"&nbsp;);<br />
+/*   et_scarr = select carrid, carrname, url<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;from&nbsp;scarr<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;where&nbsp;mandt&nbsp;=&nbsp;session_context('CLIENT')<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and&nbsp;carrid&nbsp;=&nbsp;:iv_carrid;&nbsp;*/<br />
+<br />
+<br />
+&nbsp;&nbsp;ENDMETHOD.<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.4.6 - E.G.Mellodew. 1998-2026. Sap Release 758</td>
+   </tr>
+</table>
+</body>
+</html>

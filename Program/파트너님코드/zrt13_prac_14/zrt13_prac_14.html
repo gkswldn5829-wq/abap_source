@@ -1,0 +1,116 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=UTF-8" />
+<link href="http://cdn.jsdelivr.net/gh/joungkyun/font-d2coding/d2coding.css" rel="stylesheet" type="text/css">
+<link href="/path/d2coding.css" rel="stylesheet" type="text/css">
+<title>ZRT13_PRAC_14</title>
+<style type="text/css">
+body {  font-family: D2Coding, 'D2 coding', monospace; }
+.code{ color:#bcbec4; font-size:14px; background-color:#1e1f22; padding-left: 10px }
+  .codeComment { color:#7a7e85; font-size:14px; background-color:#1e1f22; padding-left: 10px }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: ZRT13_PRAC_14</h2>
+<h3> Description: [T13] Exam Test</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Report&nbsp;ZRT13_PRAC_14<br />
+*&---------------------------------------------------------------------*<br />
+*&<br />
+*&---------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+REPORT ZRT13_PRAC_14.<br />
+<br />
+SELECTION-SCREEN BEGIN OF BLOCK pal1 WITH FRAME TITLE TEXT-t01. " Condition Section Block / Text Symbols : Condition<br />
+&nbsp;&nbsp;PARAMETERS&nbsp;:&nbsp;pa_comcd&nbsp;TYPE&nbsp;t001-bukrs&nbsp;DEFAULT&nbsp;'1000',&nbsp;"&nbsp;Company&nbsp;Code의&nbsp;Type&nbsp;t001테이블의&nbsp;bukrs&nbsp;필드&nbsp;참조&nbsp;및&nbsp;초기값&nbsp;'1000'&nbsp;설정.&nbsp;Char&nbsp;타입<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pa_fisc&nbsp;&nbsp;TYPE&nbsp;bkpf-gjahr&nbsp;DEFAULT&nbsp;2025.&nbsp;"&nbsp;Fiscal&nbsp;Year의&nbsp;Type&nbsp;bkpf테이블의&nbsp;gjahr&nbsp;필드&nbsp;참조&nbsp;및&nbsp;초기값&nbsp;'2025'&nbsp;설정.&nbsp;Numc&nbsp;타입<br />
+SELECTION-SCREEN END OF BLOCK pal1.<br />
+<br />
+DATA : BEGIN OF gs_exam1, " Work Area 생성. 조회할 테이블의 필드 타입 참조하여 생성<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bukrs&nbsp;TYPE&nbsp;bkpf-bukrs,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;belnr&nbsp;TYPE&nbsp;bkpf-belnr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gjahr&nbsp;TYPE&nbsp;bkpf-gjahr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;buzei&nbsp;TYPE&nbsp;bseg-buzei,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bktxt&nbsp;TYPE&nbsp;bkpf-bktxt,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;koart&nbsp;TYPE&nbsp;bseg-koart,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;kostl&nbsp;TYPE&nbsp;bseg-kostl,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ktext&nbsp;TYPE&nbsp;cskt-ktext,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hkont&nbsp;TYPE&nbsp;bseg-hkont,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sgtxt&nbsp;TYPE&nbsp;bseg-sgtxt,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;shkzg&nbsp;TYPE&nbsp;bseg-shkzg,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dmbtr&nbsp;TYPE&nbsp;bseg-dmbtr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;waers&nbsp;TYPE&nbsp;bkpf-waers,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;OF&nbsp;gs_exam1,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_exam1&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_exam1.&nbsp;"&nbsp;gs_exam1&nbsp;Workarea의&nbsp;구조를&nbsp;가진&nbsp;Internal&nbsp;table&nbsp;생성<br />
+<br />
+CLEAR : gs_exam1, gt_exam1.<br />
+<br />
+SELECT a~bukrs a~belnr a~gjahr buzei bktxt koart b~kostl " 중복 필드 테이블 Alias 명시<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ktext&nbsp;hkont&nbsp;sgtxt&nbsp;shkzg&nbsp;dmbtr&nbsp;waers<br />
+&nbsp;&nbsp;FROM&nbsp;bkpf&nbsp;AS&nbsp;a<br />
+&nbsp;&nbsp;JOIN&nbsp;bseg&nbsp;AS&nbsp;b<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ON&nbsp;a~bukrs&nbsp;=&nbsp;b~bukrs&nbsp;"&nbsp;bkpf&nbsp;테이블과&nbsp;bseg&nbsp;테이블&nbsp;INNER&nbsp;JOIN&nbsp;/&nbsp;Join&nbsp;컬럼&nbsp;bukr,&nbsp;belnr,&nbsp;gjahr<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;a~belnr&nbsp;=&nbsp;b~belnr<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;a~gjahr&nbsp;=&nbsp;b~gjahr<br />
+&nbsp;&nbsp;JOIN&nbsp;cskt&nbsp;AS&nbsp;c&nbsp;"&nbsp;코스트&nbsp;센터&nbsp;JOIN&nbsp;테이블&nbsp;cskt&nbsp;/&nbsp;Join&nbsp;컬럼&nbsp;kostl<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ON&nbsp;b~kostl&nbsp;=&nbsp;c~kostl<br />
+&nbsp;&nbsp;INTO&nbsp;TABLE&nbsp;gt_exam1&nbsp;"&nbsp;Internal&nbsp;Table&nbsp;필드&nbsp;구조&nbsp;및&nbsp;Select&nbsp;쿼리&nbsp;필드를&nbsp;동일하게&nbsp;호출하여&nbsp;target&nbsp;table에&nbsp;바로&nbsp;삽입.&nbsp;성능을&nbsp;위해&nbsp;coressponding&nbsp;사용&nbsp;X<br />
+&nbsp;&nbsp;"INTO&nbsp;CORRESPONDING&nbsp;FIELDS&nbsp;OF&nbsp;TABLE&nbsp;gt_exam1<br />
+&nbsp;&nbsp;WHERE&nbsp;a~bukrs&nbsp;=&nbsp;pa_comcd&nbsp;"&nbsp;Select&nbsp;Screen에서&nbsp;입력받은&nbsp;Company&nbsp;code&nbsp;값&nbsp;적용<br />
+&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;a~gjahr&nbsp;=&nbsp;pa_fisc.&nbsp;"&nbsp;Selct&nbsp;Screen에서&nbsp;입력받은&nbsp;연도&nbsp;적용<br />
+cl_demo_output=&gt;display( gt_exam1 ).<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.4.6 - E.G.Mellodew. 1998-2026. Sap Release 758</td>
+   </tr>
+</table>
+</body>
+</html>

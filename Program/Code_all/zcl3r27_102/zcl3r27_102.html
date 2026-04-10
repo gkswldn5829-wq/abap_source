@@ -1,0 +1,159 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=ISO-8859-1" />
+<title>ZCL3R27_102</title>
+<style type="text/css">
+.code{ font-family:"Courier New", Courier, monospace; color:#000; font-size:14px; background-color:#F2F4F7 }
+  .codeComment {font-family:"Courier New", Courier, monospace; color:#0000F0; font-size:14px; background-color:#F2F4F7 }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: ZCL3R27_102</h2>
+<h3> Description: [CL3] Dynamic Program</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Report&nbsp;ZCL3R27_102<br />
+*&---------------------------------------------------------------------*<br />
+*&<br />
+*&---------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+REPORT zcl3r27_102.<br />
+<br />
+TABLES : spfli.<br />
+<br />
+DATA : gv_table(30).<br />
+<br />
+PARAMETERS : pa_carr TYPE spfli-carrid.<br />
+<br />
+PARAMETERS : pa_ra1 RADIOBUTTON GROUP ra1,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pa_ra2&nbsp;RADIOBUTTON&nbsp;GROUP&nbsp;ra1.<br />
+<br />
+SELECT-OPTIONS : so_carr FOR spfli-carrid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;so_conn&nbsp;FOR&nbsp;spfli-connid.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*----------------------------------------------------------------------*<br />
+*START-OF-SELECTION.<br />
+*----------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+START-OF-SELECTION.<br />
+<br />
+&nbsp;&nbsp;CASE&nbsp;'X'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;pa_ra1.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_table&nbsp;=&nbsp;'ZCL3R27_86'.<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUBMIT&nbsp;zcl3r27_86&nbsp;VIA&nbsp;SELECTION-SCREEN&nbsp;AND&nbsp;RETURN.<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;pa_ra2.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_table&nbsp;=&nbsp;'ZCL3R27_93'.<br />
+   </div>
+   <div class="codeComment">
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUBMIT&nbsp;zcl3r27_93&nbsp;VIA&nbsp;SELECTION-SCREEN&nbsp;AND&nbsp;RETURN.<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;ENDCASE.<br />
+<br />
+&nbsp;&nbsp;SUBMIT&nbsp;(gv_table)&nbsp;AND&nbsp;RETURN.<br />
+<br />
+<br />
+   </div>
+   <div class="codeComment">
+*SUBMIT&nbsp;:&nbsp;zcl3r27_93<br />
+*WITH&nbsp;pa_air&nbsp;&nbsp;=&nbsp;pa_carr<br />
+*WITH&nbsp;pa_rb1&nbsp;&nbsp;=&nbsp;pa_ra1<br />
+*WITH&nbsp;pa_rb2&nbsp;&nbsp;=&nbsp;pa_ra2<br />
+*WITH&nbsp;so_carr&nbsp;IN&nbsp;so_carr<br />
+*WITH&nbsp;so_conn&nbsp;IN&nbsp;so_conn.<br />
+*<br />
+*SUBMIT&nbsp;:&nbsp;zcl3r27_93<br />
+*WITH&nbsp;pa_air&nbsp;&nbsp;=&nbsp;pa_carr<br />
+*WITH&nbsp;pa_rb1&nbsp;&nbsp;=&nbsp;pa_ra1<br />
+*WITH&nbsp;pa_rb2&nbsp;&nbsp;=&nbsp;pa_ra2<br />
+*WITH&nbsp;so_carr&nbsp;IN&nbsp;so_carr<br />
+*WITH&nbsp;so_conn&nbsp;IN&nbsp;so_conn<br />
+*AND&nbsp;RETURN.&nbsp;"AND&nbsp;RETURN&nbsp;&lt;-&nbsp;제일&nbsp;많이&nbsp;쓰이는&nbsp;실무&nbsp;방식<br />
+<br />
+<br />
+*&nbsp;&nbsp;SUBMIT&nbsp;:&nbsp;zcl3r27_93<br />
+*&nbsp;&nbsp;WITH&nbsp;pa_air&nbsp;&nbsp;=&nbsp;pa_carr<br />
+*&nbsp;&nbsp;WITH&nbsp;pa_rb1&nbsp;&nbsp;=&nbsp;pa_ra1<br />
+*&nbsp;&nbsp;WITH&nbsp;pa_rb2&nbsp;&nbsp;=&nbsp;pa_ra2<br />
+*&nbsp;&nbsp;WITH&nbsp;so_carr&nbsp;IN&nbsp;so_carr<br />
+*&nbsp;&nbsp;WITH&nbsp;so_conn&nbsp;IN&nbsp;so_conn<br />
+*&nbsp;&nbsp;VIA&nbsp;SELECTION-SCREEN<br />
+*&nbsp;&nbsp;AND&nbsp;RETURN.&nbsp;"&nbsp;93번&nbsp;프로그램의&nbsp;1,000번&nbsp;스크린으로&nbsp;분개<br />
+<br />
+<br />
+*SUBMIT&nbsp;:&nbsp;zcl3r27_93<br />
+*WITH&nbsp;pa_air&nbsp;&nbsp;=&nbsp;pa_carr<br />
+*WITH&nbsp;pa_rb1&nbsp;&nbsp;=&nbsp;pa_ra1<br />
+*WITH&nbsp;pa_rb2&nbsp;&nbsp;=&nbsp;pa_ra2<br />
+*WITH&nbsp;so_carr&nbsp;IN&nbsp;so_carr<br />
+*WITH&nbsp;so_conn&nbsp;IN&nbsp;so_conn<br />
+*VIA&nbsp;SELECTION-SCREEN&nbsp;WITH&nbsp;SELECTION-TABLE&nbsp;"셀렉션&nbsp;테이블&nbsp;이용방식<br />
+*AND&nbsp;RETURN.<br />
+<br />
+<br />
+*Selection&nbsp;texts<br />
+*----------------------------------------------------------<br />
+*&nbsp;PA_CARR&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+*&nbsp;SO_CARR&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+*&nbsp;SO_CONN&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.5.5 - E.G.Mellodew. 1998-2026. Sap Release 758</td>
+   </tr>
+</table>
+</body>
+</html>

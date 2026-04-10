@@ -1,0 +1,349 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=ISO-8859-1" />
+<title>ZCL3R27_39</title>
+<style type="text/css">
+.code{ font-family:"Courier New", Courier, monospace; color:#000; font-size:14px; background-color:#F2F4F7 }
+  .codeComment {font-family:"Courier New", Courier, monospace; color:#0000F0; font-size:14px; background-color:#F2F4F7 }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: ZCL3R27_39</h2>
+<h3> Description: [CL3] 25-12-15 am 실습/복습 bkpf 테이블</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Report&nbsp;ZCL3R27_39<br />
+*&---------------------------------------------------------------------*<br />
+*&<br />
+*&---------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+REPORT zcl3r27_39 MESSAGE-ID zmcl327 LINE-SIZE 350.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*----------------------------------------------------------------------*<br />
+*tables<br />
+*----------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+TABLES : bkpf.<br />
+   </div>
+   <div class="codeComment">
+*----------------------------------------------------------------------*<br />
+*Internal&nbsp;table&nbsp;and&nbsp;Workarea<br />
+*----------------------------------------------------------------------*<br />
+<br />
+   </div>
+   <div class="code">
+DATA : BEGIN OF gs_bkpf, "bkpf 필드 원하는 것들 가져옴<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;icon&nbsp;&nbsp;TYPE&nbsp;icon-id,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bukrs&nbsp;TYPE&nbsp;bkpf-bukrs,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;belnr&nbsp;TYPE&nbsp;bkpf-belnr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gjahr&nbsp;TYPE&nbsp;bkpf-gjahr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;blart&nbsp;TYPE&nbsp;bkpf-blart,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ltext&nbsp;TYPE&nbsp;t003t-ltext,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;budat&nbsp;TYPE&nbsp;bkpf-budat,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bktxt&nbsp;TYPE&nbsp;bkpf-bktxt,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;monat&nbsp;TYPE&nbsp;bkpf-monat,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;OF&nbsp;gs_bkpf,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_bkpf&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_bkpf.&nbsp;"ITAB과&nbsp;Work&nbsp;area&nbsp;생성<br />
+<br />
+DATA : gt_t003t TYPE TABLE OF t003t, "Text table read로 읽어와야 하니까 ITAB +Work 생성<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_t003t&nbsp;TYPE&nbsp;t003t,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_cnt&nbsp;&nbsp;&nbsp;TYPE&nbsp;&nbsp;i,&nbsp;"결과&nbsp;수&nbsp;받아낼&nbsp;변수<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_tabix&nbsp;TYPE&nbsp;sy-tabix.&nbsp;"read&nbsp;table에&nbsp;index로&nbsp;줄&nbsp;sy-tabix<br />
+<br />
+   </div>
+   <div class="codeComment">
+*----------------------------------------------------------------------*<br />
+*Selection&nbsp;screen<br />
+*----------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+SELECTION-SCREEN BEGIN OF BLOCK bt1 WITH FRAME TITLE TEXT-t01.<br />
+<br />
+&nbsp;&nbsp;PARAMETERS&nbsp;:&nbsp;pa_bukrs&nbsp;TYPE&nbsp;bkpf-bukrs&nbsp;MODIF&nbsp;ID&nbsp;m1,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pa_gjahr&nbsp;TYPE&nbsp;bkpf-gjahr&nbsp;.<br />
+<br />
+&nbsp;&nbsp;SELECT-OPTIONS&nbsp;:&nbsp;so_belnr&nbsp;FOR&nbsp;bkpf-belnr&nbsp;MODIF&nbsp;ID&nbsp;m2,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;so_blart&nbsp;FOR&nbsp;bkpf-blart&nbsp;MODIF&nbsp;ID&nbsp;m3.<br />
+<br />
+&nbsp;&nbsp;PARAMETERS&nbsp;:&nbsp;pa_belnr&nbsp;RADIOBUTTON&nbsp;GROUP&nbsp;grp1&nbsp;USER-COMMAND&nbsp;u1,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pa_blart&nbsp;RADIOBUTTON&nbsp;GROUP&nbsp;grp1.<br />
+<br />
+&nbsp;&nbsp;SELECTION-SCREEN&nbsp;ULINE.<br />
+<br />
+&nbsp;&nbsp;PARAMETERS:&nbsp;pa_pop&nbsp;RADIOBUTTON&nbsp;GROUP&nbsp;grp2,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pa_wrt&nbsp;RADIOBUTTON&nbsp;GROUP&nbsp;grp2.<br />
+<br />
+SELECTION-SCREEN END OF BLOCK bt1.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*----------------------------------------------------------------------*<br />
+*INITIALIZATION<br />
+*----------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+INITIALIZATION.<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;parameters&nbsp;add&nbsp;data<br />
+<br />
+*&nbsp;&nbsp;pa_bukrs&nbsp;=&nbsp;'1000'.<br />
+*&nbsp;&nbsp;pa_gjahr&nbsp;=&nbsp;2025.<br />
+<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;pa_bukrs&nbsp;=&nbsp;'0001'.<br />
+&nbsp;&nbsp;pa_gjahr&nbsp;=&nbsp;2010.<br />
+&nbsp;&nbsp;pa_belnr&nbsp;=&nbsp;'X'.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;selection&nbsp;options&nbsp;add&nbsp;data<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;so_blart-sign&nbsp;=&nbsp;'I'.<br />
+&nbsp;&nbsp;so_blart-option&nbsp;=&nbsp;'BT'.<br />
+&nbsp;&nbsp;so_blart-low&nbsp;=&nbsp;'MD'.<br />
+&nbsp;&nbsp;so_blart-high&nbsp;=&nbsp;'SB'.<br />
+&nbsp;&nbsp;APPEND&nbsp;so_blart.<br />
+<br />
+&nbsp;&nbsp;so_blart-sign&nbsp;=&nbsp;'I'.<br />
+&nbsp;&nbsp;so_blart-option&nbsp;=&nbsp;'EQ'.<br />
+&nbsp;&nbsp;so_blart-low&nbsp;=&nbsp;'M1'.<br />
+&nbsp;&nbsp;APPEND&nbsp;so_blart.<br />
+<br />
+&nbsp;&nbsp;so_blart-sign&nbsp;=&nbsp;'I'.<br />
+&nbsp;&nbsp;so_blart-option&nbsp;=&nbsp;'EQ'.<br />
+&nbsp;&nbsp;so_blart-low&nbsp;=&nbsp;'M3'.<br />
+&nbsp;&nbsp;APPEND&nbsp;so_blart.<br />
+<br />
+&nbsp;&nbsp;so_blart-sign&nbsp;=&nbsp;'I'.<br />
+&nbsp;&nbsp;so_blart-option&nbsp;=&nbsp;'EQ'.<br />
+&nbsp;&nbsp;so_blart-low&nbsp;=&nbsp;'M7'.<br />
+&nbsp;&nbsp;APPEND&nbsp;so_blart.<br />
+<br />
+&nbsp;&nbsp;so_blart-sign&nbsp;=&nbsp;'E'.<br />
+&nbsp;&nbsp;so_blart-option&nbsp;=&nbsp;'EQ'.<br />
+&nbsp;&nbsp;so_blart-low&nbsp;=&nbsp;'PR'.<br />
+&nbsp;&nbsp;APPEND&nbsp;so_blart.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*----------------------------------------------------------------------*<br />
+*at&nbsp;selection&nbsp;screen&nbsp;output<br />
+*----------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+AT SELECTION-SCREEN OUTPUT.<br />
+&nbsp;&nbsp;LOOP&nbsp;AT&nbsp;SCREEN.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;IF&nbsp;screen-name&nbsp;eq&nbsp;'PA_BUKRS'&nbsp;.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;screen-active&nbsp;=&nbsp;0.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ENDIF.<br />
+   </div>
+   <div class="codeComment">
+*<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;IF&nbsp;screen-group1&nbsp;EQ&nbsp;'M1'.<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;screen-active&nbsp;=&nbsp;0.<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;ENDIF.<br />
+<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;CASE&nbsp;'X'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;pa_belnr&nbsp;.&nbsp;"belnr&nbsp;hide&nbsp;만약&nbsp;윗&nbsp;라디오&nbsp;버튼이&nbsp;눌리면<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CASE&nbsp;screen-group1.&nbsp;"근데&nbsp;그게&nbsp;그룹1에&nbsp;해당한다면<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;'M2'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;screen-active&nbsp;=&nbsp;0.&nbsp;"m2는&nbsp;숨기고<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;'M3'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;screen-active&nbsp;=&nbsp;1.&nbsp;"m3는&nbsp;보이고<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ENDCASE.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;pa_blart.&nbsp;"&nbsp;blart&nbsp;hide&nbsp;아래&nbsp;라디오&nbsp;버튼&nbsp;눌리면<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CASE&nbsp;screen-group1.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;'M2'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;screen-active&nbsp;=&nbsp;1.&nbsp;"m2는&nbsp;보이고<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;'M3'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;screen-active&nbsp;=&nbsp;0.&nbsp;"m3는&nbsp;숨기고<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ENDCASE.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ENDCASE.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;MODIFY&nbsp;SCREEN.<br />
+&nbsp;&nbsp;ENDLOOP.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*----------------------------------------------------------------------*<br />
+*start&nbsp;of&nbsp;selection<br />
+*----------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+START-OF-SELECTION.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;add&nbsp;data<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;SELECT&nbsp;"&nbsp;bkpf&nbsp;필드에&nbsp;데이터&nbsp;채우고<br />
+&nbsp;&nbsp;&nbsp;&nbsp;bukrs<br />
+&nbsp;&nbsp;&nbsp;&nbsp;belnr<br />
+&nbsp;&nbsp;&nbsp;&nbsp;gjahr<br />
+&nbsp;&nbsp;&nbsp;&nbsp;blart<br />
+&nbsp;&nbsp;&nbsp;&nbsp;budat<br />
+&nbsp;&nbsp;&nbsp;&nbsp;bktxt<br />
+&nbsp;&nbsp;&nbsp;&nbsp;monat<br />
+&nbsp;&nbsp;FROM&nbsp;bkpf<br />
+&nbsp;&nbsp;INTO&nbsp;CORRESPONDING&nbsp;FIELDS&nbsp;OF&nbsp;TABLE&nbsp;gt_bkpf<br />
+&nbsp;&nbsp;WHERE&nbsp;bukrs&nbsp;EQ&nbsp;pa_bukrs&nbsp;"파라미터&nbsp;값&nbsp;조건&nbsp;줌<br />
+&nbsp;&nbsp;AND&nbsp;gjahr&nbsp;EQ&nbsp;pa_gjahr&nbsp;"파라미터&nbsp;값&nbsp;조건&nbsp;줌<br />
+&nbsp;&nbsp;AND&nbsp;belnr&nbsp;IN&nbsp;so_belnr.&nbsp;"셀렉트옵션&nbsp;필드를&nbsp;조건으로&nbsp;줌<br />
+<br />
+&nbsp;&nbsp;IF&nbsp;gt_bkpf&nbsp;IS&nbsp;INITIAL.&nbsp;"만약&nbsp;bkpf&nbsp;에&nbsp;데이터가&nbsp;들어오지&nbsp;않는다면&nbsp;즉&nbsp;=&nbsp;where&nbsp;조건에&nbsp;성립하지&nbsp;않는다면<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;MESSAGE&nbsp;s003&nbsp;DISPLAY&nbsp;LIKE&nbsp;'E'.&nbsp;"Messsage&nbsp;내꺼<br />
+&nbsp;&nbsp;&nbsp;&nbsp;STOP.<br />
+<br />
+&nbsp;&nbsp;ENDIF.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--text&nbsp;table&nbsp;add&nbsp;data<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;SELECT<br />
+&nbsp;&nbsp;&nbsp;&nbsp;blart<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ltext<br />
+&nbsp;&nbsp;FROM&nbsp;t003t<br />
+&nbsp;&nbsp;INTO&nbsp;CORRESPONDING&nbsp;FIELDS&nbsp;OF&nbsp;TABLE&nbsp;&nbsp;gt_t003t&nbsp;"텍스트&nbsp;필드에&nbsp;데이터&nbsp;추가<br />
+&nbsp;&nbsp;WHERE&nbsp;spras&nbsp;EQ&nbsp;sy-langu<br />
+&nbsp;&nbsp;AND&nbsp;blart&nbsp;IN&nbsp;so_blart.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--read&nbsp;table<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;LOOP&nbsp;AT&nbsp;gt_bkpf&nbsp;INTO&nbsp;gs_bkpf.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;gv_tabix&nbsp;=&nbsp;sy-tabix.&nbsp;"Read&nbsp;table&nbsp;때문에&nbsp;tabix값&nbsp;텍스트필드에&nbsp;딸려가는&nbsp;것&nbsp;방지하고자&nbsp;bkpf의&nbsp;gt_tabix값&nbsp;저장<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;READ&nbsp;TABLE&nbsp;:&nbsp;gt_t003t&nbsp;INTO&nbsp;gs_t003t&nbsp;WITH&nbsp;KEY&nbsp;blart&nbsp;=&nbsp;gs_bkpf-blart.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;IF&nbsp;sy-subrc&nbsp;EQ&nbsp;0.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_bkpf-ltext&nbsp;=&nbsp;gs_t003t-ltext.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ENDIF.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;MODIFY&nbsp;gt_bkpf&nbsp;FROM&nbsp;gs_bkpf&nbsp;INDEX&nbsp;gv_tabix&nbsp;TRANSPORTING&nbsp;ltext.&nbsp;"조건에&nbsp;해당한다면&nbsp;값&nbsp;적용<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;CASE&nbsp;gs_bkpf-monat.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;07.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_bkpf-icon&nbsp;=&nbsp;ICON_MESSAGE_INFORMATION.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MODIFY&nbsp;gt_bkpf&nbsp;FROM&nbsp;gs_bkpf&nbsp;INDEX&nbsp;gv_tabix&nbsp;TRANSPORTING&nbsp;icon.&nbsp;"조건에&nbsp;해당한다면&nbsp;값&nbsp;적용<br />
+&nbsp;&nbsp;&nbsp;&nbsp;ENDCASE.<br />
+<br />
+&nbsp;&nbsp;ENDLOOP.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--print&nbsp;result<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;CASE&nbsp;'X'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;pa_pop.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cl_demo_output=&gt;display(&nbsp;gt_bkpf&nbsp;).<br />
+&nbsp;&nbsp;&nbsp;&nbsp;WHEN&nbsp;pa_wrt.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LOOP&nbsp;AT&nbsp;gt_bkpf&nbsp;INTO&nbsp;gs_bkpf.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WRITE&nbsp;:&nbsp;/<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_bkpf-icon,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_bkpf-bukrs,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_bkpf-belnr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_bkpf-gjahr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_bkpf-blart,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_bkpf-ltext,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_bkpf-budat,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_bkpf-bktxt.<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ENDLOOP.<br />
+&nbsp;&nbsp;ENDCASE.<br />
+<br />
+&nbsp;&nbsp;gv_cnt&nbsp;=&nbsp;lines(&nbsp;gt_bkpf&nbsp;).<br />
+&nbsp;&nbsp;MESSAGE&nbsp;s001&nbsp;WITH&nbsp;gv_cnt.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*Text&nbsp;elements<br />
+*----------------------------------------------------------<br />
+*&nbsp;T01&nbsp;Condition<br />
+<br />
+<br />
+*Selection&nbsp;texts<br />
+*----------------------------------------------------------<br />
+*&nbsp;PA_BELNR&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;전표번호숨김<br />
+*&nbsp;PA_BLART&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;전표유형숨김<br />
+*&nbsp;PA_BUKRS&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+*&nbsp;PA_GJAHR&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+*&nbsp;PA_POP&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Popup&nbsp;display<br />
+*&nbsp;PA_WRT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print&nbsp;Display<br />
+*&nbsp;SO_BELNR&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+*&nbsp;SO_BLART&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.<br />
+<br />
+<br />
+*Messages<br />
+*----------------------------------------------------------<br />
+*<br />
+*&nbsp;Message&nbsp;class:&nbsp;ZMCL327<br />
+*001&nbsp;&nbsp;&nbsp;&&nbsp;rows&nbsp;data&nbsp;founded<br />
+*003&nbsp;&nbsp;&nbsp;Please&nbsp;enter&nbsp;a&nbsp;valid&nbsp;value<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.5.5 - E.G.Mellodew. 1998-2026. Sap Release 758</td>
+   </tr>
+</table>
+</body>
+</html>

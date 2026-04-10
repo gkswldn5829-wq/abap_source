@@ -1,0 +1,49 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<html>
+<head>
+<title>ZCL3R27_99</title>
+</head>
+<body bgcolor="#FFFFE0">
+<font size="3" face = "Arial" color="#000000"><b>Code listing for: ZCL3R27_99</b></font>
+<br>
+<font size="3" face = "Arial" color="#000000"><b>Description:  [CL3] pro</b></font>
+<hr>
+<pre width="100">
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Report ZCL3R27_99</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*&</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+
+include <a href ="zcl3r27_99top.html">zcl3r27_99top</a>.    " Global Data
+
+<font color ="#0000FF">*INCLUDE ZCL3R27_99s01                           .  " Selection screen</font>
+include <a href ="zcl3r27_99c01.html">ZCL3R27_99c01</a>.  " Local class
+include <a href ="zcl3r27_99o01.html">zcl3r27_99o01</a>.  " PBO-Modules
+include <a href ="zcl3r27_99i01.html">zcl3r27_99i01</a>.  " PAI-Modules
+include <a href ="zcl3r27_99f01.html">zcl3r27_99f01</a>.  " FORM-Routines
+
+<font color ="#0000FF">*---------------------------------------------------</font>
+"Start of selection
+<font color ="#0000FF">*---------------------------------------------------</font>
+START-OF-SELECTION.
+  PERFORM get_main_data.
+
+  CALL SCREEN 100.
+
+<font color ="#0000FF">*GUI Texts</font>
+<font color ="#0000FF">*----------------------------------------------------------</font>
+<font color ="#0000FF">* TITLE100 --&gt; TITLE100</font>
+
+
+<font color ="#0000FF">*Messages</font>
+<font color ="#0000FF">*----------------------------------------------------------</font>
+<font color ="#0000FF">*</font>
+<font color ="#0000FF">* Message class: ZMCL327</font>
+<font color ="#0000FF">*004   Sucess for data save</font>
+</pre>
+<hr>
+<font size="2" face = "Sans Serif">Extracted by Direct Download Enterprise version 1.3.1 - E.G.Mellodew. 1998-2005 UK. Sap Release 758
+</font>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=UTF-8" />
+<link href="http://cdn.jsdelivr.net/gh/joungkyun/font-d2coding/d2coding.css" rel="stylesheet" type="text/css">
+<link href="/path/d2coding.css" rel="stylesheet" type="text/css">
+<title>ZRT13_PRAC_08</title>
+<style type="text/css">
+body {  font-family: D2Coding, 'D2 coding', monospace; }
+.code{ color:#bcbec4; font-size:14px; background-color:#1e1f22; padding-left: 10px }
+  .codeComment { color:#7a7e85; font-size:14px; background-color:#1e1f22; padding-left: 10px }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: ZRT13_PRAC_08</h2>
+<h3> Description: [T13] Binary Search Practice - 2025.11.29</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Report&nbsp;ZRT13_PRAC_08<br />
+*&---------------------------------------------------------------------*<br />
+*&<br />
+*&---------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+REPORT zrt13_prac_08.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**********************************************************************<br />
+*&nbsp;Internal&nbsp;Table&nbsp;&&nbsp;Work&nbsp;Area<br />
+**********************************************************************<br />
+*--&nbsp;Inflight&nbsp;Meal<br />
+   </div>
+   <div class="code">
+DATA : BEGIN OF gs_smeal,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;carrid&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;s_carr_id,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mealnumber&nbsp;TYPE&nbsp;s_mealnum,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;text&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;s_mealtext,&nbsp;&nbsp;"Text&nbsp;table&nbsp;Text<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mealtype&nbsp;&nbsp;&nbsp;TYPE&nbsp;s_mealtype,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ddtext&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;val_text,&nbsp;&nbsp;&nbsp;&nbsp;"Fixed&nbsp;Value<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;OF&nbsp;gs_smeal,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_smeal&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_smeal,<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;Inflight&nbsp;meal/Description<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BEGIN&nbsp;OF&nbsp;gs_smealt,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;carrid&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;s_carr_id,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mealnumber&nbsp;TYPE&nbsp;s_mealnum,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;text&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;s_mealtext,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;OF&nbsp;gs_smealt,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_smealt&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_smealt,<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;Values&nbsp;for&nbsp;Domains<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BEGIN&nbsp;OF&nbsp;gs_dd07v,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;domvalue_l&nbsp;TYPE&nbsp;domvalue_l,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ddtext&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;val_text,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;OF&nbsp;gs_dd07v,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_dd07v&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_dd07v,<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;LOOP&nbsp;Counter<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_tabix&nbsp;TYPE&nbsp;sy-tabix.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**********************************************************************<br />
+*&nbsp;Get&nbsp;Data<br />
+**********************************************************************<br />
+*--&nbsp;Inflight&nbsp;Meal<br />
+   </div>
+   <div class="code">
+SELECT carrid mealnumber mealtype<br />
+&nbsp;&nbsp;INTO&nbsp;CORRESPONDING&nbsp;FIELDS&nbsp;OF&nbsp;TABLE&nbsp;gt_smeal<br />
+&nbsp;&nbsp;FROM&nbsp;smeal.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;Inflight&nbsp;meal/Description<br />
+   </div>
+   <div class="code">
+SELECT carrid mealnumber text<br />
+&nbsp;&nbsp;INTO&nbsp;CORRESPONDING&nbsp;FIELDS&nbsp;OF&nbsp;TABLE&nbsp;gt_smealt<br />
+&nbsp;&nbsp;FROM&nbsp;smealt<br />
+&nbsp;&nbsp;WHERE&nbsp;sprache&nbsp;=&nbsp;'3'.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;Get&nbsp;Domain&nbsp;Value<br />
+   </div>
+   <div class="code">
+SELECT domvalue_l ddtext<br />
+&nbsp;&nbsp;INTO&nbsp;CORRESPONDING&nbsp;FIELDS&nbsp;OF&nbsp;TABLE&nbsp;gt_dd07v<br />
+&nbsp;&nbsp;FROM&nbsp;dd07v<br />
+&nbsp;&nbsp;WHERE&nbsp;domname&nbsp;=&nbsp;'S_MEALTYPE'.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**********************************************************************<br />
+*&nbsp;Set&nbsp;Data<br />
+**********************************************************************<br />
+*--&nbsp;Set&nbsp;Text&nbsp;Data<br />
+   </div>
+   <div class="code">
+SORT gt_smealt BY carrid mealnumber.<br />
+DELETE ADJACENT DUPLICATES FROM gt_smealt COMPARING carrid mealnumber.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;Set&nbsp;Fixed&nbsp;Value<br />
+   </div>
+   <div class="code">
+SORT gt_dd07v BY domvalue_l.<br />
+DELETE ADJACENT DUPLICATES FROM gt_dd07v COMPARING domvalue_l.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;Set&nbsp;Code&nbsp;Data<br />
+   </div>
+   <div class="code">
+CLEAR gs_smeal.<br />
+LOOP AT gt_smeal INTO gs_smeal.<br />
+<br />
+&nbsp;&nbsp;CLEAR&nbsp;:&nbsp;gv_tabix,&nbsp;gs_smealt,&nbsp;gs_dd07v.<br />
+&nbsp;&nbsp;gv_tabix&nbsp;=&nbsp;sy-tabix.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;Read&nbsp;Text&nbsp;Data<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;READ&nbsp;TABLE&nbsp;gt_smealt&nbsp;INTO&nbsp;gs_smealt&nbsp;WITH&nbsp;KEY&nbsp;carrid&nbsp;=&nbsp;gs_smeal-carrid<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mealnumber&nbsp;=&nbsp;gs_smeal-mealnumber<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BINARY&nbsp;SEARCH.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;Check&nbsp;Text&nbsp;Data<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;IF&nbsp;gs_smealt&nbsp;IS&nbsp;NOT&nbsp;INITIAL.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;gs_smeal-text&nbsp;=&nbsp;gs_smealt-text.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;MODIFY&nbsp;gt_smeal&nbsp;FROM&nbsp;gs_smeal&nbsp;INDEX&nbsp;gv_tabix&nbsp;TRANSPORTING&nbsp;text.<br />
+&nbsp;&nbsp;ENDIF.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;Read&nbsp;Fixed&nbsp;Value<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;READ&nbsp;TABLE&nbsp;gt_dd07v&nbsp;INTO&nbsp;gs_dd07v&nbsp;WITH&nbsp;KEY&nbsp;domvalue_l&nbsp;=&nbsp;gs_smeal-mealtype<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BINARY&nbsp;SEARCH.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;Check&nbsp;Fixed&nbsp;Value<br />
+   </div>
+   <div class="code">
+&nbsp;&nbsp;IF&nbsp;gs_dd07v&nbsp;IS&nbsp;NOT&nbsp;INITIAL.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;gs_smeal-ddtext&nbsp;=&nbsp;gs_dd07v-ddtext.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;MODIFY&nbsp;gt_smeal&nbsp;FROM&nbsp;gs_smeal&nbsp;INDEX&nbsp;gv_tabix&nbsp;TRANSPORTING&nbsp;ddtext.<br />
+&nbsp;&nbsp;ENDIF.<br />
+<br />
+ENDLOOP.<br />
+BREAK-POINT.<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.4.6 - E.G.Mellodew. 1998-2026. Sap Release 758</td>
+   </tr>
+</table>
+</body>
+</html>

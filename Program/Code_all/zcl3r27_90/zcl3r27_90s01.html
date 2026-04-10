@@ -1,0 +1,142 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=ISO-8859-1" />
+<title>ZCL3R27_90S01</title>
+<style type="text/css">
+.code{ font-family:"Courier New", Courier, monospace; color:#000; font-size:14px; background-color:#F2F4F7 }
+  .codeComment {font-family:"Courier New", Courier, monospace; color:#0000F0; font-size:14px; background-color:#F2F4F7 }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: ZCL3R27_90S01</h2>
+<h3> Description: Include ZCL3R27_90S01</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Include&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ZCL3R27_90S01<br />
+*&---------------------------------------------------------------------*<br />
+<br />
+*SELECTION-SCREEN&nbsp;FUNCTION&nbsp;KEY&nbsp;1.<br />
+*<br />
+*SELECTION-SCREEN&nbsp;FUNCTION&nbsp;KEY&nbsp;2.<br />
+<br />
+   </div>
+   <div class="code">
+SELECTION-SCREEN BEGIN OF BLOCK bt1 WITH FRAME TITLE TEXT-t01.<br />
+<br />
+&nbsp;&nbsp;"&nbsp;세금계산서&nbsp;작성일자<br />
+&nbsp;&nbsp;PARAMETERS&nbsp;:&nbsp;pa_idat&nbsp;&nbsp;TYPE&nbsp;zttax_27-zinv_date&nbsp;DEFAULT&nbsp;sy-datum,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pa_char1&nbsp;TYPE&nbsp;zttax_27-zinv_type&nbsp;DEFAULT&nbsp;'1'.&nbsp;"&nbsp;발행구분&nbsp;(1:순발행)<br />
+<br />
+&nbsp;&nbsp;SELECTION-SCREEN&nbsp;BEGIN&nbsp;OF&nbsp;LINE.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;PARAMETERS:&nbsp;ra_1&nbsp;RADIOBUTTON&nbsp;GROUP&nbsp;r1&nbsp;DEFAULT&nbsp;'X'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;SELECTION-SCREEN&nbsp;COMMENT&nbsp;3(10)&nbsp;TEXT-r01.&nbsp;"&nbsp;세금계산서<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;PARAMETERS:&nbsp;ra_2&nbsp;RADIOBUTTON&nbsp;GROUP&nbsp;r1.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;SELECTION-SCREEN&nbsp;COMMENT&nbsp;16(10)&nbsp;TEXT-r02.&nbsp;"&nbsp;계산서<br />
+&nbsp;&nbsp;SELECTION-SCREEN&nbsp;END&nbsp;OF&nbsp;LINE.<br />
+<br />
+&nbsp;&nbsp;SELECTION-SCREEN&nbsp;BEGIN&nbsp;OF&nbsp;LINE.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;PARAMETERS:&nbsp;ra_3&nbsp;RADIOBUTTON&nbsp;GROUP&nbsp;r2&nbsp;DEFAULT&nbsp;'X'&nbsp;USER-COMMAND&nbsp;u1.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;SELECTION-SCREEN&nbsp;COMMENT&nbsp;3(10)&nbsp;TEXT-r03.&nbsp;"&nbsp;필수입력<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;PARAMETERS:&nbsp;ra_4&nbsp;RADIOBUTTON&nbsp;GROUP&nbsp;r2.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;SELECTION-SCREEN&nbsp;COMMENT&nbsp;16(10)&nbsp;TEXT-r04.&nbsp;"&nbsp;세부사항<br />
+&nbsp;&nbsp;SELECTION-SCREEN&nbsp;END&nbsp;OF&nbsp;LINE.<br />
+<br />
+&nbsp;&nbsp;SELECTION-SCREEN&nbsp;BEGIN&nbsp;OF&nbsp;LINE.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;PARAMETERS:&nbsp;ra_5&nbsp;RADIOBUTTON&nbsp;GROUP&nbsp;r3&nbsp;USER-COMMAND&nbsp;u2.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;SELECTION-SCREEN&nbsp;COMMENT&nbsp;3(10)&nbsp;TEXT-r05.&nbsp;"&nbsp;합산발행<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;PARAMETERS:&nbsp;ra_6&nbsp;RADIOBUTTON&nbsp;GROUP&nbsp;r3&nbsp;DEFAULT&nbsp;'X'.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;SELECTION-SCREEN&nbsp;COMMENT&nbsp;16(10)&nbsp;TEXT-r06.&nbsp;"&nbsp;건별발행<br />
+&nbsp;&nbsp;SELECTION-SCREEN&nbsp;END&nbsp;OF&nbsp;LINE.<br />
+<br />
+SELECTION-SCREEN END OF BLOCK bt1.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*----------------------------------------------------------------------*<br />
+*&nbsp;2.&nbsp;기본&nbsp;조회&nbsp;조건&nbsp;(ZTSALES_27&nbsp;필드&nbsp;기반)<br />
+*----------------------------------------------------------------------*<br />
+<br />
+   </div>
+   <div class="code">
+SELECTION-SCREEN BEGIN OF BLOCK bt2 WITH FRAME TITLE TEXT-t02.<br />
+<br />
+&nbsp;&nbsp;"&nbsp;회사&nbsp;코드&nbsp;및&nbsp;고객&nbsp;번호<br />
+&nbsp;&nbsp;PARAMETERS&nbsp;:&nbsp;pa_bukrs&nbsp;TYPE&nbsp;ztsales_27-bukrs&nbsp;DEFAULT&nbsp;'K100'&nbsp;OBLIGATORY&nbsp;AS&nbsp;LISTBOX&nbsp;VISIBLE&nbsp;LENGTH&nbsp;10.<br />
+&nbsp;&nbsp;SELECT-OPTIONS:&nbsp;so_kunnr&nbsp;FOR&nbsp;ztsales_27-kunnr&nbsp;MODIF&nbsp;ID&nbsp;m1.&nbsp;"&nbsp;고객번호(청구처)<br />
+<br />
+SELECTION-SCREEN END OF BLOCK bt2.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*----------------------------------------------------------------------*<br />
+*&nbsp;3.&nbsp;상세&nbsp;필터&nbsp;조건&nbsp;(ZTSALES_27&nbsp;필드&nbsp;기반)<br />
+*----------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+SELECTION-SCREEN BEGIN OF BLOCK bt3 WITH FRAME TITLE TEXT-t03.<br />
+<br />
+&nbsp;&nbsp;"&nbsp;실제&nbsp;테이블&nbsp;필드명으로&nbsp;매핑하여&nbsp;가독성&nbsp;및&nbsp;정합성&nbsp;확보<br />
+&nbsp;&nbsp;SELECT-OPTIONS&nbsp;:&nbsp;so_bupla&nbsp;FOR&nbsp;ztsales_27-bupla&nbsp;MATCHCODE&nbsp;OBJECT&nbsp;zh_bupla_27&nbsp;MODIF&nbsp;ID&nbsp;m2,&nbsp;&nbsp;&nbsp;&nbsp;"&nbsp;사업장<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;so_budat&nbsp;FOR&nbsp;ztsales_27-budat&nbsp;OBLIGATORY.&nbsp;&nbsp;&nbsp;&nbsp;"&nbsp;전표&nbsp;전기일<br />
+<br />
+&nbsp;&nbsp;"&nbsp;추가&nbsp;필터가&nbsp;필요할&nbsp;경우&nbsp;(텍스트&nbsp;기입용)<br />
+&nbsp;&nbsp;SELECT-OPTIONS&nbsp;:&nbsp;so_cho5&nbsp;FOR&nbsp;ztsales_27-vbeln&nbsp;MODIF&nbsp;ID&nbsp;m2,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"&nbsp;전표&nbsp;번호<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;so_cho6&nbsp;FOR&nbsp;ztsales_27-waerk&nbsp;MODIF&nbsp;ID&nbsp;m2.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"&nbsp;통화&nbsp;키<br />
+<br />
+SELECTION-SCREEN END OF BLOCK bt3.<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.5.5 - E.G.Mellodew. 1998-2026. Sap Release 758</td>
+   </tr>
+</table>
+</body>
+</html>

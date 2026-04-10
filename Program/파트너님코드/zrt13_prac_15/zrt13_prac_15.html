@@ -1,0 +1,275 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=UTF-8" />
+<link href="http://cdn.jsdelivr.net/gh/joungkyun/font-d2coding/d2coding.css" rel="stylesheet" type="text/css">
+<link href="/path/d2coding.css" rel="stylesheet" type="text/css">
+<title>ZRT13_PRAC_15</title>
+<style type="text/css">
+body {  font-family: D2Coding, 'D2 coding', monospace; }
+.code{ color:#bcbec4; font-size:14px; background-color:#1e1f22; padding-left: 10px }
+  .codeComment { color:#7a7e85; font-size:14px; background-color:#1e1f22; padding-left: 10px }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: ZRT13_PRAC_15</h2>
+<h3> Description: [T13] SQL Function</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Report&nbsp;ZRT13_PRAC_15<br />
+*&---------------------------------------------------------------------*<br />
+*&<br />
+*&---------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+REPORT zrt13_prac_15.<br />
+<br />
+TABLES : spfli.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**********************************************************************<br />
+*&nbsp;Internal&nbsp;table&nbsp;and&nbsp;Work&nbsp;area<br />
+**********************************************************************<br />
+   </div>
+   <div class="code">
+DATA : BEGIN OF gs_data,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cnt&nbsp;TYPE&nbsp;i,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"&nbsp;Total&nbsp;count<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;min&nbsp;TYPE&nbsp;sflight-seatsocc,&nbsp;&nbsp;"&nbsp;Minimum&nbsp;of&nbsp;Seatsocc<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;max&nbsp;TYPE&nbsp;sflight-seatsocc,&nbsp;&nbsp;"&nbsp;Maximum&nbsp;of&nbsp;Seatsocc<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sum&nbsp;TYPE&nbsp;sflight-price,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"&nbsp;Sum&nbsp;of&nbsp;price<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;OF&nbsp;gs_data.<br />
+<br />
+DATA : BEGIN OF gs_group,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;carrid&nbsp;TYPE&nbsp;sflight-carrid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;connid&nbsp;TYPE&nbsp;sflight-connid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cnt&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;i,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"&nbsp;Total&nbsp;count<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;min&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;sflight-seatsocc,&nbsp;&nbsp;"&nbsp;Minimum&nbsp;of&nbsp;Seatsocc<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;max&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;sflight-seatsocc,&nbsp;&nbsp;"&nbsp;Maximum&nbsp;of&nbsp;Seatsocc<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sum&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;sflight-price,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"&nbsp;Sum&nbsp;of&nbsp;price<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;OF&nbsp;gs_group,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_group&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_group.<br />
+<br />
+DATA : BEGIN OF gs_bsis_view,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;shkzg&nbsp;TYPE&nbsp;bsis_view-shkzg,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cnt&nbsp;&nbsp;&nbsp;TYPE&nbsp;i,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wrbtr&nbsp;TYPE&nbsp;bsis_view-wrbtr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;OF&nbsp;gs_bsis_view,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_bsis_view&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_bsis_view.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**********************************************************************<br />
+*&nbsp;Begin&nbsp;of&nbsp;Logic<br />
+**********************************************************************<br />
+   </div>
+   <div class="code">
+CLEAR : gs_data.<br />
+SELECT COUNT(*)        AS cnt<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MIN(&nbsp;seatsocc&nbsp;)&nbsp;AS&nbsp;min<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MAX(&nbsp;seatsocc&nbsp;)&nbsp;AS&nbsp;max<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUM(&nbsp;price&nbsp;)&nbsp;&nbsp;&nbsp;&nbsp;AS&nbsp;sum<br />
+&nbsp;&nbsp;INTO&nbsp;CORRESPONDING&nbsp;FIELDS&nbsp;OF&nbsp;gs_data<br />
+&nbsp;&nbsp;FROM&nbsp;sflight&nbsp;AS&nbsp;a<br />
+&nbsp;&nbsp;WHERE&nbsp;carrid&nbsp;EQ&nbsp;'LH'.<br />
+<br />
+WRITE : gs_data-cnt, gs_data-min, gs_data-max, gs_data-sum.<br />
+<br />
+WRITE : sy-uline.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;GROUP&nbsp;BY<br />
+   </div>
+   <div class="code">
+CLEAR gs_group.<br />
+SELECT carrid connid<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;COUNT(*)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AS&nbsp;cnt<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MIN(&nbsp;seatsocc&nbsp;)&nbsp;AS&nbsp;min<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MAX(&nbsp;seatsocc&nbsp;)&nbsp;AS&nbsp;max<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUM(&nbsp;price&nbsp;)&nbsp;&nbsp;&nbsp;&nbsp;AS&nbsp;sum<br />
+&nbsp;&nbsp;INTO&nbsp;CORRESPONDING&nbsp;FIELDS&nbsp;OF&nbsp;TABLE&nbsp;gt_group<br />
+&nbsp;&nbsp;FROM&nbsp;sflight<br />
+&nbsp;&nbsp;WHERE&nbsp;carrid&nbsp;EQ&nbsp;'LH'<br />
+&nbsp;&nbsp;GROUP&nbsp;BY&nbsp;carrid&nbsp;connid<br />
+&nbsp;&nbsp;ORDER&nbsp;BY&nbsp;carrid&nbsp;DESCENDING&nbsp;connid&nbsp;DESCENDING.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;Display&nbsp;data<br />
+   </div>
+   <div class="code">
+LOOP AT gt_group INTO gs_group.<br />
+<br />
+&nbsp;&nbsp;WRITE&nbsp;:/&nbsp;gs_group-carrid,&nbsp;gs_group-connid,&nbsp;gs_group-cnt,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_group-min,&nbsp;gs_group-max,&nbsp;gs_group-sum.<br />
+<br />
+ENDLOOP.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**********************************************************************<br />
+*&nbsp;bsis_view&nbsp;테이블의&nbsp;데이터를&nbsp;집계하는&nbsp;SQL을&nbsp;작성한다.<br />
+*&nbsp;1.&nbsp;bsis_view의&nbsp;전체&nbsp;COUNT,&nbsp;WRBTR의&nbsp;SUM을&nbsp;SELECT&nbsp;한다.<br />
+*&nbsp;2.&nbsp;bsis_view의&nbsp;SHKZG(차/대)를&nbsp;GROUP으로&nbsp;지정하여&nbsp;SELECT&nbsp;한다.<br />
+*&nbsp;3.&nbsp;집계된&nbsp;데이터를&nbsp;출력한다.<br />
+*--------------------------------------------------------------------*<br />
+*&nbsp;SHKZG&nbsp;필드를&nbsp;기준으로&nbsp;COUNT&nbsp;및&nbsp;SUM을&nbsp;한다.<br />
+**********************************************************************<br />
+   </div>
+   <div class="code">
+CLEAR : gt_bsis_view, gs_bsis_view.<br />
+SELECT shkzg,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;COUNT(*)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AS&nbsp;cnt,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SUM(&nbsp;wrbtr&nbsp;)&nbsp;AS&nbsp;wrbtr<br />
+&nbsp;&nbsp;INTO&nbsp;CORRESPONDING&nbsp;FIELDS&nbsp;OF&nbsp;TABLE&nbsp;@gt_bsis_view<br />
+&nbsp;&nbsp;FROM&nbsp;bsis_view<br />
+&nbsp;&nbsp;GROUP&nbsp;BY&nbsp;shkzg.<br />
+<br />
+WRITE sy-uline.<br />
+<br />
+LOOP AT gt_bsis_view INTO gs_bsis_view.<br />
+<br />
+&nbsp;&nbsp;WRITE&nbsp;:/&nbsp;gs_bsis_view-shkzg,&nbsp;gs_bsis_view-cnt,&nbsp;gs_bsis_view-wrbtr.<br />
+<br />
+ENDLOOP.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**********************************************************************<br />
+*&nbsp;SELECT&nbsp;SINGLE&nbsp;f1&nbsp;f2..&nbsp;INTO&nbsp;(v1,&nbsp;v2..)&nbsp;FROM&nbsp;...<br />
+**********************************************************************<br />
+   </div>
+   <div class="code">
+DATA : gv_carrid   TYPE scarr-carrid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_carrname&nbsp;TYPE&nbsp;scarr-carrname,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_url&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;scarr-url.<br />
+<br />
+DATA : gs_spfli TYPE spfli.<br />
+<br />
+SELECT SINGLE carrid carrname url<br />
+&nbsp;&nbsp;&nbsp;&nbsp;INTO&nbsp;(&nbsp;gv_carrid,&nbsp;gv_carrname,&nbsp;gv_url&nbsp;)<br />
+&nbsp;&nbsp;FROM&nbsp;scarr<br />
+&nbsp;&nbsp;WHERE&nbsp;carrid&nbsp;EQ&nbsp;'CO'.<br />
+<br />
+WRITE sy-uline.<br />
+WRITE :/ gv_carrid, gv_carrname, gv_url.<br />
+<br />
+CLEAR gs_spfli.<br />
+SELECT SINGLE carrid connid cityfrom cityto<br />
+&nbsp;&nbsp;INTO&nbsp;(&nbsp;gs_spfli-carrid,&nbsp;&nbsp;&nbsp;gs_spfli-connid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_spfli-cityfrom,&nbsp;gs_spfli-cityto&nbsp;)<br />
+&nbsp;&nbsp;FROM&nbsp;spfli<br />
+&nbsp;&nbsp;WHERE&nbsp;carrid&nbsp;EQ&nbsp;'LH'.<br />
+<br />
+WRITE sy-uline.<br />
+WRITE :/ gs_spfli-carrid,   gs_spfli-connid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_spfli-cityfrom,&nbsp;gs_spfli-cityto.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**********************************************************************<br />
+*&nbsp;INTO&nbsp;TABLE&nbsp;&&nbsp;APPENDING&nbsp;TABLE<br />
+**********************************************************************<br />
+   </div>
+   <div class="code">
+DATA : gt_spfli TYPE TABLE OF spfli.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;CASE&nbsp;1)&nbsp;INTO&nbsp;TABLE&nbsp;&&nbsp;INTO&nbsp;TABLE<br />
+   </div>
+   <div class="code">
+CLEAR gt_spfli.<br />
+SELECT * INTO CORRESPONDING FIELDS OF TABLE gt_spfli<br />
+&nbsp;&nbsp;FROM&nbsp;spfli<br />
+&nbsp;&nbsp;WHERE&nbsp;carrid&nbsp;EQ&nbsp;'AA'.<br />
+<br />
+SELECT * INTO CORRESPONDING FIELDS OF TABLE gt_spfli<br />
+&nbsp;&nbsp;FROM&nbsp;spfli<br />
+&nbsp;&nbsp;WHERE&nbsp;carrid&nbsp;EQ&nbsp;'LH'.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;CASE&nbsp;2)&nbsp;INTO&nbsp;TABLE&nbsp;&&nbsp;APPENDING&nbsp;TABLE<br />
+   </div>
+   <div class="code">
+CLEAR gt_spfli.<br />
+SELECT * INTO CORRESPONDING FIELDS OF TABLE gt_spfli<br />
+FROM spfli<br />
+WHERE carrid EQ 'AA'.<br />
+<br />
+SELECT * APPENDING CORRESPONDING FIELDS OF TABLE gt_spfli<br />
+&nbsp;&nbsp;FROM&nbsp;spfli<br />
+&nbsp;&nbsp;WHERE&nbsp;carrid&nbsp;EQ&nbsp;'LH'.<br />
+<br />
+SPfli = VALUE #( gt_spfli[ 1 ] OPTIONAL ).<br />
+<br />
+   </div>
+   <div class="codeComment">
+*SELECT&nbsp;*<br />
+*&nbsp;&nbsp;INTO&nbsp;TABLE&nbsp;gt_spfli<br />
+*&nbsp;&nbsp;FROM&nbsp;spfli<br />
+*&nbsp;&nbsp;WHERE&nbsp;countryfr&nbsp;=&nbsp;spfli~countryto.<br />
+<br />
+   </div>
+   <div class="code">
+SELECT<br />
+&nbsp;&nbsp;FROM&nbsp;spfli<br />
+&nbsp;&nbsp;FIELDS&nbsp;*<br />
+&nbsp;&nbsp;WHERE&nbsp;countryfr&nbsp;=&nbsp;@spfli-countryto<br />
+&nbsp;&nbsp;INTO&nbsp;TABLE&nbsp;@DATA(gt_spfli1).<br />
+<br />
+cl_demo_output=&gt;display( gt_spfli1 ).<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.4.6 - E.G.Mellodew. 1998-2026. Sap Release 758</td>
+   </tr>
+</table>
+</body>
+</html>

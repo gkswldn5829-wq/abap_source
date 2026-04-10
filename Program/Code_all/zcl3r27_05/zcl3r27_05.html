@@ -1,0 +1,397 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=ISO-8859-1" />
+<title>ZCL3R27_05</title>
+<style type="text/css">
+.code{ font-family:"Courier New", Courier, monospace; color:#000; font-size:14px; background-color:#F2F4F7 }
+  .codeComment {font-family:"Courier New", Courier, monospace; color:#0000F0; font-size:14px; background-color:#F2F4F7 }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: ZCL3R27_05</h2>
+<h3> Description: [CL3] internal table prectice</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Report&nbsp;ZCL3R27_05<br />
+*&---------------------------------------------------------------------*<br />
+*&<br />
+*&---------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+REPORT zcl3r27_05. "Work area를 통해 Internal table를 수정하는 방식을 알아보는 실습  (25/11/27)"<br />
+   </div>
+   <div class="codeComment">
+*--------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+DATA : BEGIN OF gs_Docu,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;burks&nbsp;TYPE&nbsp;t001-bukrs,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;matnr&nbsp;TYPE&nbsp;mara-matnr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gjahr&nbsp;TYPE&nbsp;bkpf-gjahr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mtart&nbsp;TYPE&nbsp;mara-mtart,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;TYPE&nbsp;i,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sum&nbsp;&nbsp;&nbsp;TYPE&nbsp;p&nbsp;DECIMALS&nbsp;2,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;OF&nbsp;gs_Docu,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_Docu&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_Docu.<br />
+   </div>
+   <div class="codeComment">
+*--------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+DATA : BEGIN OF gs_Busa.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;include&nbsp;structure&nbsp;<a&nbsp;href&nbsp;="ztcl3_27_16/dictionary-ztcl3_27_16.html">ztcl3_27_16</a>.<br />
+DATA : remark(225),<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;seq(2)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;n,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;OF&nbsp;gs_Busa,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_Busa&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_Busa.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+"연습용데이터"<br />
+   </div>
+   <div class="codeComment">
+*--------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+DATA : gt_spfli TYPE TABLE OF spfli, "internal tabel 준비물"<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_spfli&nbsp;TYPE&nbsp;spfli.&nbsp;"work&nbsp;area&nbsp;준비물"<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+"1. Append data 테이블에 work area 내용을 추가하자"<br />
+   </div>
+   <div class="codeComment">
+*--------------------------------------------------------------------*<br />
+<br />
+   </div>
+   <div class="code">
+CLEAR : gs_spfli, gt_spfli. "프로그램 시작 전에 테이블과 스트럭처 클리어"<br />
+<br />
+gs_spfli-carrid = 'AA'.<br />
+gs_spfli-connid = '0017'.<br />
+gs_spfli-countryfr = 'u5'.<br />
+gs_spfli-cityfrom = 'NEW YORK'.<br />
+gs_spfli-countryto = 'US'.<br />
+gs_spfli-cityto = 'SAN FRANCISCO'.<br />
+APPEND gs_spfli TO gt_spfli.<br />
+CLEAR gs_spfli. "사용이 끝난 변수도 클리어 해 두는 습관을 들이는 것이 좋다."<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;어펜드&nbsp;데이터&nbsp;실습&nbsp;2번째<br />
+<br />
+   </div>
+   <div class="code">
+gs_spfli-carrid = 'AZ'.<br />
+gs_spfli-connid = '0555'.<br />
+gs_spfli-countryfr = 'IT'.<br />
+gs_spfli-cityfrom = 'ROME'.<br />
+gs_spfli-countryto = 'DE'.<br />
+gs_spfli-cityto = 'FRANKFURT'.<br />
+APPEND gs_spfli TO gt_spfli.<br />
+CLEAR gs_spfli.<br />
+<br />
+gs_spfli-carrid = 'AZ'.<br />
+gs_spfli-connid = '0788'.<br />
+gs_spfli-countryfr = 'IT'.<br />
+gs_spfli-cityfrom = 'ROME'.<br />
+gs_spfli-countryto = 'JP'.<br />
+gs_spfli-cityto = 'TOKYO'.<br />
+APPEND gs_spfli TO gt_spfli.<br />
+CLEAR gs_spfli.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+"2. 인설트 데이터"<br />
+   </div>
+   <div class="codeComment">
+*--------------------------------------------------------------------*<br />
+<br />
+   </div>
+   <div class="code">
+gs_spfli-carrid = 'DL'.<br />
+gs_spfli-connid = '0106'.<br />
+gs_spfli-countryfr = 'US'.<br />
+gs_spfli-cityfrom = 'NEW YORK'.<br />
+gs_spfli-countryto = 'DE'.<br />
+gs_spfli-cityto = 'FRANKFURT'.<br />
+INSERT gs_spfli INTO gt_spfli INDEX 2.<br />
+CLEAR gs_spfli.<br />
+<br />
+"2-1 인설트 데이터 2"<br />
+gs_spfli-carrid = 'LH'.<br />
+gs_spfli-connid = '0400'.<br />
+gs_spfli-countryfr = 'DE'.<br />
+gs_spfli-cityfrom = 'FRANKFURT'.<br />
+gs_spfli-countryto = 'US'.<br />
+gs_spfli-cityto = 'NEW YORK'.<br />
+INSERT gs_spfli INTO TABLE gt_spfli. "into table로 하기 때문에 인덱스를 줄 수 없다.=&gt; 즉 intotable은 sorted table을 대상으로 해야만 의미가 있다."<br />
+CLEAR gs_spfli.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+"3. read data 읽어서 work area에 올리자"<br />
+   </div>
+   <div class="codeComment">
+*--------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+READ TABLE gt_spfli INTO gs_spfli INDEX 4. "gt_spfli를 담아서 gs_spfli에 담아라"<br />
+<br />
+CLEAR gs_spfli.<br />
+<br />
+READ TABLE gt_spfli INTO gs_spfli WITH KEY carrid = 'AZ' "carrid가 AZ인 테이블 한줄 값을 가져와라"<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cityto&nbsp;=&nbsp;'TOKYO'.&nbsp;"cityo가&nbsp;tokyo인&nbsp;곳을&nbsp;가져와라"<br />
+CLEAR gs_spfli.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+"4. MODIFY (재정의-체인지 실습)"<br />
+   </div>
+   <div class="codeComment">
+*--------------------------------------------------------------------*<br />
+*---&nbsp;변경할&nbsp;값을&nbsp;work&nbsp;area&nbsp;에&nbsp;세팅한다.&nbsp;---*<br />
+*---&nbsp;실습:&nbsp;City&nbsp;to&nbsp;:&nbsp;TOKYO&nbsp;-&gt;&nbsp;NARITA&nbsp;---*<br />
+<br />
+   </div>
+   <div class="code">
+CLEAR gs_spfli.<br />
+gs_spfli-countryto = 'KO'.<br />
+gs_spfli-cityto = 'SEOUL'.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*---&nbsp;변경값을&nbsp;Internal&nbsp;table&nbsp;에&nbsp;반영---*<br />
+   </div>
+   <div class="code">
+MODIFY gt_spfli FROM gs_spfli INDEX 4 TRANSPORTING countryto cityto.<br />
+CLEAR gs_spfli.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+"5. Delete 싱글 레코드를 삭제하는 방법-조건 부여에 따라 싱글or멀티가 달라짐"<br />
+   </div>
+   <div class="codeComment">
+*--------------------------------------------------------------------*<br />
+*delete&nbsp;gt_spfli&nbsp;INDEX&nbsp;2.&nbsp;"1-1.&nbsp;2번째&nbsp;row를&nbsp;지워라"<br />
+<br />
+*DELETE&nbsp;gt_spfli&nbsp;WHERE&nbsp;carrid&nbsp;eq&nbsp;'AZ'.&nbsp;"항공사&nbsp;코드가&nbsp;AZ와&nbsp;일치하는&nbsp;데이터를&nbsp;지워라"<br />
+*gs_spfli-connid&nbsp;=&nbsp;'0788'.&nbsp;"자가&nbsp;시험용"<br />
+*APPEND&nbsp;gs_spfli&nbsp;TO&nbsp;gt_spfli.<br />
+   </div>
+   <div class="code">
+DELETE gt_spfli WHERE carrid EQ 'AZ'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;connid&nbsp;EQ&nbsp;'0788'.&nbsp;"항공사&nbsp;코드가&nbsp;az&nbsp;and&nbsp;콘&nbsp;아이디는&nbsp;0788인&nbsp;필드를&nbsp;지움"<br />
+<br />
+CLEAR gs_spfli.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+"6. LOOP 반복문을 통해 인터널 테이블 정보를  Work area로 가져오기  "<br />
+   </div>
+   <div class="codeComment">
+*--------------------------------------------------------------------*<br />
+<br />
+   </div>
+   <div class="code">
+LOOP AT gt_spfli INTO gs_spfli. "인터널테이블 into 워크 아리아"<br />
+<br />
+&nbsp;&nbsp;WRITE&nbsp;:&nbsp;/&nbsp;gs_spfli-carrid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_spfli-connid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_spfli-cityfrom,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_spfli-cityto,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sy-tabix.<br />
+ENDLOOP.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+"6-1 where 컨디션을 추가한 반복문"<br />
+   </div>
+   <div class="codeComment">
+*--------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+CLEAR gs_spfli.<br />
+LOOP AT gt_spfli INTO gs_spfli WHERE carrid EQ 'AZ'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;connid&nbsp;EQ&nbsp;'0015'.<br />
+&nbsp;&nbsp;WRITE&nbsp;:&nbsp;/&nbsp;gs_spfli-carrid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_spfli-connid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_spfli-cityfrom,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_spfli-cityto,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sy-tabix.<br />
+<br />
+ENDLOOP.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+"6-2 with tabix interbal"<br />
+   </div>
+   <div class="codeComment">
+*--------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+CLEAR gs_spfli.<br />
+LOOP AT gt_spfli INTO gs_spfli WHERE carrid BETWEEN 'AZ' "테이블 구간을 인덱스가 아니라 필드명으로 줄 수 도 있다."<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;'LH'.<br />
+<br />
+&nbsp;&nbsp;WRITE&nbsp;:&nbsp;/&nbsp;gs_spfli-carrid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_spfli-connid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_spfli-cityfrom,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_spfli-cityto,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sy-tabix.<br />
+<br />
+ENDLOOP.<br />
+<br />
+<br />
+LOOP AT gt_spfli INTO gs_spfli FROM 2 TO 4. "정석"<br />
+<br />
+&nbsp;&nbsp;WRITE&nbsp;:&nbsp;/&nbsp;gs_spfli-carrid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_spfli-connid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_spfli-cityfrom,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_spfli-cityto,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sy-tabix.<br />
+<br />
+ENDLOOP.<br />
+<br />
+CLEAR gs_spfli.<br />
+LOOP AT gt_spfli INTO gs_spfli FROM 3. "to 생략 =&gt;3번째 tabix부터 roop시행"<br />
+<br />
+&nbsp;&nbsp;WRITE&nbsp;:&nbsp;/&nbsp;gs_spfli-carrid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_spfli-connid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_spfli-cityfrom,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_spfli-cityto,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sy-tabix.<br />
+<br />
+ENDLOOP.<br />
+<br />
+CLEAR gs_spfli.<br />
+LOOP AT gt_spfli INTO gs_spfli TO 3. "from 생략 tabix 3까지만 roop시행"<br />
+<br />
+&nbsp;&nbsp;WRITE&nbsp;:&nbsp;/&nbsp;gs_spfli-carrid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_spfli-connid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_spfli-cityfrom,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_spfli-cityto,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sy-tabix.<br />
+<br />
+ENDLOOP.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+"6-3 tabix interval 과 where condition"<br />
+   </div>
+   <div class="codeComment">
+*--------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+CLEAR gs_spfli.<br />
+   </div>
+   <div class="codeComment">
+*--프로그램&nbsp;튜닝&nbsp;---*<br />
+   </div>
+   <div class="code">
+LOOP AT gt_spfli INTO gs_spfli FROM 2 WHERE carrid EQ 'LH' "Roop에서 시작 인덱스를 준 것 Roof index =&gt; 실무에서 가장 많이 쓰인다."<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;&nbsp;connid&nbsp;EQ&nbsp;'0015'.<br />
+<br />
+&nbsp;&nbsp;WRITE&nbsp;:&nbsp;/&nbsp;gs_spfli-carrid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_spfli-connid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_spfli-cityfrom,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_spfli-cityto,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sy-tabix.<br />
+<br />
+ENDLOOP.<br />
+<br />
+LOOP AT gt_spfli INTO gs_spfli FROM 2 WHERE carrid BETWEEN 'AZ'<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;AND&nbsp;'LH'.<br />
+<br />
+&nbsp;&nbsp;WRITE&nbsp;:&nbsp;/&nbsp;gs_spfli-carrid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_spfli-connid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_spfli-cityfrom,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_spfli-cityto,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sy-tabix.<br />
+<br />
+ENDLOOP.<br />
+<br />
+CLEAR : gs_spfli.<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.5.5 - E.G.Mellodew. 1998-2026. Sap Release 758</td>
+   </tr>
+</table>
+</body>
+</html>

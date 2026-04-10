@@ -1,0 +1,197 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=UTF-8" />
+<link href="http://cdn.jsdelivr.net/gh/joungkyun/font-d2coding/d2coding.css" rel="stylesheet" type="text/css">
+<link href="/path/d2coding.css" rel="stylesheet" type="text/css">
+<title>ZRT13_PRAC_03</title>
+<style type="text/css">
+body {  font-family: D2Coding, 'D2 coding', monospace; }
+.code{ color:#bcbec4; font-size:14px; background-color:#1e1f22; padding-left: 10px }
+  .codeComment { color:#7a7e85; font-size:14px; background-color:#1e1f22; padding-left: 10px }
+  .normalBold{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; font-weight:800 }
+  .normalBoldLarge{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+</style>
+<style type="text/css">
+  .normal{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px }
+  .footer{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:12px; text-align: center }
+  h2{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:16px; font-weight:800 }
+  h3{ font-family:Arial, Helvetica, sans-serif; color:#000; font-size:14px; font-weight:800 }
+  .outerTable{
+   background-color:#E0E7ED;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-right-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+  .innerTable{
+   background-color:#F2F4F7;
+   width:100%;
+   border-top-width: thin;
+   border-right-width: thin;
+   border-bottom-width: thin;
+   border-left-width: thin;
+   border-top-style: solid;
+   border-right-style: solid;
+   border-bottom-style: solid;
+   border-left-style: solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for: ZRT13_PRAC_03</h2>
+<h3> Description: [T13] Work area & Internal table - 2025.11.26</h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Report&nbsp;ZRT13_PRAC_03<br />
+*&---------------------------------------------------------------------*<br />
+*&<br />
+*&---------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+REPORT ZRT13_PRAC_03.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**********************************************************************<br />
+*&nbsp;Internal&nbsp;table&nbsp;and&nbsp;Work&nbsp;area<br />
+**********************************************************************<br />
+*--&nbsp;Ref&nbsp;to&nbsp;ABAP&nbsp;dictionary&nbsp;-&nbsp;Global&nbsp;type<br />
+   </div>
+   <div class="code">
+DATA : gt_scarr   TYPE TABLE OF scarr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_sflight&nbsp;TYPE&nbsp;TABLE&nbsp;OF&nbsp;sflight,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_scarr&nbsp;&nbsp;&nbsp;TYPE&nbsp;scarr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_sflight&nbsp;TYPE&nbsp;sflight.<br />
+<br />
+DATA : gt_bkpf TYPE TABLE OF bkpf, " FI Document header<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_bseg&nbsp;TYPE&nbsp;TABLE&nbsp;OF&nbsp;bseg,&nbsp;"&nbsp;FI&nbsp;Document&nbsp;line&nbsp;item<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_bkpf&nbsp;TYPE&nbsp;bkpf,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_bseg&nbsp;TYPE&nbsp;bseg.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;Ref&nbsp;to&nbsp;predeclaration&nbsp;variable<br />
+   </div>
+   <div class="code">
+DATA : gt_scarr2   LIKE TABLE OF gs_scarr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_sflight2&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_sflight,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_scarr2&nbsp;&nbsp;&nbsp;LIKE&nbsp;gs_scarr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_sflight2&nbsp;LIKE&nbsp;gs_sflight.<br />
+<br />
+DATA : gt_bkpf2 LIKE TABLE OF gs_bkpf,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_bseg2&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_bseg,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_bkpf2&nbsp;LIKE&nbsp;gs_bkpf,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_bseg2&nbsp;LIKE&nbsp;gs_bseg.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;Other&nbsp;work&nbsp;area<br />
+   </div>
+   <div class="code">
+DATA : gs_scarr3   LIKE LINE OF gt_scarr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_sflight3&nbsp;LIKE&nbsp;LINE&nbsp;OF&nbsp;gt_sflight,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_bkpf3&nbsp;&nbsp;&nbsp;&nbsp;LIKE&nbsp;LINE&nbsp;OF&nbsp;gt_bkpf,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_bseg3&nbsp;&nbsp;&nbsp;&nbsp;LIKE&nbsp;LINE&nbsp;OF&nbsp;gt_bseg.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**********************************************************************<br />
+*&nbsp;Direct&nbsp;define&nbsp;work&nbsp;area<br />
+**********************************************************************<br />
+*--&nbsp;Let&nbsp;:&nbsp;gs_airline&nbsp;&&nbsp;gt_airline을&nbsp;완성한다.<br />
+   </div>
+   <div class="code">
+DATA : BEGIN OF gs_airline,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;carrid&nbsp;&nbsp;&nbsp;TYPE&nbsp;scarr-carrid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;carrname&nbsp;TYPE&nbsp;scarr-carrname,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;currcode&nbsp;TYPE&nbsp;scarr-currcode,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;url&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;scarr-url,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;OF&nbsp;gs_airline,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_airline&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_airline.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;gs_spfli&nbsp;&&nbsp;gt_spfli를&nbsp;선언한다.<br />
+   </div>
+   <div class="code">
+DATA : BEGIN OF gs_flightinfo.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;INCLUDE&nbsp;STRUCTURE&nbsp;sflight.<br />
+DATA :   cnt    TYPE i,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;url&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;scarr-url,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;addr&nbsp;&nbsp;&nbsp;TYPE&nbsp;ztcl3_01_01-addr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;num(3)&nbsp;TYPE&nbsp;n.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;include&nbsp;structure&nbsp;<a&nbsp;href&nbsp;="zscl3_time_00/dictionary-zscl3_time_00.html">zscl3_time_00</a>.<br />
+DATA : END OF gs_flightinfo,<br />
+gt_flightinfo LIKE TABLE OF gs_flightinfo.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;MARA&nbsp;테이블의&nbsp;전체&nbsp;Field를&nbsp;포함하고&nbsp;그외&nbsp;다른&nbsp;필드를&nbsp;추가한다.<br />
+   </div>
+   <div class="code">
+DATA : BEGIN OF gs_material.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;INCLUDE&nbsp;STRUCTURE&nbsp;mara.<br />
+DATA :   bukrs       TYPE ztcl3_01_05-burks,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;debt&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TYPE&nbsp;ztcl3_01_05-debt,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;errmsg(100),<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;OF&nbsp;gs_material,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_material&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_material.<br />
+<br />
+   </div>
+   <div class="codeComment">
+**********************************************************************<br />
+*&nbsp;Kind&nbsp;of&nbsp;internal&nbsp;table<br />
+**********************************************************************<br />
+*--&nbsp;Standard&nbsp;internal&nbsp;table&nbsp;-&nbsp;Regular<br />
+   </div>
+   <div class="code">
+DATA : gt_air   TYPE STANDARD TABLE OF scarr WITH DEFAULT KEY,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_air2&nbsp;&nbsp;TYPE&nbsp;STANDARD&nbsp;TABLE&nbsp;OF&nbsp;scarr&nbsp;WITH&nbsp;NON-UNIQUE&nbsp;KEY&nbsp;carrid.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;Standard&nbsp;internal&nbsp;table&nbsp;-&nbsp;Short&nbsp;form<br />
+   </div>
+   <div class="code">
+DATA : gt_air3  TYPE TABLE OF scarr.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;Sorted&nbsp;internal&nbsp;table<br />
+   </div>
+   <div class="code">
+DATA : gt_sort1 TYPE SORTED TABLE OF scarr WITH UNIQUE KEY carrid,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_sort2&nbsp;TYPE&nbsp;SORTED&nbsp;TABLE&nbsp;OF&nbsp;scarr&nbsp;WITH&nbsp;NON-UNIQUE&nbsp;KEY&nbsp;carrid.<br />
+<br />
+   </div>
+   <div class="codeComment">
+*--&nbsp;Hashed&nbsp;internal&nbsp;table<br />
+   </div>
+   <div class="code">
+DATA : gt_hash  TYPE HASHED TABLE OF scarr WITH UNIQUE KEY carrid.<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.4.6 - E.G.Mellodew. 1998-2026. Sap Release 758</td>
+   </tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<html>
+<head>
+<title>ZCL3R27_91</title>
+</head>
+<body bgcolor="#FFFFE0">
+<font size="3" face = "Arial" color="#000000"><b>Code listing for: ZCL3R27_91</b></font>
+<br>
+<font size="3" face = "Arial" color="#000000"><b>Description:  [SD] 매출마감</b></font>
+<hr>
+<pre width="100">
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*& Report ZCL3R27_91</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+<font color ="#0000FF">*&</font>
+<font color ="#0000FF">*&---------------------------------------------------------------------*</font>
+
+include <a href ="zcl3r27_91top.html">zcl3r27_91top</a>.    " Global Data
+
+include <a href ="zcl3r27_91s01.html">ZCL3R27_91s01</a>.  " Selection screen
+include <a href ="zcl3r27_91c01.html">ZCL3R27_91c01</a>.  " Local class
+include <a href ="zcl3r27_91o01.html">zcl3r27_91o01</a>.  " PBO-Modules
+include <a href ="zcl3r27_91i01.html">zcl3r27_91i01</a>.  " PAI-Modules
+include <a href ="zcl3r27_91f01.html">zcl3r27_91f01</a>.  " FORM-Routines
+
+<font color ="#0000FF">*----------------------------------------------------------------------*</font>
+<font color ="#0000FF">*AT SELECTION-SCREEN OUTPUT.</font>
+<font color ="#0000FF">*----------------------------------------------------------------------*</font>
+AT SELECTION-SCREEN OUTPUT.
+  PERFORM init_value.
+
+<font color ="#0000FF">*----------------------------------------------------------------------*</font>
+<font color ="#0000FF">*AT SELECTION-SCREEN.</font>
+<font color ="#0000FF">*----------------------------------------------------------------------*</font>
+AT SELECTION-SCREEN.
+  PERFORM go_t_code.
+
+<font color ="#0000FF">*----------------------------------------------------------------------*</font>
+<font color ="#0000FF">*START-OF-SELECTION.</font>
+<font color ="#0000FF">*----------------------------------------------------------------------*</font>
+START-OF-SELECTION.
+  PERFORM radio_condition.
+  PERFORM get_main_data.
+  PERFORM icon_data.
+
+  CALL SCREEN 100.
+
+<font color ="#0000FF">*GUI Texts</font>
+<font color ="#0000FF">*----------------------------------------------------------</font>
+<font color ="#0000FF">* TITLE100 --&gt; [SD] 매출 마감 데이터 조회</font>
+<font color ="#0000FF">* TITLE100 --&gt; [SD] 매출 마감 데이터 조회</font>
+
+<font color ="#0000FF">*Text elements</font>
+<font color ="#0000FF">*----------------------------------------------------------</font>
+<font color ="#0000FF">* E01 주문을 생성하고자 하는 행을 선택해 주세요</font>
+<font color ="#0000FF">* E02 매출 마감을 확정하고자 하는 행을 선택해 주세요</font>
+<font color ="#0000FF">* E03 올바른 행을 선택해주세요</font>
+<font color ="#0000FF">* I01 주문을 생성하고자 하는 행을 선택해 주세요</font>
+<font color ="#0000FF">* I02 주문 생성을 먼저 진행하세요</font>
+<font color ="#0000FF">* I03 출고가 완료된 건입니다.</font>
+<font color ="#0000FF">* I04 행을 선택하세요.</font>
+<font color ="#0000FF">* L01 조회구분</font>
+<font color ="#0000FF">* L02 미생성 데이터</font>
+<font color ="#0000FF">* L03 마감 완료</font>
+<font color ="#0000FF">* L04 전체 조회</font>
+<font color ="#0000FF">* S01 주문 생성이 성공적으로 처리 되었습니다.</font>
+<font color ="#0000FF">* S02 매출 마감이 확정 되었습니다.</font>
+<font color ="#0000FF">* S09 올바른 행을 선택해주세요</font>
+<font color ="#0000FF">* S11 주문이 이미 생성 되었습니다.</font>
+<font color ="#0000FF">* S12 서브토탈 라인을 제외 후 생성 되었습니다.</font>
+<font color ="#0000FF">* T01 조회조건</font>
+<font color ="#0000FF">* T02 조회 선택</font>
+
+
+<font color ="#0000FF">*Selection texts</font>
+<font color ="#0000FF">*----------------------------------------------------------</font>
+<font color ="#0000FF">* PA_BUKRS D       .</font>
+<font color ="#0000FF">* R_CLOSE         마감 완료</font>
+<font color ="#0000FF">* R_OPEN         미 마감</font>
+<font color ="#0000FF">* SO_ERDAT D       .</font>
+<font color ="#0000FF">* SO_KUNNR D       .</font>
+
+
+<font color ="#0000FF">*Messages</font>
+<font color ="#0000FF">*----------------------------------------------------------</font>
+<font color ="#0000FF">*</font>
+<font color ="#0000FF">* Message class: ZMCL327</font>
+<font color ="#0000FF">*000   & & & &</font>
+<font color ="#0000FF">*005   사용자에 의해 동작이 취소 되었습니다.</font>
+<font color ="#0000FF">*008</font>
+</pre>
+<hr>
+<font size="2" face = "Sans Serif">Extracted by Direct Download Enterprise version 1.3.1 - E.G.Mellodew. 1998-2005 UK. Sap Release 758
+</font>
+</body>
+</html>
